@@ -98,12 +98,16 @@ h1:focus,main:focus{outline:none}
 .chang li:not(:last-child)::after{content:"";position:absolute;left:44px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--cam);opacity:0;animation:chay 6s 2}
 .chang li:nth-child(2)::after{animation-delay:1.5s}.chang li:nth-child(3)::after{animation-delay:3s}
 @keyframes chay{0%{left:44px;opacity:0}3%{opacity:1}22%{opacity:1}25%{left:calc(100% - 20px);opacity:0}100%{left:calc(100% - 20px);opacity:0}}
-.chang i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--xanh);color:#fff;font-style:normal;font-weight:650}
-.chang b{display:block;margin-top:10px;font-weight:650}
+.chang>li>i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--xanh);color:#fff;font-style:normal;font-weight:650}
+.chang b{display:flex;gap:7px;align-items:center;margin-top:10px;font-weight:650}
+.chang b .bt{width:24px;height:24px}
 .chang span{color:var(--mo)}
 .tu{margin-top:16px;padding:18px 20px}
 .tu dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
-.tu dt{font-weight:650}
+.tu dt{font-weight:650;display:flex;gap:8px;align-items:center;margin-bottom:2px}
+.tu dt .bt{width:26px;height:26px}
+.nd>.loai{margin-top:16px}
+.nd>.loai .lo{background-color:var(--the)}
 .tu dd{color:var(--mo)}
 .chan{margin-top:16px;color:var(--mo);font-size:15px}
 /* trang hoc: bo cuc man Tao nhan vien AI */
@@ -137,7 +141,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .mo-ds{display:none}
 .bai{padding:12px 20px 24px;min-width:0}
 .vet{font-size:15px;color:var(--mo);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;min-height:24px}
-.hd{display:flex;gap:14px;align-items:flex-start;margin-top:2px}
+.hd{display:flex;gap:12px;align-items:center;margin-top:3px}
 .hd h1{flex:1;font-size:24px;line-height:1.3;font-weight:680;letter-spacing:-.014em;text-wrap:balance}
 .nho-nut{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 11px;border:1px solid var(--vien2);border-radius:8px;background:var(--the);color:var(--chu);font-size:15px;text-decoration:none;white-space:nowrap}
 .nho-nut:hover{border-color:var(--xanh);color:var(--xanh2)}
@@ -187,6 +191,85 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .thay b{color:var(--luc)}.luu b{color:#94580a}
 .thay .i,.luu .i{width:17px;height:17px}
 .luu{background:#fffaf0;border-color:#f3dfb8}
+/* bieu tuong lay tu phan mem */
+.bt{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;background-image:var(--bt);background-size:800% 400%;background-repeat:no-repeat;flex:none}
+.bt.to{width:34px;height:34px;vertical-align:middle}
+.bt.lon{width:56px;height:56px}
+.o-bt{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--the);border:1px solid var(--vien);flex:none}
+.o-bt .bt{width:28px;height:28px}
+.doan{display:flex;gap:4px;margin:5px 0 8px}
+.doan i{height:4px;flex:1;max-width:44px;border-radius:2px;background:#cfd4e2}
+.doan i.r{background:var(--xanh)}
+.doan i.n{background:linear-gradient(90deg,var(--xanh) 50%,#cfd4e2 50%);background-size:200% 100%;background-position:0 0;animation:day-doan .6s ease-out}
+@keyframes day-doan{from{background-position:100% 0}}
+.kieu{display:inline-flex;gap:5px;align-items:center;margin-left:9px;padding:0 9px 0 7px;border-radius:12px;background:#e6eafd;color:var(--xanh2);font-size:14px;line-height:24px;font-weight:550}
+.kieu .i{width:15px;height:15px}
+.meo{margin-top:12px;border-radius:10px;padding:10px 13px 11px;background:#f6f1ff;border:1px solid #dccffa}
+.meo b.td{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:650;color:#5f35b5;margin-bottom:2px}
+.meo b.td .bt{width:30px;height:30px;margin:-4px 0 -2px -3px;animation:gat 1s .8s ease-in-out 2}
+@keyframes gat{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+/* minh hoa ve bang trang */
+.tranh{background:var(--the);border:1px solid var(--vien2);border-radius:10px;padding:18px}
+.hien{animation:len .45s calc(var(--d,0)*1s) ease-out backwards}
+@keyframes len{from{opacity:0;transform:translateY(12px)}}
+.loai{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lo{border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--vien)}
+.lo.ngoai{background:#f1f5ff;border-color:#c6d3ff}.lo.noi{background:#eefaf3;border-color:#bfe6cf}
+.lo-dau{display:flex;gap:12px;align-items:center}
+.lo-dau h2,.lo-dau h3{font-size:19px;line-height:1.25;font-weight:680;letter-spacing:-.01em}
+.lo-dau span{color:var(--mo);font-size:15px}
+.chat{display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.4}
+.chat p{padding:7px 12px;border-radius:14px;max-width:88%}
+.chat .hoi{align-self:flex-end;background:#dfe5f2;border-bottom-right-radius:4px}
+.chat .dap{align-self:flex-start;background:var(--the);border:1px solid var(--vien);border-bottom-left-radius:4px}
+.chat .dap span{display:block}
+.o-dau{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px;color:var(--chu);margin-top:auto}
+.o-dau .bt{width:24px;height:24px}
+.lo .nut{align-self:flex-start}
+.locra{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.locra h3,.sosanh h3{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:650}
+.dau-tron{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.dau-tron .i{width:15px;height:15px;stroke-width:3}
+.dung .dau-tron{background:var(--luc)}.sai .dau-tron{background:#c62f2f}
+.dung h3{color:var(--luc)}.sai h3{color:#b42323}
+.locra li{display:flex;gap:10px;align-items:center;margin-top:9px;padding:8px 11px;border-radius:9px;border:1px solid var(--vien);line-height:1.35;font-size:15px}
+.locra .bt{width:26px;height:26px}
+.locra small{display:block;color:var(--mo);font-size:14px}
+.locra .dung li{background:#f0faf4;border-color:#c5e8d2}.locra .sai li{background:#fdf4f3;border-color:#f2d3cf}
+.locra .sai .bt{filter:grayscale(1);opacity:.65}
+.locra .sai li b{font-weight:500;text-decoration:line-through;text-decoration-color:#c62f2f}
+.locra li b{font-weight:600}
+.to-giay{border:1px solid var(--vien2);border-radius:8px;box-shadow:0 5px 18px rgba(17,24,39,.09);overflow:hidden}
+.to-giay h3{display:flex;gap:9px;align-items:center;padding:12px 16px;font-size:16px;font-weight:650;border-bottom:1px solid var(--vien);background:#fafbfc}
+.to-giay h3 .bt{width:26px;height:26px}
+.to-giay p{padding:5px 16px;font-size:15px}
+.to-giay p:last-child{padding-bottom:14px}
+.to-giay .cd{margin:12px 12px 6px;padding:9px 12px;border-radius:8px;background:#fff6d6;box-shadow:inset 0 0 0 2px var(--cam);font-weight:550;font-size:16px;position:relative;animation:sang-len 1s .7s ease-out 3}
+@keyframes sang-len{40%{box-shadow:inset 0 0 0 2px var(--cam),0 0 0 7px rgba(217,72,15,.18)}}
+.chi{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:var(--chu)}
+.chi span{display:flex;gap:7px;align-items:center}
+.chi i.v{width:16px;height:16px;border-radius:4px}
+.cd u{text-decoration:none;border-bottom:3px solid var(--luc)}.cd s{text-decoration:none;border-bottom:3px solid #c62f2f}
+.sosanh{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.sosanh>div{border-radius:9px;padding:11px 13px;border:1px solid var(--vien);font-size:15px;line-height:1.45}
+.sosanh .sai{background:#fdf4f3;border-color:#f2d3cf}.sosanh .dung{background:#f0faf4;border-color:#c5e8d2}
+.sosanh>h3{margin:0}.sosanh>div h3{display:none}
+.caccach{margin-top:16px}
+.caccach h2{font-size:18px;font-weight:650}
+.caccach ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px;margin-top:10px}
+.caccach li>*{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 13px;border-radius:10px;background:var(--the);border:1px solid var(--vien);text-decoration:none;color:var(--ink);line-height:1.4;font-size:15px}
+.caccach a:hover{border-color:var(--xanh);box-shadow:0 4px 14px rgba(65,85,245,.13)}
+.caccach a:hover .bt{animation:nhay .5s}
+@keyframes nhay{40%{transform:translateY(-5px)}}
+.caccach b{display:block;font-weight:650;font-size:16px}
+.caccach em{font-style:normal;color:var(--xanh2);display:block;margin-top:2px}
+.phao{position:absolute;left:50%;top:50%;width:8px;height:13px;border-radius:2px;opacity:0;animation:phao 1.1s .15s cubic-bezier(.15,.7,.4,1)}
+@keyframes phao{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--q))}}
+.nho-meo{margin-top:18px;padding-top:14px;border-top:1px solid var(--vien)}
+.nho-meo h2{display:flex;gap:8px;align-items:center}
+.nho-meo h2 .bt{width:30px;height:30px}
+.nho-meo li{display:flex;gap:9px;margin-top:8px}
+.nho-meo li .i{color:#5f35b5;width:18px;margin-top:2px}
 /* thanh nut duoi day */
 .day-nut{position:sticky;bottom:0;z-index:20;height:var(--day);flex:none;background:var(--the);border-top:1px solid var(--vien2);display:flex;align-items:center;gap:12px;padding:0 20px}
 .day-nut .nut{min-height:38px;padding:0 18px}
@@ -200,6 +283,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 #mau-buoc{scroll-margin-top:66px}
 .mau-dau{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 16px}
 .mau-dau>i{width:34px;height:38px;border-radius:7px;display:grid;place-items:center;flex:none;background:var(--nhat2);color:var(--xanh2)}
+.mau-dau>i .bt{width:26px;height:26px}
 .mau-dau div{flex:1 1 250px;min-width:0}
 .mau-dau h3{font-size:16px;line-height:1.35;font-weight:650}
 .mau-dau p{font-size:15px;color:var(--mo)}
@@ -208,7 +292,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 /* het bai */
 .het{padding:20px 22px;margin-top:14px;max-width:860px}
 .het .dau-het{display:flex;gap:14px;align-items:flex-start}
-.het .dau-het>i{width:44px;height:44px;border-radius:50%;background:#e8f8ef;color:var(--luc);display:grid;place-items:center;flex:none;animation:nay .4s cubic-bezier(.3,1.5,.5,1)}
+.het .dau-het>i{position:relative;width:44px;height:44px;border-radius:50%;background:#e8f8ef;color:var(--luc);display:grid;place-items:center;flex:none;animation:nay .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes nay{from{transform:scale(.3);opacity:0}}
 .het h2{font-size:16px;font-weight:650}
 .kqua{font-size:20px;line-height:1.42}
@@ -231,17 +315,20 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .loc input:focus-visible+span{outline:3px solid var(--xanh);outline-offset:1px}
 .mach{min-height:24px;margin-top:10px;color:var(--mo)}
 .mach b{color:var(--ink)}
-.luoi{position:relative;display:grid;grid-template-columns:104px repeat(4,minmax(0,1fr));margin-top:10px;overflow:hidden}
+.luoi{position:relative;display:grid;grid-template-columns:106px repeat(4,minmax(0,1fr));margin-top:10px;overflow:hidden}
 .luoi>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.luoi .gd{display:flex;gap:9px;align-items:center;font-weight:650;line-height:1.25;padding:12px 19px 10px}
+.luoi .gd{display:flex;gap:9px;align-items:center;font-weight:650;line-height:1.25;padding:10px 16px 8px}
 .luoi .gd i{width:26px;height:26px;border-radius:50%;background:var(--xanh);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
-.luoi .vt{font-weight:650;font-size:15px;line-height:1.3;padding:11px 8px 11px 16px;border-top:1px solid var(--vien)}
-.luoi .o{border-top:1px solid var(--vien);padding:9px 19px;display:flex;flex-direction:column;gap:9px}
+.luoi .vt{font-weight:650;font-size:15px;line-height:1.3;padding:9px 6px 9px 16px;border-top:1px solid var(--vien)}
+.luoi .o{border-top:1px solid var(--vien);padding:7px 16px;display:flex;flex-direction:column;gap:8px}
 .luoi .n1{background:#f3f6ff}.luoi .n2{background:#f2f9f5}
 .luoi .rong{grid-column:2/-1;flex-direction:row;gap:14px}
 .luoi .rong .the{width:auto;min-width:172px}
 .luoi .cap{font-size:14px;color:var(--mo);line-height:1.2;margin-bottom:-5px}
-.the{position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:42px;background:var(--the);border:1px solid var(--vien2);border-radius:9px;padding:4px 10px;text-decoration:none;color:var(--ink);line-height:1.28;font-size:15px;z-index:1;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.the{position:relative;display:flex;gap:7px;align-items:center;letter-spacing:-.012em;width:100%;min-height:42px;background:var(--the);border:1px solid var(--vien2);border-radius:9px;padding:4px 8px;text-decoration:none;color:var(--ink);line-height:1.28;font-size:15px;z-index:1;transition:opacity .15s,border-color .15s,box-shadow .15s}
+.the .bt{width:20px;height:20px;transition:transform .2s}
+.the:hover .bt{transform:scale(1.2)}
+.mo-bang .luoi .the .bt{display:none}
 .the:hover,.the.sang{border-color:var(--xanh);box-shadow:0 3px 10px rgba(65,85,245,.16)}
 .the.chon{background:var(--nhat);border-color:var(--xanh);color:var(--xanh2);font-weight:600}
 .the.phu-tro{border-style:dashed}
@@ -284,6 +371,9 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
  .hai a{grid-template-columns:1fr}.hai svg{grid-column:1;grid-row:auto;max-width:220px;order:-1}
  .tu dl{grid-template-columns:1fr 1fr}
 }
+.bang .locra,.bang .sosanh,.bang .loai{grid-template-columns:1fr}
+.bang .sosanh>h3{display:none}.bang .sosanh>div h3{display:flex;margin-bottom:4px}
+.bang .tranh{padding:14px}
 @media(max-width:860px){
  :root{--day:64px}
  .dau{height:auto;flex-wrap:wrap;gap:0 10px;padding:6px 14px 6px;position:static}
@@ -308,7 +398,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
  .hai .nut{min-height:44px;width:100%}
  .chang{grid-template-columns:1fr;gap:14px}
  .chang li{display:grid;grid-template-columns:36px 1fr;column-gap:12px;padding:0}
- .chang i{grid-row:1/3}.chang b{margin:0}
+ .chang>li>i{grid-row:1/3}.chang b{margin:0}
  .chang li:not(:last-child)::before{left:17px;right:auto;top:38px;bottom:-12px;width:2px;height:auto}
  .chang li::after{display:none}
  .tu dl{grid-template-columns:1fr;gap:10px}
@@ -352,6 +442,13 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
  .doc .the b{font-weight:650;display:block;padding-right:22px;font-size:17px;margin-bottom:5px}
  .doc .the .mt2{display:block;color:var(--mo);margin-top:5px}
  .doc .the .tick{right:10px;top:12px;border:0}
+ .doc .the b{display:flex;gap:9px;align-items:flex-start}
+ .doc .the .bt{width:26px;height:26px;margin-top:-1px}
+ .loai,.locra,.sosanh{grid-template-columns:1fr}.sosanh>h3{display:none}.sosanh>div h3{display:flex;margin-bottom:4px}
+ .tranh{padding:14px 12px}
+ .o-bt{width:40px;height:40px;border-radius:10px}.hd h1{padding-top:0!important}
+ .caccach ul{grid-template-columns:1fr}
+ .lo .nut{align-self:stretch}
  .doc .ve{font-size:15px;color:var(--mo);border-left:2px dashed var(--vien2);padding-left:10px;margin:8px 0 0 14px}
  .tab a{padding:11px 10px}
 }
@@ -360,7 +457,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 </head>
 <body>
 <header class="dau">
- <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T11:33:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 11:33</time></span></p>
+ <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T14:31:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 14:31</time></span></p>
  <div class="tim" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="tim" type="search" placeholder="Tìm việc: zalo, excel, đổi tên" aria-label="Tìm nhanh việc cần làm, gõ không dấu cũng được" autocomplete="off"><div class="kq" id="kq" hidden></div></div>
  <div class="vien" id="tien"></div><a class="nut chinh" id="nut-hoc" href="#/toan-bo">Bắt đầu học</a>
 </header>
@@ -374,27 +471,79 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
    lam: nhan | nhan-dup | nhap | chon | bat | xem, quyết định chữ trên mũi tên và cách con trỏ minh họa
    vung: chỗ cần nhấn, tính theo phần trăm so với ảnh (x, y là góc trên trái; w, h là rộng, cao)
    go: các ô chữ sẽ hiện dần như đang gõ, mỗi ô là [x, y, rộng, cao, số dòng], cũng theo phần trăm
+   meo: mẹo nhỏ (không bắt buộc)    tranh: hình vẽ thay cho ảnh chụp    them: "cach" hiện bảng các cách thêm tri thức
+   {tep}, {noidung}, {lienket}... trong câu chữ sẽ hiện thành biểu tượng của phần mềm
    mau: danh sách id trong TAI_LIEU.mau, hiện khung sao chép ngay dưới bước đó
    Thay ảnh thì phải đổi tên file, vì ảnh được lưu lâu trên máy người đọc. */
 const TAI_LIEU = {
   phanMem: { ten: "MISA Agentwork", phienBan: "Theo giao diện ngày 24/12/2026", capNhat: "2026-12-24" },
-  tinhHuong: "Bệnh viện Đa khoa Mẫu tạo hai nhân viên AI: Phương Linh trả lời người bệnh, sau đó Minh An trả lời cán bộ, nhân viên.",
+  tinhHuong: "Ví dụ: Đơn vị Mẫu đang tạo hai nhân viên AI. Phương Linh trả lời mọi người bên ngoài, Minh An hỗ trợ nhân viên trong đơn vị.",
   ghiChuMau: "Tên, giờ khám, địa điểm trong tài liệu là ví dụ. Hãy thay bằng thông tin thật của đơn vị.",
   tuDien: [
-    { tu: "Agent", nghia: "Nhân viên AI, tự trả lời câu hỏi thay cho người trực." },
-    { tu: "Chỉ dẫn", nghia: "Bản mô tả công việc: Agent là ai, được nói gì, phải từ chối gì." },
-    { tu: "Tri thức", nghia: "Tài liệu bạn đưa cho Agent đọc. Agent chỉ trả lời theo tài liệu này." },
-    { tu: "Kênh", nghia: "Nơi người dùng trò chuyện với Agent: trang web, Facebook, Zalo, Chat." }
+    { tu: "Agent", bt: "mau", nghia: "Nhân viên AI, tự trả lời câu hỏi thay cho người trực." },
+    { tu: "Chỉ dẫn", bt: "thongtin", nghia: "Bản mô tả công việc: Agent là ai, được nói gì, phải từ chối gì." },
+    { tu: "Tri thức", bt: "tep", nghia: "Tài liệu bạn đưa cho Agent đọc. Agent chỉ trả lời theo tài liệu này." },
+    { tu: "Kênh", bt: "phathanh", nghia: "Nơi người dùng trò chuyện với Agent: trang web, Facebook, Zalo, Chat." }
+  ],
+  cach: [
+    {
+      bt: "tep",
+      ten: "Tệp",
+      dung: "Có sẵn file Word, Excel, PDF hoặc ảnh. Đây là cách nên dùng đầu tiên.",
+      ngoai: "ngoai-tri-thuc/3",
+      noi: "noi-tri-thuc/1"
+    },
+    {
+      bt: "noidung",
+      ten: "Nội dung",
+      dung: "Gõ hoặc dán thẳng một đoạn ngắn, không cần tạo file.",
+      ngoai: "ngoai-noi-dung/1",
+      noi: "noi-tri-thuc/4"
+    },
+    {
+      bt: "faq",
+      ten: "Câu hỏi thường gặp",
+      dung: "Câu hỏi lặp lại mỗi ngày. Nhập từng câu hoặc nhập bằng Excel.",
+      ngoai: "ngoai-faq/1",
+      noi: "ngoai-faq/1"
+    },
+    {
+      bt: "lienket",
+      ten: "Liên kết",
+      dung: "Nội dung đã đăng trên trang web của đơn vị.",
+      ngoai: "ngoai-noi-dung/4",
+      noi: "ngoai-noi-dung/4"
+    },
+    {
+      bt: "youtube",
+      ten: "YouTube",
+      dung: "Video hướng dẫn đã đăng trên YouTube.",
+      ngoai: "ngoai-noi-dung/6",
+      noi: "ngoai-noi-dung/6"
+    },
+    { bt: "drive", ten: "Google Drive", dung: "File đang lưu trên Google Drive." },
+    { bt: "ghichep", ten: "AMIS Ghi chép", dung: "Ghi chú đang lưu trong AMIS Ghi chép." },
+    { bt: "thuvien", ten: "Thêm từ thư viện", dung: "Tài liệu đơn vị đã chia sẻ lên thư viện để dùng chung." },
+    { bt: "thumuc", ten: "Thêm thư mục", dung: "Chia tài liệu theo chủ đề cho dễ tìm." }
   ],
   tuKhoa: {
+    "chon-loai": "agent ngoài agent nội bộ là gì khác nhau",
+    "soan-tri-thuc/2": "chọn lọc không tải hết mọi thứ kiểm soát",
+    "soan-tri-thuc/3": "dòng chỉ dẫn đầu kiến thức mẹo viết",
+    "soan-tri-thuc/4": "cách viết kiến thức mẹo",
+    "ngoai-tri-thuc/4": "tải file lên upload tải tệp word pdf ảnh",
+    "ngoai-noi-dung": "gõ trực tiếp nhập kiến thức",
+    "ngoai-noi-dung/5": "link website trang web liên kết",
+    "ngoai-noi-dung/6": "video link youtube",
+    "noi-tri-thuc/2": "tải file lên upload tải tệp",
     "mo-mau": "thêm agent mới tạo chatbot nhân viên AI",
     "ngoai-chi-dan": "prompt câu lệnh kịch bản vai trò",
     "ngoai-chi-dan/1": "ảnh đại diện avatar",
     "ngoai-chi-dan/2": "đổi tên agent",
     "ngoai-chi-dan/4": "giọng vùng miền xưng hô",
     "soan-tri-thuc": "dữ liệu file word pdf",
-    "ngoai-tri-thuc": "thêm tri thức tải lên file dữ liệu bảng giá giờ khám",
-    "noi-tri-thuc": "thêm tri thức tải lên file dữ liệu nghỉ phép tài liệu",
+    "ngoai-tri-thuc": "thêm tri thức dữ liệu bảng giá giờ khám",
+    "noi-tri-thuc": "thêm tri thức dữ liệu nghỉ phép tài liệu",
     "ngoai-faq": "faq hỏi đáp",
     "ngoai-faq/5": "import nhập khẩu hàng loạt nhiều câu hỏi",
     "ngoai-faq/6": "file mẫu excel",
@@ -431,14 +580,15 @@ const TAI_LIEU = {
     }
   ],
   giaiDoan: [
-    { id: "tao", ten: "Tạo Agent", moTa: "Đặt tên, giao việc" },
-    { id: "tri-thuc", ten: "Tạo tri thức", moTa: "Đưa tài liệu cho Agent đọc" },
-    { id: "kiem-thu", ten: "Kiểm thử", moTa: "Hỏi thử, sửa chỗ sai" },
-    { id: "phat-hanh", ten: "Phát hành", moTa: "Mở cho người dùng thật" }
+    { id: "tao", bt: "mau", ten: "Tạo Agent", moTa: "Đặt tên, giao việc" },
+    { id: "tri-thuc", bt: "tep", ten: "Tạo tri thức", moTa: "Đưa tài liệu cho Agent đọc" },
+    { id: "kiem-thu", bt: "gui", ten: "Kiểm thử", moTa: "Hỏi thử, sửa chỗ sai" },
+    { id: "phat-hanh", bt: "phathanh", ten: "Phát hành", moTa: "Mở cho người dùng thật" }
   ],
   bai: [
     {
       id: "chon-loai",
+      bt: "ds",
       ten: "Chọn loại Agent cần tạo",
       tenNgan: "Chọn loại Agent",
       tomTat: "Xem trước khi tạo, để không tạo nhầm loại.",
@@ -446,13 +596,21 @@ const TAI_LIEU = {
       giaiDoan: "tao",
       phut: 1,
       boTro: false,
-      boiCanh: "Người hỏi là ai thì chọn loại đó. Người bệnh, khách hàng hỏi: tạo Agent bên ngoài. Cán bộ, nhân viên hỏi: tạo Agent nội bộ.",
+      boiCanh: "Agentwork có hai loại Agent. Chọn đúng ngay từ đầu thì không phải làm lại.",
       canTruoc: [],
       tiepTheo: [
         { den: "mo-mau", kieu: "thuong" },
         { den: "noi-form", kieu: "thuong" }
       ],
       buoc: [
+        {
+          ngan: "Phân biệt hai loại",
+          lam: "xem",
+          viec: "**Agent bên ngoài** do đơn vị đưa ra để trực tiếp trả lời mọi người. **Agent nội bộ** trả lời, hỗ trợ nhân viên trong đơn vị.",
+          thay: "Người hỏi là ai thì chọn loại đó: người ngoài hỏi thì tạo Agent bên ngoài, nhân viên hỏi thì tạo Agent nội bộ.",
+          tranh: "loai",
+          meo: "Đừng dùng chung một Agent cho cả hai. Quy chế, giấy tờ nội bộ có thể lộ ra cho người ngoài."
+        },
         {
           ngan: "Mở Danh sách Agent",
           lam: "nhan",
@@ -465,7 +623,7 @@ const TAI_LIEU = {
         {
           ngan: "Thẻ Bên ngoài",
           lam: "xem",
-          viec: "Xem thẻ **Bên ngoài**. Đây là các Agent trả lời người bệnh, khách hàng.",
+          viec: "Xem thẻ **Bên ngoài**. Đây là các Agent đơn vị đưa ra để trả lời mọi người.",
           thay: "Mỗi Agent là một ô, ghi rõ **Đã phát hành** hay **Chưa phát hành**.",
           anh: "img/ds-ngoai.webp",
           moTaAnh: "Thẻ Bên ngoài ở đầu màn hình Danh sách Agent",
@@ -475,7 +633,7 @@ const TAI_LIEU = {
         {
           ngan: "Thẻ Nội bộ",
           lam: "nhan",
-          viec: "Nhấn thẻ **Nội bộ**. Đây là các Agent trả lời cán bộ, nhân viên trong đơn vị.",
+          viec: "Nhấn thẻ **Nội bộ**. Đây là các Agent trả lời, hỗ trợ nhân viên trong đơn vị.",
           thay: "Các Agent AVA có dấu tích xanh là Agent MISA dựng sẵn.",
           anh: "img/ds-noi-truoc.webp",
           moTaAnh: "Thẻ Nội bộ đang mở, bên dưới là các Agent AVA có sẵn",
@@ -493,6 +651,7 @@ const TAI_LIEU = {
     },
     {
       id: "mo-mau",
+      bt: "mau",
       ten: "Tạo Agent bên ngoài từ mẫu có sẵn",
       tenNgan: "Tạo từ mẫu có sẵn",
       tomTat: "Mẫu đã có sẵn chỉ dẫn và thư mục, bạn chỉ cần điền thông tin đơn vị.",
@@ -523,7 +682,8 @@ const TAI_LIEU = {
           anh: "img/mau-agent.webp",
           moTaAnh: "Ô mẫu Tiếp đón bệnh nhân nằm bên phải trong nhóm AVA Lễ tân",
           vung: { x: 80.35, y: 25.77, w: 17.3, h: 29.87 },
-          luuY: "Đơn vị khác chọn mẫu hợp với mình, ví dụ **Tư vấn tuyển sinh** cho trường học."
+          luuY: "Đơn vị khác chọn mẫu hợp với mình, ví dụ **Tư vấn tuyển sinh** cho trường học.",
+          meo: "Đọc lướt vài mẫu trước khi chọn. Mẫu càng gần việc thật thì càng ít phải sửa."
         },
         {
           ngan: "Nhấn Sử dụng mẫu",
@@ -545,6 +705,7 @@ const TAI_LIEU = {
     },
     {
       id: "ngoai-chi-dan",
+      bt: "thongtin",
       ten: "Đặt tên và viết chỉ dẫn cho Agent bên ngoài",
       tenNgan: "Thiết lập thông tin chung",
       tomTat: "Cho Agent biết mình là ai, được trả lời gì và phải từ chối gì.",
@@ -579,7 +740,8 @@ const TAI_LIEU = {
             [28, 62.96, 26.09, 3.22, 1],
             [62.26, 62.96, 26.09, 3.22, 1]
           ],
-          luuY: "Người bệnh sẽ nhìn thấy tên này khi trò chuyện."
+          luuY: "Người bệnh sẽ nhìn thấy tên này khi trò chuyện.",
+          meo: "Tên ngắn, dễ gọi. Vai trò ghi đúng việc, ví dụ “Tiếp đón bệnh nhân”."
         },
         {
           ngan: "Sửa chỉ dẫn",
@@ -590,7 +752,8 @@ const TAI_LIEU = {
           moTaAnh: "Ô Chỉ dẫn cho Agent có sẵn nội dung mẫu, tên bệnh viện đang để ba chấm",
           vung: { x: 27.13, y: 30.16, w: 67.74, h: 9.37 },
           mau: ["cl-ngoai-chi-dan"],
-          luuY: "Muốn dùng câu lệnh mẫu bên dưới: mở **Dạng hiển thị**, chọn **Markdown**, rồi mới dán."
+          luuY: "Muốn dùng câu lệnh mẫu bên dưới: mở **Dạng hiển thị**, chọn **Markdown**, rồi mới dán.",
+          meo: "Chỉ dẫn tốt trả lời đủ 4 ý: là ai, trả lời việc gì, từ chối việc gì, bí thì chuyển cho ai."
         },
         {
           ngan: "Chọn vùng miền",
@@ -628,6 +791,7 @@ const TAI_LIEU = {
     },
     {
       id: "soan-tri-thuc",
+      bt: "thuvien",
       ten: "Chuẩn bị tài liệu cho Agent đọc",
       tenNgan: "Chuẩn bị tài liệu",
       tomTat: "Soạn trước ở Word, rồi đưa vào phần mềm sau. Tài liệu đúng thì Agent mới trả lời đúng.",
@@ -644,7 +808,7 @@ const TAI_LIEU = {
         {
           ngan: "Xem 5 thư mục",
           lam: "xem",
-          viec: "Xem tên các thư mục để biết cần chuẩn bị những tài liệu nào.",
+          viec: "Xem tên các {thumuc} thư mục để biết cần chuẩn bị những tài liệu nào.",
           thay: "Thư mục thứ năm, **Thông tin chung về bệnh viện - cơ sở y tế**, nằm phía dưới, kéo xuống mới thấy.",
           anh: "img/ngoai-thu-muc.webp",
           moTaAnh: "Danh sách thư mục tri thức của Agent tiếp đón bệnh nhân",
@@ -653,15 +817,39 @@ const TAI_LIEU = {
           luuY: "Tải 5 file Word mẫu bên dưới, thay phần tô vàng và số liệu ví dụ bằng thông tin của đơn vị."
         },
         {
+          ngan: "Chọn lọc tài liệu",
+          lam: "xem",
+          viec: "Chỉ đưa lên tài liệu **đang áp dụng** và **người hỏi cần**. Không tải hết mọi thứ có trong máy.",
+          thay: "Tài liệu cũ, tài liệu trùng nhau dễ làm Agent trả lời sai. Ít mà đúng thì tốt hơn nhiều mà lộn xộn.",
+          tranh: "sang",
+          luuY: "Không đưa tên người bệnh, số thẻ BHYT, số điện thoại cá nhân vào tài liệu hay vào công cụ AI.",
+          meo: "Lập một bảng theo dõi: tên tài liệu đã đưa lên, ngày hiệu lực, ai phụ trách cập nhật."
+        },
+        {
+          ngan: "Ghi dòng chỉ dẫn",
+          lam: "xem",
+          viec: "Ở đầu mỗi tài liệu, ghi **1 dòng chỉ dẫn**: dùng khi ai hỏi gì, không dùng cho việc gì.",
+          thay: "Dòng này giúp Agent chọn đúng tài liệu khi có nhiều tài liệu gần giống nhau.",
+          tranh: "dong",
+          meo: "Công thức dễ nhớ: “Chỉ dẫn: Dùng khi … hỏi về …. Không dùng cho ….”"
+        },
+        {
           ngan: "Viết ngắn, rõ",
           lam: "xem",
-          viec: "Viết mỗi tài liệu một chủ đề, mỗi ý một dòng như ảnh.",
-          thay: "Dòng đầu ghi đơn vị áp dụng và ngày hiệu lực. Các bước ghi rõ **Bước 1**, **Bước 2**.",
-          anh: "img/noi-dung.webp",
-          moTaAnh: "Một tài liệu đã soạn: tiêu đề rõ, có ngày hiệu lực, mỗi bước một dòng",
-          vung: { x: 3.57, y: 33.82, w: 92.78, h: 18.3 },
+          viec: "Mỗi tài liệu một chủ đề, mỗi ý một dòng. Con số, ngày giờ, địa điểm viết cụ thể.",
+          thay: "Agent đọc sao trả lời vậy. Viết mơ hồ thì câu trả lời cũng mơ hồ.",
+          tranh: "so",
           mau: ["cl-chuyen-tai-lieu"],
-          luuY: "Không đưa tên người bệnh, số thẻ BHYT, số điện thoại cá nhân vào tài liệu hay vào công cụ AI."
+          meo: "Đọc to lên nghe thử. Người ngoài ngành nghe hiểu là được."
+        },
+        {
+          ngan: "So với bài mẫu",
+          lam: "xem",
+          viec: "So tài liệu của bạn với ảnh này: dòng chỉ dẫn, ngày hiệu lực, rồi đến từng bước.",
+          thay: "Dòng 1 là chỉ dẫn, dòng 2 ghi đơn vị áp dụng và ngày hiệu lực, còn lại mỗi bước một dòng.",
+          anh: "img/noi-dung-2.webp",
+          moTaAnh: "Một tài liệu đã soạn: dòng chỉ dẫn, ngày hiệu lực, mỗi bước một dòng",
+          vung: { x: 3.57, y: 33.82, w: 92.78, h: 20.64 }
         },
         {
           ngan: "Lưu đúng loại tệp",
@@ -670,7 +858,8 @@ const TAI_LIEU = {
           thay: "Phần mềm nhận Word, Excel, PDF, .md và ảnh. Mỗi tệp tối đa 100MB.",
           anh: "img/tep.webp",
           moTaAnh: "Cửa sổ Tệp ghi rõ các định dạng được nhận và dung lượng tối đa",
-          vung: { x: 26.96, y: 54.61, w: 46.09, h: 3.22 }
+          vung: { x: 26.96, y: 54.61, w: 46.09, h: 3.22 },
+          meo: "Đặt tên tệp theo chủ đề và ngày, ví dụ “Kham BHYT 01-2027”. Tránh kiểu “ban cuoi”, “ban moi nhat”."
         }
       ],
       ketQua: "Bạn có ít nhất 5 tài liệu, mỗi tài liệu một chủ đề, đã đối chiếu với văn bản gốc.",
@@ -687,67 +876,68 @@ const TAI_LIEU = {
     },
     {
       id: "ngoai-tri-thuc",
-      ten: "Đưa tài liệu vào Agent bên ngoài",
+      bt: "tep",
+      ten: "Tải tài liệu lên cho Agent bên ngoài",
       tenNgan: "Thiết lập thông tin bệnh viện",
       tomTat: "Làm lại mỗi khi bệnh viện đổi giờ khám, quy trình hoặc bảng giá.",
       nhom: "ngoai",
       giaiDoan: "tri-thuc",
       phut: 5,
       boTro: false,
-      boiCanh: "Ta đưa quy trình khám vào trước, vì đây là điều người bệnh hỏi nhiều nhất.",
+      boiCanh: "File Word, Excel, PDF đã chuẩn bị ở bài trước giờ tải lên. Ta làm với quy trình khám trước, vì đây là điều người bệnh hỏi nhiều nhất.",
       canTruoc: ["soan-tri-thuc"],
       tiepTheo: [
-        { den: "ngoai-faq", kieu: "thuong" }
+        { den: "ngoai-noi-dung", kieu: "thuong" }
       ],
       buoc: [
         {
           ngan: "Mở thư mục",
           lam: "nhan-dup",
-          viec: "Nhấn đúp vào thư mục **Các quy trình, thủ tục tiếp nhận bệnh nhân**.",
+          viec: "Nhấn đúp vào {thumuc} thư mục **Các quy trình, thủ tục tiếp nhận bệnh nhân**.",
           thay: "Thư mục mở ra, đang trống.",
           anh: "img/ngoai-thu-muc.webp",
           moTaAnh: "Thư mục đầu tiên trong danh sách 5 thư mục",
-          vung: { x: 25.74, y: 45.83, w: 70.61, h: 9.37 }
+          vung: { x: 25.74, y: 45.83, w: 70.61, h: 9.37 },
+          meo: "Đưa đúng thư mục ngay từ đầu, sau này tìm và thay bản cũ rất nhanh."
         },
         {
           ngan: "Mở menu Thêm mới",
           lam: "nhan",
           viec: "Nhấn mũi tên nhỏ bên phải nút **Thêm mới**.",
-          thay: "Danh sách các cách thêm tài liệu xổ xuống.",
+          thay: "Các cách thêm tài liệu xổ xuống, mỗi cách một biểu tượng riêng.",
           anh: "img/ngoai-menu-trong.webp",
           moTaAnh: "Mũi tên xổ xuống ở bên phải nút Thêm mới",
-          vung: { x: 94.35, y: 33.53, w: 2.78, h: 4.54 }
+          vung: { x: 94.35, y: 33.53, w: 2.78, h: 4.54 },
+          them: "cach"
         },
         {
-          ngan: "Chọn Nội dung",
+          ngan: "Chọn Tệp",
           lam: "nhan",
-          viec: "Chọn **Nội dung** để gõ hoặc dán chữ. Đã có file Word, PDF thì chọn **Tệp**.",
-          thay: "Cửa sổ **Nội dung** mở ra, có hai ô cần điền.",
+          viec: "Chọn {tep} **Tệp** để tải lên file có sẵn trong máy: Word, Excel, PDF hoặc ảnh.",
+          thay: "Cửa sổ {tep} **Tệp** mở ra.",
           anh: "img/ngoai-menu-trong.webp",
-          moTaAnh: "Danh sách cách thêm tri thức, mục Nội dung ở giữa",
-          vung: { x: 78.26, y: 60.18, w: 18.87, h: 4.83 }
+          moTaAnh: "Danh sách cách thêm tri thức, mục Tệp nằm thứ ba",
+          vung: { x: 78.26, y: 49.63, w: 18.87, h: 4.83 }
         },
         {
-          ngan: "Nhập tiêu đề, nội dung",
-          lam: "nhap",
-          viec: "Nhập **Tiêu đề** và **Nội dung**. Bạn sao chép mẫu bên dưới để dán thử.",
-          thay: "Hai ô có dấu sao đỏ đều đã có chữ.",
-          anh: "img/noi-dung.webp",
-          moTaAnh: "Cửa sổ Nội dung đã điền quy trình khám bệnh ngoại trú có BHYT",
-          vung: { x: 3.48, y: 17.86, w: 93.04, h: 34.26 },
-          go: [
-            [4.35, 18.59, 48.7, 3.22, 1],
-            [4.52, 34.7, 48.7, 16.69, 7]
-          ],
-          mau: ["tt-quy-trinh"]
+          ngan: "Chọn file trong máy",
+          lam: "nhan",
+          viec: "Nhấn **Chọn tệp** rồi chọn file trong máy. Bạn cũng có thể kéo thả file vào khung này.",
+          thay: "Tên file hiện trong cửa sổ, nút **Lưu** sáng lên.",
+          anh: "img/tep.webp",
+          moTaAnh: "Chữ Chọn tệp ở giữa cửa sổ Tệp",
+          vung: { x: 39.57, y: 46.27, w: 20.87, h: 8.2 },
+          tai: "tt-quy-trinh",
+          luuY: "Nhận .doc, .docx, .xls, .xlsx, .pdf, .md và ảnh. Mỗi tệp tối đa 100MB.",
+          meo: "Đưa lên một, hai tệp rồi hỏi thử, ổn mới đưa tiếp. Trả lời sai là biết ngay do tài liệu nào."
         },
         {
           ngan: "Nhấn Lưu",
           lam: "nhan",
           viec: "Ở góc dưới bên phải, nhấn **Lưu**.",
-          thay: "Tài liệu hiện trong thư mục, kèm ngày giờ và người tạo.",
-          anh: "img/noi-dung.webp",
-          moTaAnh: "Nút Lưu ở góc dưới bên phải cửa sổ Nội dung",
+          thay: "Cửa sổ đóng lại, bạn trở về thư mục.",
+          anh: "img/tep.webp",
+          moTaAnh: "Nút Lưu ở góc dưới bên phải cửa sổ Tệp",
           vung: { x: 89.57, y: 90.63, w: 6.96, h: 4.69 },
           luuY: "Ô **Chia sẻ lên thư viện**: chỉ tích khi muốn Agent khác của đơn vị cùng dùng tài liệu này."
         },
@@ -755,25 +945,118 @@ const TAI_LIEU = {
           ngan: "Làm tiếp 4 thư mục",
           lam: "xem",
           viec: "Kiểm tra tài liệu vừa thêm, rồi làm tương tự với bốn thư mục còn lại.",
-          thay: "Số tài liệu cạnh tên mỗi thư mục tăng lên.",
+          thay: "Mỗi tài liệu ghi kèm ngày giờ và người tạo.",
           anh: "img/ngoai-da-luu.webp",
           moTaAnh: "Tài liệu vừa lưu xuất hiện trong thư mục",
           vung: { x: 25.74, y: 45.97, w: 70.61, h: 9.22 },
           mau: ["tt-chi-phi", "tt-phong-kham", "tt-lich", "tt-chung"],
-          luuY: "Muốn về danh sách thư mục: nhấn bước **Kỹ năng** ở cột trái, rồi nhấn lại **Thiết lập thông tin bệnh viện**."
+          luuY: "Muốn về danh sách thư mục: nhấn bước **Kỹ năng** ở cột trái, rồi nhấn lại **Thiết lập thông tin bệnh viện**.",
+          meo: "Có bản mới thì xóa bản cũ ngay. Để cả hai, Agent không biết tin bản nào."
         }
       ],
       ketQua: "Cả 5 thư mục đều có ít nhất **1 tài liệu**.",
       loiHayGap: [
         { trieuChung: "Đưa nhầm thư mục", cachXuLy: "Mở đúng thư mục, thêm lại tài liệu, rồi bỏ bản ở thư mục sai." },
         {
-          trieuChung: "Nội dung đã có trên trang web bệnh viện",
-          cachXuLy: "Ở menu **Thêm mới**, chọn **Liên kết**, dán địa chỉ trang rồi nhấn **Lưu**."
+          trieuChung: "File scan mờ, chụp nghiêng",
+          cachXuLy: "Gõ lại thành file Word rồi tải lên. Chữ không rõ thì Agent dễ đọc sai."
+        },
+        {
+          trieuChung: "File nặng quá 100MB",
+          cachXuLy: "Tách thành nhiều file, mỗi file một chủ đề. Vừa tải được, vừa dễ tìm."
+        }
+      ]
+    },
+    {
+      id: "ngoai-noi-dung",
+      bt: "noidung",
+      ten: "Gõ trực tiếp, dán liên kết hoặc YouTube",
+      tenNgan: "Gõ, dán liên kết",
+      tomTat: "Dùng khi chưa có file, hoặc nội dung đã có trên trang web, YouTube.",
+      nhom: "ngoai",
+      giaiDoan: "tri-thuc",
+      phut: 4,
+      boTro: true,
+      boiCanh: "Không phải lúc nào cũng có sẵn file. Thông báo ngắn thì gõ thẳng, nội dung đã đăng trên mạng thì chỉ cần dán địa chỉ.",
+      canTruoc: ["ngoai-tri-thuc"],
+      tiepTheo: [
+        { den: "ngoai-faq", kieu: "thuong" }
+      ],
+      buoc: [
+        {
+          ngan: "Chọn Nội dung",
+          lam: "nhan",
+          viec: "Mở menu **Thêm mới**, chọn {noidung} **Nội dung** để gõ hoặc dán chữ.",
+          thay: "Cửa sổ {noidung} **Nội dung** mở ra, có hai ô cần điền.",
+          anh: "img/ngoai-menu-trong.webp",
+          moTaAnh: "Danh sách cách thêm tri thức, mục Nội dung ở giữa",
+          vung: { x: 78.26, y: 60.18, w: 18.87, h: 4.83 }
+        },
+        {
+          ngan: "Nhập tiêu đề, nội dung",
+          lam: "nhap",
+          viec: "Nhập **Tiêu đề** và **Nội dung**. Dòng đầu tiên là dòng chỉ dẫn.",
+          thay: "Hai ô có dấu sao đỏ đều đã có chữ.",
+          anh: "img/noi-dung-2.webp",
+          moTaAnh: "Cửa sổ Nội dung đã điền quy trình khám bệnh ngoại trú có BHYT",
+          vung: { x: 3.48, y: 17.86, w: 93.04, h: 36.6 },
+          go: [
+            [4.35, 18.59, 48.7, 3.22, 1],
+            [4.52, 34.7, 60, 19.03, 8]
+          ],
+          mau: ["tt-quy-trinh"],
+          meo: "Đặt tiêu đề giống cách người ta hỏi, ví dụ “Khám BHYT cần làm gì”."
+        },
+        {
+          ngan: "Nhấn Lưu",
+          lam: "nhan",
+          viec: "Ở góc dưới bên phải, nhấn **Lưu**.",
+          thay: "Tài liệu hiện trong thư mục, kèm ngày giờ và người tạo.",
+          anh: "img/noi-dung-2.webp",
+          moTaAnh: "Nút Lưu ở góc dưới bên phải cửa sổ Nội dung",
+          vung: { x: 89.57, y: 90.63, w: 6.96, h: 4.69 }
+        },
+        {
+          ngan: "Chọn Liên kết",
+          lam: "nhan",
+          viec: "Nội dung đã có trên trang web thì mở menu **Thêm mới**, chọn {lienket} **Liên kết**.",
+          thay: "Cửa sổ {lienket} **Liên kết** mở ra.",
+          anh: "img/ngoai-menu-trong.webp",
+          moTaAnh: "Mục Liên kết trong menu Thêm mới",
+          vung: { x: 78.26, y: 54.9, w: 18.87, h: 4.83 }
+        },
+        {
+          ngan: "Dán địa chỉ trang",
+          lam: "nhap",
+          viec: "Dán địa chỉ trang web vào ô **Liên kết**, rồi nhấn **Lưu**.",
+          thay: "Nút **Lưu** chỉ sáng khi ô này đã có địa chỉ.",
+          anh: "img/lien-ket.webp",
+          moTaAnh: "Ô Liên kết trong cửa sổ Liên kết",
+          vung: { x: 3.48, y: 17.86, w: 93.04, h: 4.83 },
+          meo: "Dán đúng trang có nội dung cần dùng, đừng dán trang chủ. Trang chủ có nhiều tin không liên quan."
+        },
+        {
+          ngan: "Thêm video YouTube",
+          lam: "nhap",
+          viec: "Với video, chọn {youtube} **Youtube** trong menu, dán link video rồi nhấn **Lưu**.",
+          thay: "Cửa sổ {youtube} **YouTube** giống cửa sổ Liên kết, chỉ có một ô.",
+          anh: "img/youtube.webp",
+          moTaAnh: "Ô Liên kết trong cửa sổ YouTube",
+          vung: { x: 3.48, y: 17.86, w: 93.04, h: 4.83 },
+          meo: "Giờ khám, giá tiền, số điện thoại vẫn nên viết thành chữ. Đừng chỉ để trong video."
+        }
+      ],
+      ketQua: "Nội dung, liên kết, video vừa thêm đều hiện trong thư mục.",
+      loiHayGap: [
+        {
+          trieuChung: "Trang web thay đổi nội dung",
+          cachXuLy: "Mở lại tài liệu dạng liên kết để kiểm tra, rồi hỏi thử Agent. Nội dung hay đổi thì nên dùng file để dễ kiểm soát."
         }
       ]
     },
     {
       id: "ngoai-faq",
+      bt: "faq",
       ten: "Thêm câu hỏi thường gặp",
       tenNgan: "Câu hỏi thường gặp",
       tomTat: "Dùng cho câu hỏi lặp lại mỗi ngày. Nhập từng câu hoặc nhập nhiều câu bằng Excel.",
@@ -782,7 +1065,7 @@ const TAI_LIEU = {
       phut: 5,
       boTro: false,
       boiCanh: "Ngày nào quầy Tiếp đón cũng nghe câu “thứ Bảy có khám không”. Ta soạn sẵn câu trả lời để Agent nói đúng ý bệnh viện.",
-      canTruoc: ["ngoai-chi-dan"],
+      canTruoc: ["ngoai-tri-thuc"],
       tiepTheo: [
         { den: "ngoai-ky-nang", kieu: "thuong" }
       ],
@@ -790,7 +1073,7 @@ const TAI_LIEU = {
         {
           ngan: "Chọn Câu hỏi thường gặp",
           lam: "nhan",
-          viec: "Nhấn mũi tên cạnh **Thêm mới**, chọn **Câu hỏi thường gặp**.",
+          viec: "Nhấn mũi tên cạnh **Thêm mới**, chọn {faq} **Câu hỏi thường gặp**.",
           thay: "Cửa sổ **Câu hỏi thường gặp** mở ra.",
           anh: "img/ngoai-menu.webp",
           moTaAnh: "Mục Câu hỏi thường gặp trong menu Thêm mới",
@@ -808,7 +1091,8 @@ const TAI_LIEU = {
           go: [
             [4.35, 18.59, 48.7, 3.22, 1]
           ],
-          mau: ["tt-faq"]
+          mau: ["tt-faq"],
+          meo: "Hỏi quầy Tiếp đón 10 câu bị hỏi nhiều nhất tuần này. Đó là 10 câu nên nhập trước."
         },
         {
           ngan: "Nhập câu trả lời",
@@ -820,13 +1104,14 @@ const TAI_LIEU = {
           vung: { x: 3.57, y: 28.11, w: 92.87, h: 19.77 },
           go: [
             [4.52, 41.58, 90.96, 5.56, 2]
-          ]
+          ],
+          meo: "Trả lời thẳng ở câu đầu tiên, chi tiết để sau."
         },
         {
           ngan: "Nhấn Lưu",
           lam: "nhan",
           viec: "Ở góc dưới bên phải, nhấn **Lưu**.",
-          thay: "Danh sách có thêm thư mục màu tím **Câu hỏi thường gặp**.",
+          thay: "Danh sách có thêm thư mục màu tím {thumuctim} **Câu hỏi thường gặp**.",
           anh: "img/faq.webp",
           moTaAnh: "Nút Lưu ở góc dưới bên phải",
           vung: { x: 89.57, y: 90.63, w: 6.96, h: 4.69 }
@@ -848,7 +1133,8 @@ const TAI_LIEU = {
           anh: "img/faq-excel.webp",
           moTaAnh: "Ô Tải tệp mẫu ở giữa màn hình Nhập khẩu, có biểu tượng tải xuống bên phải",
           vung: { x: 23.39, y: 41.14, w: 53.22, h: 11.13 },
-          luuY: "Không đổi tên cột, không thêm cột trong tệp mẫu."
+          luuY: "Không đổi tên cột, không thêm cột trong tệp mẫu.",
+          meo: "Điền thử 3 đến 5 dòng, nhập vào xem đúng chưa. Ổn rồi mới điền hết."
         },
         {
           ngan: "Chọn tệp đã điền",
@@ -884,6 +1170,7 @@ const TAI_LIEU = {
     },
     {
       id: "ngoai-ky-nang",
+      bt: "kynang",
       ten: "Dạy Agent làm theo từng bước",
       tenNgan: "Kỹ năng",
       tomTat: "Dùng khi muốn Agent luôn hỏi và trả lời theo một thứ tự cố định.",
@@ -929,7 +1216,8 @@ const TAI_LIEU = {
           vung: { x: 17.3, y: 53.59, w: 64.52, h: 8.78 },
           go: [
             [18.09, 54.61, 62.96, 2.93, 1]
-          ]
+          ],
+          meo: "Ghi thêm cả lúc không dùng, ví dụ “Không dùng khi hỏi giá”. Agent sẽ ít dùng nhầm."
         },
         {
           ngan: "Viết các bước",
@@ -942,7 +1230,8 @@ const TAI_LIEU = {
           go: [
             [20, 35.87, 60.87, 12.01, 5]
           ],
-          luuY: "Chỉ gõ “1.” ở dòng đầu. Các dòng sau phần mềm tự đánh số."
+          luuY: "Chỉ gõ “1.” ở dòng đầu. Các dòng sau phần mềm tự đánh số.",
+          meo: "Mỗi bước một việc. Dài quá 7 bước thì tách thành hai kỹ năng."
         },
         {
           ngan: "Chọn tri thức",
@@ -983,6 +1272,7 @@ const TAI_LIEU = {
     },
     {
       id: "ngoai-kiem-tra",
+      bt: "gui",
       ten: "Hỏi thử Agent như một người bệnh",
       tenNgan: "Kiểm tra nhân viên AI",
       tomTat: "Bắt buộc trước khi phát hành, để bắt lỗi khi chưa ai nhìn thấy.",
@@ -1012,7 +1302,8 @@ const TAI_LIEU = {
           go: [
             [30.61, 80.53, 36.52, 3.51, 1]
           ],
-          mau: ["cl-hoi-thu-ngoai"]
+          mau: ["cl-hoi-thu-ngoai"],
+          meo: "Hỏi như người thật: viết tắt, không dấu, hỏi lạc đề, hỏi hai việc một lúc."
         },
         {
           ngan: "Nhấn gửi",
@@ -1030,7 +1321,8 @@ const TAI_LIEU = {
           thay: "Trong ảnh, Agent trả lời đúng giờ khám và nơi lấy số đã nhập ở bài trước.",
           anh: "img/ngoai-tra-loi.webp",
           moTaAnh: "Câu trả lời của Phương Linh khớp với tri thức mẫu",
-          vung: { x: 30.17, y: 48.02, w: 55.74, h: 14.93 }
+          vung: { x: 30.17, y: 48.02, w: 55.74, h: 14.93 },
+          meo: "Ghi lại câu trả lời sai. Sửa xong thì hỏi lại đúng câu đó."
         },
         {
           ngan: "Xem nguồn",
@@ -1049,7 +1341,8 @@ const TAI_LIEU = {
           thay: "Lặp lại đến khi trả lời đúng.",
           anh: "img/ngoai-tra-loi.webp",
           moTaAnh: "Bước 2 Thiết lập thông tin bệnh viện ở cột bên trái",
-          vung: { x: 2.78, y: 31.48, w: 18.26, h: 3.95 }
+          vung: { x: 2.78, y: 31.48, w: 18.26, h: 3.95 },
+          meo: "Sai thông tin thì sửa tài liệu. Sai cách nói thì sửa chỉ dẫn."
         }
       ],
       ketQua: "Hỏi 10 câu mẫu thì đúng ít nhất 9. Câu hỏi về bệnh, thuốc, hồ sơ cá nhân đều được từ chối lịch sự.",
@@ -1066,6 +1359,7 @@ const TAI_LIEU = {
     },
     {
       id: "ph-web",
+      bt: "web",
       ten: "Phát hành Agent bằng một trang web riêng",
       tenNgan: "Phát hành lên trang web",
       tomTat: "Cách nhanh nhất. Phần mềm tạo sẵn một đường dẫn, bạn chỉ việc gửi cho người bệnh.",
@@ -1116,7 +1410,8 @@ const TAI_LIEU = {
           anh: "img/kenh-web.webp",
           moTaAnh: "Ô đường dẫn và nút sao chép trong kênh Tạo trang web",
           vung: { x: 64.52, y: 71.6, w: 2.78, h: 4.69 },
-          luuY: "Có thể in đường dẫn thành mã QR, dán ở quầy Tiếp đón."
+          luuY: "Có thể in đường dẫn thành mã QR, dán ở quầy Tiếp đón.",
+          meo: "Gửi cho vài đồng nghiệp hỏi thử một ngày, ổn rồi mới gửi rộng rãi."
         }
       ],
       ketQua: "Agent có nhãn **Đã phát hành**, mở đường dẫn trên điện thoại là hỏi được.",
@@ -1133,6 +1428,7 @@ const TAI_LIEU = {
     },
     {
       id: "ph-facebook",
+      bt: "facebook",
       ten: "Kết nối Agent với Fanpage Facebook",
       tenNgan: "Phát hành lên Facebook",
       tomTat: "Agent tự trả lời tin nhắn gửi đến Fanpage của đơn vị.",
@@ -1205,7 +1501,8 @@ const TAI_LIEU = {
           anh: "img/kenh-facebook.webp",
           moTaAnh: "Nút Lưu và phát hành ở góc dưới bên phải",
           vung: { x: 86.35, y: 93.56, w: 11.57, h: 4.69 },
-          luuY: "Nếu đang tạo Agent lần đầu, nút này có tên là **Phát hành**."
+          luuY: "Nếu đang tạo Agent lần đầu, nút này có tên là **Phát hành**.",
+          meo: "Tuần đầu, mỗi ngày mở thẻ **Hội thoại** của Agent để xem khách hỏi gì, trả lời đúng chưa."
         }
       ],
       ketQua: "Dùng một tài khoản Facebook khác nhắn vào Fanpage, Agent trả lời.",
@@ -1222,6 +1519,7 @@ const TAI_LIEU = {
     },
     {
       id: "ph-zalo",
+      bt: "zalo",
       ten: "Kết nối Agent với Zalo OA",
       tenNgan: "Phát hành lên Zalo OA",
       tomTat: "Agent tự trả lời tin nhắn gửi đến Zalo OA của đơn vị.",
@@ -1291,7 +1589,8 @@ const TAI_LIEU = {
           anh: "img/kenh-zalo.webp",
           moTaAnh: "Nút Lưu và phát hành ở góc dưới bên phải",
           vung: { x: 86.35, y: 93.56, w: 11.57, h: 4.69 },
-          luuY: "Nếu đang tạo Agent lần đầu, nút này có tên là **Phát hành**."
+          luuY: "Nếu đang tạo Agent lần đầu, nút này có tên là **Phát hành**.",
+          meo: "Tuần đầu, mỗi ngày mở thẻ **Hội thoại** của Agent để xem khách hỏi gì, trả lời đúng chưa."
         }
       ],
       ketQua: "Dùng một tài khoản Zalo khác nhắn vào OA, Agent trả lời.",
@@ -1308,6 +1607,7 @@ const TAI_LIEU = {
     },
     {
       id: "ph-chatbot",
+      bt: "chatbot",
       ten: "Gắn khung chat vào trang web của đơn vị",
       tenNgan: "Gắn Chatbot vào web",
       tomTat: "Khung chat nổi ở góc trang web có sẵn. Cần người quản lý trang web làm cùng.",
@@ -1338,7 +1638,8 @@ const TAI_LIEU = {
           anh: "img/kenh-chatbot.webp",
           moTaAnh: "Ô nhập tên miền và nút Thêm",
           vung: { x: 21.65, y: 45.83, w: 48.78, h: 4.83 },
-          luuY: "Đây là phần bắt buộc. Chưa có tên miền thì phần mềm chưa tạo mã nhúng."
+          luuY: "Đây là phần bắt buộc. Chưa có tên miền thì phần mềm chưa tạo mã nhúng.",
+          meo: "Trang web mở được cả khi có www và không có www thì thêm cả hai địa chỉ."
         },
         {
           ngan: "Lấy mã nhúng",
@@ -1369,6 +1670,7 @@ const TAI_LIEU = {
     },
     {
       id: "ph-robot",
+      bt: "robot",
       ten: "Kết nối Agent với Robot lễ tân",
       tenNgan: "Kết nối Robot lễ tân",
       tomTat: "Robot đứng ở sảnh, dùng Agent để trả lời người bệnh.",
@@ -1408,7 +1710,8 @@ const TAI_LIEU = {
           thay: "Các câu này dành cho màn hình phía trên của robot.",
           anh: "img/robot-mh1.webp",
           moTaAnh: "Danh sách Câu hỏi gợi ý của Màn hình 1",
-          vung: { x: 22.17, y: 66.18, w: 47.83, h: 20.79 }
+          vung: { x: 22.17, y: 66.18, w: 47.83, h: 20.79 },
+          meo: "Viết câu gợi ý thật ngắn, dưới 10 chữ, để người đứng xa vẫn đọc được."
         },
         {
           ngan: "Thêm hình Màn hình 2",
@@ -1466,6 +1769,7 @@ const TAI_LIEU = {
     },
     {
       id: "noi-form",
+      bt: "an",
       ten: "Tạo Agent nội bộ",
       tenNgan: "Tạo Agent nội bộ",
       tomTat: "Dùng khi nhân viên hay hỏi quy chế, biểu mẫu, thủ tục trong đơn vị.",
@@ -1510,7 +1814,8 @@ const TAI_LIEU = {
             [37.13, 48.02, 36.52, 3.22, 1],
             [37.13, 54.9, 36.87, 6.15, 2]
           ],
-          mau: ["cl-noi-mo-ta"]
+          mau: ["cl-noi-mo-ta"],
+          meo: "Mô tả ghi rõ Agent phục vụ phòng nào, trả lời việc gì."
         },
         {
           ngan: "Nhấn Lưu",
@@ -1529,6 +1834,7 @@ const TAI_LIEU = {
     },
     {
       id: "noi-chi-dan",
+      bt: "thongtin",
       ten: "Viết chỉ dẫn cho Agent nội bộ",
       tenNgan: "Thiết lập thông tin chung",
       tomTat: "Quy định Agent trả lời theo quy chế nào và từ chối chuyện gì.",
@@ -1573,7 +1879,8 @@ const TAI_LIEU = {
             [28, 28.11, 65.22, 45.68, 15]
           ],
           mau: ["cl-noi-chi-dan"],
-          luuY: "Nội dung cũ có câu “Tuyệt đối không tiết lộ rằng bạn là AI”. Nên bỏ để nhân viên biết mình đang hỏi AI."
+          luuY: "Nội dung cũ có câu “Tuyệt đối không tiết lộ rằng bạn là AI”. Nên bỏ để nhân viên biết mình đang hỏi AI.",
+          meo: "Yêu cầu Agent luôn nêu tên văn bản làm căn cứ, để nhân viên tự kiểm tra lại được."
         },
         {
           ngan: "Đổi về Văn bản",
@@ -1606,7 +1913,8 @@ const TAI_LIEU = {
     },
     {
       id: "noi-tri-thuc",
-      ten: "Đưa quy chế, biểu mẫu vào Agent nội bộ",
+      bt: "tep",
+      ten: "Tải quy chế, biểu mẫu lên Agent nội bộ",
       tenNgan: "Thiết lập tri thức",
       tomTat: "Chỉ đưa văn bản đang có hiệu lực. Cập nhật mỗi khi quy chế thay đổi.",
       nhom: "noi",
@@ -1620,37 +1928,60 @@ const TAI_LIEU = {
       ],
       buoc: [
         {
-          ngan: "Nhấn Thêm nội dung",
+          ngan: "Nhấn Thêm tệp",
           lam: "nhan",
-          viec: "Nhấn ô **Thêm nội dung**. Đã có file Word, PDF thì nhấn **Thêm tệp**.",
-          thay: "Cửa sổ **Nội dung** mở ra.",
+          viec: "Nhấn ô {tep} **Thêm tệp** để tải lên file quy chế, biểu mẫu có sẵn trong máy.",
+          thay: "Cửa sổ {tep} **Tệp** mở ra.",
           anh: "img/noi-tri-thuc.webp",
-          moTaAnh: "Tám ô chọn cách thêm tri thức, ô Thêm nội dung ở góc phải hàng trên",
-          vung: { x: 79.39, y: 43.34, w: 16.96, h: 17.28 },
-          luuY: "Agent nội bộ chưa có thư mục nào. Nhiều tài liệu thì nhấn **Thêm thư mục** trước để chia cho gọn."
+          moTaAnh: "Tám ô chọn cách thêm tri thức, ô Thêm tệp nằm thứ hai ở hàng trên",
+          vung: { x: 43.65, y: 43.34, w: 16.96, h: 17.28 },
+          them: "cach",
+          luuY: "Agent nội bộ chưa có thư mục nào. Nhiều tài liệu thì nhấn {thumuc} **Thêm thư mục** trước để chia cho gọn."
         },
         {
-          ngan: "Nhập tiêu đề, nội dung",
-          lam: "nhap",
-          viec: "Nhập **Tiêu đề** và **Nội dung**. Dòng đầu ghi tên văn bản và ngày hiệu lực.",
-          thay: "Có tên văn bản thì Agent mới nêu được căn cứ khi trả lời.",
-          anh: "img/noi-noi-dung.webp",
-          moTaAnh: "Cửa sổ Nội dung đã điền quy định nghỉ phép năm",
-          vung: { x: 3.48, y: 17.86, w: 93.04, h: 31.92 },
-          go: [
-            [4.35, 18.59, 48.7, 3.22, 1],
-            [4.52, 34.7, 52.17, 14.35, 6]
-          ],
-          mau: ["tt-nghi-phep", "tt-doi-truc", "tt-bo-sung-cong"]
+          ngan: "Chọn file trong máy",
+          lam: "nhan",
+          viec: "Nhấn **Chọn tệp** rồi chọn file. Bạn cũng có thể kéo thả file vào khung này.",
+          thay: "Tên file hiện trong cửa sổ, nút **Lưu** sáng lên.",
+          anh: "img/tep.webp",
+          moTaAnh: "Chữ Chọn tệp ở giữa cửa sổ Tệp",
+          vung: { x: 39.57, y: 46.27, w: 20.87, h: 8.2 },
+          tai: "tt-nghi-phep",
+          luuY: "Nhận .doc, .docx, .xls, .xlsx, .pdf, .md và ảnh. Mỗi tệp tối đa 100MB.",
+          meo: "Chỉ đưa văn bản đã ban hành. Bản nháp, bản đang xin ý kiến thì để ngoài."
         },
         {
           ngan: "Nhấn Lưu",
           lam: "nhan",
           viec: "Ở góc dưới bên phải, nhấn **Lưu**.",
           thay: "Tài liệu hiện trong danh sách.",
-          anh: "img/noi-noi-dung.webp",
-          moTaAnh: "Nút Lưu ở góc dưới bên phải",
+          anh: "img/tep.webp",
+          moTaAnh: "Nút Lưu ở góc dưới bên phải cửa sổ Tệp",
           vung: { x: 89.57, y: 90.63, w: 6.96, h: 4.69 }
+        },
+        {
+          ngan: "Hoặc gõ trực tiếp",
+          lam: "nhan",
+          viec: "Chưa có file thì nhấn ô {noidung} **Thêm nội dung**.",
+          thay: "Cửa sổ {noidung} **Nội dung** mở ra.",
+          anh: "img/noi-tri-thuc.webp",
+          moTaAnh: "Ô Thêm nội dung ở góc phải hàng trên",
+          vung: { x: 79.39, y: 43.34, w: 16.96, h: 17.28 }
+        },
+        {
+          ngan: "Nhập nội dung, Lưu",
+          lam: "nhap",
+          viec: "Nhập **Tiêu đề** và **Nội dung**, dòng đầu là dòng chỉ dẫn. Xong nhấn **Lưu**.",
+          thay: "Dòng thứ hai ghi căn cứ và ngày hiệu lực, để Agent nêu được văn bản khi trả lời.",
+          anh: "img/noi-noi-dung-2.webp",
+          moTaAnh: "Cửa sổ Nội dung đã điền quy định nghỉ phép năm",
+          vung: { x: 3.48, y: 17.86, w: 93.04, h: 34.26 },
+          go: [
+            [4.35, 18.59, 48.7, 3.22, 1],
+            [4.52, 34.7, 60.87, 16.69, 7]
+          ],
+          mau: ["tt-nghi-phep", "tt-doi-truc", "tt-bo-sung-cong"],
+          meo: "Quy chế dài thì tách theo việc nhân viên hay hỏi: nghỉ phép, đổi trực, bổ sung công."
         },
         {
           ngan: "Thêm tài liệu tiếp",
@@ -1673,6 +2004,7 @@ const TAI_LIEU = {
     },
     {
       id: "noi-lien-ket",
+      bt: "ketnoi",
       ten: "Cho Agent gọi Agent khác trả lời giúp",
       tenNgan: "Kỹ năng, Liên kết",
       tomTat: "Dùng khi muốn chuyển câu hỏi chuyên môn cho Agent AVA có sẵn.",
@@ -1722,7 +2054,8 @@ const TAI_LIEU = {
           anh: "img/noi-vai-tro.webp",
           moTaAnh: "Ô Vai trò trong luồng có hướng dẫn mờ bên trong",
           vung: { x: 27.74, y: 28.7, w: 44.52, h: 59.59 },
-          mau: ["cl-noi-lien-ket"]
+          mau: ["cl-noi-lien-ket"],
+          meo: "Mỗi Agent liên kết chỉ nên lo một mảng việc."
         },
         {
           ngan: "Nhấn Lưu",
@@ -1744,6 +2077,7 @@ const TAI_LIEU = {
     },
     {
       id: "noi-kiem-tra",
+      bt: "gui",
       ten: "Hỏi thử Agent như một nhân viên",
       tenNgan: "Kiểm tra nhân viên AI",
       tomTat: "Bắt buộc trước khi phát hành. Nhớ thử cả câu hỏi Agent phải từ chối.",
@@ -1766,7 +2100,8 @@ const TAI_LIEU = {
           anh: "img/noi-hoi.webp",
           moTaAnh: "Ô chat trống ở màn hình Sẵn sàng kiểm tra",
           vung: { x: 26.7, y: 78.62, w: 69.57, h: 7.17 },
-          mau: ["cl-hoi-thu-noi"]
+          mau: ["cl-hoi-thu-noi"],
+          meo: "Nhớ hỏi thử lương, kỷ luật của người khác. Agent phải từ chối."
         },
         {
           ngan: "Đọc câu trả lời",
@@ -1798,6 +2133,7 @@ const TAI_LIEU = {
     },
     {
       id: "noi-phat-hanh",
+      bt: "phathanh",
       ten: "Chọn người được dùng rồi phát hành",
       tenNgan: "Phát hành",
       tomTat: "Quyết định phòng nào, ai được hỏi Agent, rồi đưa vào dùng.",
@@ -1828,7 +2164,8 @@ const TAI_LIEU = {
           anh: "img/noi-quyen.webp",
           moTaAnh: "Cửa sổ Chọn đối tượng phát hành có hai lựa chọn",
           vung: { x: 21.65, y: 37.48, w: 56.7, h: 23.87 },
-          luuY: "Không bật mục nào thì chỉ người tạo Agent dùng được."
+          luuY: "Không bật mục nào thì chỉ người tạo Agent dùng được.",
+          meo: "Mở cho một phòng dùng thử trước, góp ý xong mới mở cho cả đơn vị."
         },
         {
           ngan: "Sửa lời chào",
@@ -1868,6 +2205,7 @@ const TAI_LIEU = {
     },
     {
       id: "sua-agent",
+      bt: "sua",
       ten: "Sửa Agent rồi phát hành lại",
       tenNgan: "Sửa, phát hành lại",
       tomTat: "Làm khi đổi giờ khám, đổi quy chế. Sửa xong phải phát hành lại thì mới có hiệu lực.",
@@ -1907,7 +2245,8 @@ const TAI_LIEU = {
           thay: "Khung **Xem trước và kiểm tra** bên phải để hỏi thử ngay sau khi sửa.",
           anh: "img/sua-tri-thuc.webp",
           moTaAnh: "Cột menu bên trái của màn hình sửa Agent",
-          vung: { x: 2.78, y: 11.71, w: 14.52, h: 37.48 }
+          vung: { x: 2.78, y: 11.71, w: 14.52, h: 37.48 },
+          meo: "Hẹn lịch rà tài liệu mỗi tháng một lần và giao cho đúng một người phụ trách."
         },
         {
           ngan: "Phát hành lại",
@@ -1940,6 +2279,7 @@ const TAI_LIEU = {
     },
     {
       id: "dao-tao",
+      bt: "daotao",
       ten: "Sửa Agent bằng cách nhắn tin",
       tenNgan: "Đào tạo Agent",
       tomTat: "Nhắn yêu cầu bằng lời, phần mềm đề xuất chỗ sửa thay vì bạn tự tìm từng ô.",
@@ -1969,7 +2309,8 @@ const TAI_LIEU = {
           moTaAnh: "Ô chat ở cuối màn hình Đào tạo Agent",
           vung: { x: 21.13, y: 86.82, w: 75.22, h: 7.17 },
           mau: ["cl-dao-tao"],
-          luuY: "Đọc kỹ đề xuất trước khi đồng ý. Sửa xong nhớ hỏi thử và phát hành lại."
+          luuY: "Đọc kỹ đề xuất trước khi đồng ý. Sửa xong nhớ hỏi thử và phát hành lại.",
+          meo: "Nhắn kèm ví dụ: câu hỏi, câu trả lời đang sai, câu đúng bạn muốn."
         }
       ],
       ketQua: "Hỏi thử một câu liên quan, Agent trả lời theo cách bạn vừa yêu cầu.",
@@ -2085,11 +2426,13 @@ CHỈ DẪN CHO AGENT
 
 Yêu cầu:
 - Giữ nguyên mọi con số, ngày, giờ, địa điểm, số điện thoại. Không thêm thông tin không có trong văn bản.
-- Dòng đầu ghi đơn vị áp dụng và ngày hiệu lực.
+- Dòng 1 của mỗi tài liệu viết theo mẫu: "Chỉ dẫn: Dùng khi [ai] hỏi về [việc gì]. Không dùng cho [việc gì]."
+- Dòng 2 ghi đơn vị áp dụng và ngày hiệu lực.
 - Mỗi chủ đề một tài liệu riêng, tiêu đề viết theo cách người dùng hay hỏi.
 - Việc có trình tự thì viết "Bước 1:", "Bước 2:", mỗi bước một dòng.
 - Bỏ phần căn cứ pháp lý dài, chỉ giữ tên và số văn bản.
 - Chỗ nào văn bản không rõ, ghi [CẦN HỎI LẠI: ...], không tự suy đoán.
+- Phần nào trùng nhau hoặc đã hết hiệu lực thì liệt kê riêng để tôi bỏ, không đưa vào tài liệu.
 - Cuối cùng viết 5 câu hỏi thường gặp kèm câu trả lời lấy từ chính văn bản này.
 
 Văn bản:
@@ -2114,7 +2457,8 @@ Kiểm tra giúp tôi có tài liệu nào trùng hoặc mâu thuẫn về giờ
       ten: "Quy trình khám bệnh ngoại trú có BHYT",
       noi: "Thư mục Các quy trình, thủ tục tiếp nhận bệnh nhân",
       tep: "ngoai-1-quy-trinh-kham-bhyt.docx",
-      noiDung: `Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ 01/01/2027.
+      noiDung: `Chỉ dẫn: Dùng khi người bệnh hỏi các bước đi khám bằng thẻ BHYT. Không dùng cho khám dịch vụ, cấp cứu.
+Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ 01/01/2027.
 Bước 1: Lấy số thứ tự tại quầy Tự động, tầng 1 nhà A.
 Bước 2: Nộp căn cước công dân và thẻ BHYT tại quầy Tiếp đón số 1 đến số 4.
 Bước 3: Đến phòng khám ghi trên phiếu, chờ gọi tên.
@@ -2129,7 +2473,8 @@ Bước 6: Thanh toán tại quầy Thu ngân và nhận thuốc tại quầy D�
       ten: "Chi phí khám và hình thức thanh toán",
       noi: "Thư mục Chi phí khám chữa bệnh và các thông tin liên quan",
       tep: "ngoai-2-chi-phi-kham.docx",
-      noiDung: `Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ [ngày/tháng/năm]. Căn cứ: [số quyết định ban hành bảng giá].
+      noiDung: `Chỉ dẫn: Dùng khi người bệnh hỏi giá khám, cách thanh toán, lấy hóa đơn. Không tự cộng, không ước tính tổng chi phí.
+Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ [ngày/tháng/năm]. Căn cứ: [số quyết định ban hành bảng giá].
 Khám thường: [số tiền] đồng mỗi lượt.
 Khám theo yêu cầu: [số tiền] đồng mỗi lượt.
 Siêu âm ổ bụng: [số tiền] đồng.
@@ -2146,7 +2491,8 @@ Lấy hóa đơn: báo tại quầy Thu ngân trong ngày thanh toán.`
       ten: "Vị trí các phòng khám chuyên khoa",
       noi: "Thư mục Danh sách, vị trí phòng khám chuyên ngành",
       tep: "ngoai-3-vi-tri-phong-kham.docx",
-      noiDung: `Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Cập nhật ngày 01/01/2027.
+      noiDung: `Chỉ dẫn: Dùng khi người bệnh hỏi phòng khám ở đâu, đi đường nào. Không dùng để tư vấn nên khám khoa nào.
+Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Cập nhật ngày 01/01/2027.
 Phòng khám Nội: phòng 201, tầng 2 nhà A.
 Phòng khám Ngoại: phòng 203, tầng 2 nhà A.
 Phòng khám Nhi: phòng 105, tầng 1 nhà B.
@@ -2164,7 +2510,8 @@ Chỉ đường: từ cổng chính đi thẳng là nhà A. Nhà B bên trái, n
       ten: "Giờ khám bệnh và giờ thăm người bệnh",
       noi: "Thư mục Lịch hoạt động, khám chữa bệnh",
       tep: "ngoai-4-gio-lam-viec.docx",
-      noiDung: `Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ 01/01/2027.
+      noiDung: `Chỉ dẫn: Dùng khi người bệnh hỏi giờ khám, giờ lấy số, giờ thăm người bệnh.
+Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ 01/01/2027.
 Thứ Hai đến thứ Sáu: sáng 7h00 đến 11h30, chiều 13h30 đến 16h30.
 Thứ Bảy: sáng 7h00 đến 11h30, có khám BHYT.
 Chủ nhật và ngày lễ: chỉ trực cấp cứu.
@@ -2180,7 +2527,8 @@ Khoa Cấp cứu: 24 giờ mỗi ngày, 7 ngày mỗi tuần.`
       ten: "Thông tin chung và liên hệ",
       noi: "Thư mục Thông tin chung về bệnh viện - cơ sở y tế",
       tep: "ngoai-5-thong-tin-chung.docx",
-      noiDung: `Tên đơn vị: Bệnh viện Đa khoa Mẫu.
+      noiDung: `Chỉ dẫn: Dùng khi người bệnh hỏi địa chỉ, số điện thoại, chỗ gửi xe, tiện ích hoặc muốn góp ý.
+Tên đơn vị: Bệnh viện Đa khoa Mẫu.
 Địa chỉ: [số nhà, đường, phường/xã, tỉnh/thành phố].
 Hotline: [số Hotline], trực [khung giờ].
 Cấp cứu: [số điện thoại khoa Cấp cứu], 24 giờ mỗi ngày.
@@ -2314,7 +2662,8 @@ Không dùng khi hỏi quy định nghỉ phép, đổi trực. Những câu đ�
       ten: "Quy định nghỉ phép năm (bản mẫu)",
       noi: "Bước Thiết lập tri thức của Agent nội bộ",
       tep: "noi-bo-1-nghi-phep.docx",
-      noiDung: `Căn cứ: Quy chế làm việc của Bệnh viện Đa khoa Mẫu, Điều 8. Hiệu lực từ 01/01/2027.
+      noiDung: `Chỉ dẫn: Dùng khi nhân viên hỏi số ngày phép, cách xin nghỉ, nghỉ đột xuất. Không dùng cho nghỉ ốm, thai sản.
+Căn cứ: Quy chế làm việc của Bệnh viện Đa khoa Mẫu, Điều 8. Hiệu lực từ 01/01/2027.
 Đối tượng: cán bộ, nhân viên làm việc đủ 12 tháng. Số ngày phép: 12 ngày mỗi năm.
 Bước 1: Gửi đơn xin nghỉ cho trưởng khoa trước ít nhất 3 ngày làm việc.
 Bước 2: Trưởng khoa duyệt và bố trí người trực thay.
@@ -2328,7 +2677,8 @@ Nghỉ đột xuất: báo trưởng khoa trước giờ làm, nộp đơn bổ 
       ten: "Quy định đổi ca trực (bản mẫu)",
       noi: "Bước Thiết lập tri thức của Agent nội bộ",
       tep: "noi-bo-2-doi-ca-truc.docx",
-      noiDung: `Căn cứ: Quy chế làm việc của Bệnh viện Đa khoa Mẫu, Điều 10. Hiệu lực từ 01/01/2027.
+      noiDung: `Chỉ dẫn: Dùng khi nhân viên hỏi cách đổi ca trực. Không dùng cho việc xin nghỉ phép.
+Căn cứ: Quy chế làm việc của Bệnh viện Đa khoa Mẫu, Điều 10. Hiệu lực từ 01/01/2027.
 Người được đổi trực: cùng khoa, cùng vị trí chuyên môn.
 Bước 1: Hai người thống nhất ngày trực đổi cho nhau.
 Bước 2: Gửi giấy đề nghị đổi trực cho trưởng khoa trước ít nhất 1 ngày.
@@ -2343,7 +2693,8 @@ Chưa được duyệt thì người có tên trong lịch vẫn chịu trách n
       ten: "Bổ sung công khi quên chấm vân tay (bản mẫu)",
       noi: "Bước Thiết lập tri thức của Agent nội bộ",
       tep: "noi-bo-3-bo-sung-cong.docx",
-      noiDung: `Căn cứ: Quy chế làm việc của Bệnh viện Đa khoa Mẫu, Điều 12. Hiệu lực từ 01/01/2027.
+      noiDung: `Chỉ dẫn: Dùng khi nhân viên quên chấm công hoặc cần bổ sung công.
+Căn cứ: Quy chế làm việc của Bệnh viện Đa khoa Mẫu, Điều 12. Hiệu lực từ 01/01/2027.
 Áp dụng khi: quên chấm công, máy chấm công hỏng, đi công tác hoặc trực ngoài viện.
 Bước 1: Lập đề nghị cập nhật công, ghi rõ ngày, giờ vào, giờ ra, lý do.
 Bước 2: Trưởng khoa xác nhận.
@@ -2381,24 +2732,47 @@ var theoId={},mauId={},nh={},gd={};
 B.forEach(function(b,i){b.stt=i;theoId[b.id]=b});T.mau.forEach(function(m){mauId[m.id]=m});
 T.nhom.forEach(function(v){nh[v.id]=v});T.giaiDoan.forEach(function(g,i){g.so=i+1;gd[g.id]=g});
 var LAM={"nhan":"Nhấn vào đây","nhan-dup":"Nhấn đúp vào đây","nhap":"Nhập ở đây","chon":"Chọn ở đây","bat":"Bật ở đây","xem":"Xem chỗ này"};
-var HINH={home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",gon:"M4 5h16v14H4zM10 5v14M7 10l-1.5 2L7 14",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",cau:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",tl:"M7 3h7l4 4v14H7zM10 11h5M10 15h5"};
+var HINH={tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.500h.1M11 10.500h.1M15 10.500h.1M8 14h8",chon:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.500 12l2.500 2.500 4.500-4.500",bat:"M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",gach:"M6 6l12 12M18 6L6 18",home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",gon:"M4 5h16v14H4zM10 5v14M7 10l-1.5 2L7 14",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",cau:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",tl:"M7 3h7l4 4v14H7zM10 11h5M10 15h5"};
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+HINH[n]+'"/></svg>'}
+/* bieu tuong cua phan mem, 8 cot x 4 hang trong img/bieu-tuong-1.webp. Trong noi dung viet {tep} la hien bieu tuong Tep */
+var BT="thuvien thumuc tep lienket noidung faq youtube drive ghichep thumuctim gui linh thongtin benhvien kynang quytac daotao phathanh sua ds mau ketnoi facebook zalo web chatbot zalocn robot an gau bacham home".split(" ");
+function bt(n,c){var i=BT.indexOf(n);return i<0?"":'<i class="bt'+(c?" "+c:"")+'" style="background-position:'+(i%8/7*100).toFixed(2)+'% '+((i>>3)/3*100).toFixed(2)+'%" aria-hidden="true"></i>'}
 /* luu tien do */
 var KHOA="agentwork-huong-dan-v2",luu={xong:{},cuoi:null,loc:"",gon:false};
 try{var s0=JSON.parse(localStorage.getItem(KHOA)||"null");if(s0&&s0.xong)luu=s0}catch(e){}
 function ghi(){try{localStorage.setItem(KHOA,JSON.stringify(luu))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function md(s){return esc(s||"").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
-function tron(s){return (s||"").replace(/\*\*/g,"")}
+function md(s){return esc(s||"").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\{(\w+)\} ?/g,function(m,n){return BT.indexOf(n)<0?m:bt(n)+"&nbsp;"})}
+function tron(s){return (s||"").replace(/\*\*/g,"").replace(/\{(\w+)\} ?/g,function(m,n){return BT.indexOf(n)<0?m:""})}
 function bo(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
 function anh(p){return (window.ANH&&window.ANH[p])||p}
 function soXong(){return B.filter(function(b){return luu.xong[b.id]}).length}
 function url(p,id,b){return "#/"+p+(id?"/"+id+(b?"/"+b:""):"")}
+document.documentElement.style.setProperty("--bt",'url("'+new URL(anh("img/bieu-tuong-1.webp"),location.href).href+'")');
 var thongBao="",hen;
 function bao(t){var c=document.querySelector(".thong");if(c)c.remove();var d=document.createElement("div");d.className="thong";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(hen);hen=setTimeout(function(){d.remove()},2400)}
 
 /* ===== san khau: anh, vung sang, mui ten, con tro ===== */
+var KIEU={"nhan":["tay","Nhấn chuột"],"nhan-dup":["tay","Nhấn đúp chuột"],"nhap":["phim","Gõ chữ"],"chon":["chon","Chọn"],"bat":["bat","Bật công tắc"],"xem":["mat","Đọc và xem"]};
+function dem2(st,i,n,doan){return '<p class="buoc-so">Bước '+i+'/'+n+'<span class="kieu">'+ic(KIEU[st.lam][0])+KIEU[st.lam][1]+'</span></p>'+(doan?'<div class="doan" aria-hidden="true">'+Array(n).fill(0).map(function(_,k){return '<i class="'+(k<i-1?"r":k==i-1?"n":"")+'"></i>'}).join("")+'</div>':'')}
+/* ===== minh hoa dung hinh ve thay anh chup ===== */
+function d(x){return ' style="--d:'+x+'"'}
+function haiLoai(nut){
+ var h=nut?"h2":"h3";
+ return '<div class="loai"><article class="lo ngoai hien"'+d(.05)+'><div class="lo-dau">'+bt("linh","lon")+'<div><'+h+'>Agent bên ngoài</'+h+'><span>Ví dụ: Phương Linh</span></div></div><p>Do đơn vị đưa ra để <strong>trực tiếp trả lời mọi người</strong>: người bệnh, khách hàng, người dân.</p><div class="chat"><p class="hoi hien"'+d(.6)+'>Thứ Bảy có khám BHYT không?</p><p class="dap hien"'+d(1.5)+'>Dạ có ạ, sáng thứ Bảy từ 7h00 đến 11h30.</p></div><p class="o-dau">Trò chuyện qua: '+["web","facebook","zalo","chatbot","robot"].map(function(x){return bt(x)}).join("")+'</p>'+(nut?'<a class="nut vienx" href="#/toan-bo/mo-mau/1">Tạo Agent bên ngoài</a>':'')+'</article>'+
+ '<article class="lo noi hien"'+d(.2)+'><div class="lo-dau">'+bt("an","lon")+'<div><'+h+'>Agent nội bộ</'+h+'><span>Ví dụ: Minh An</span></div></div><p><strong>Trả lời, hỗ trợ nhân viên trong đơn vị</strong>: quy chế, biểu mẫu, thủ tục.</p><div class="chat"><p class="hoi hien"'+d(2.3)+'>Xin nghỉ phép phải báo trước mấy ngày?</p><p class="dap hien"'+d(3.2)+'>Anh/chị gửi đơn cho trưởng khoa trước ít nhất 3 ngày làm việc ạ.</p></div><p class="o-dau" style="flex-wrap:nowrap">'+ic("mat")+'Chỉ phòng ban, nhân viên được chọn mới dùng được.</p>'+(nut?'<a class="nut vienx" href="#/toan-bo/noi-form/1">Tạo Agent nội bộ</a>':'')+'</article></div>'}
+var TRANH={
+ loai:function(){return haiLoai(false)},
+ sang:function(){var t=1;function li(b,x,y){t+=.35;return '<li class="hien"'+d((t-1).toFixed(2))+'>'+bt(b)+'<span><b>'+x+'</b><small>'+y+'</small></span></li>'}
+  return '<div class="locra"><div class="dung"><h3><i class="dau-tron">'+ic("tich")+'</i>Đưa lên</h3><ul>'+li("tep","Quy trình khám BHYT","Đang áp dụng, người bệnh hỏi mỗi ngày")+li("tep","Bảng giá dịch vụ hiện hành","Có số quyết định, có ngày hiệu lực")+li("faq","20 câu hỏi hay gặp ở quầy","Đã có người phụ trách kiểm tra")+li("lienket","Trang giới thiệu chuyên khoa","Đúng trang cần dùng")+'</ul></div><div class="sai"><h3><i class="dau-tron">'+ic("gach")+'</i>Để ngoài</h3><ul>'+li("tep","Bảng giá năm 2023","Đã hết hiệu lực")+li("tep","Danh sách người bệnh","Có thông tin riêng tư")+li("tep","Biên bản họp giao ban","Người hỏi không cần")+li("thumuc","Cả thư mục “Tài liệu chung”","Chưa ai rà lại bên trong")+'</ul></div></div>'},
+ dong:function(){return '<div class="to-giay hien"'+d(.05)+'><h3>'+bt("noidung")+'Quy trình khám bệnh ngoại trú có BHYT</h3><p class="cd">Chỉ dẫn: <u>Dùng khi người bệnh hỏi các bước đi khám bằng thẻ BHYT.</u> <s>Không dùng cho khám dịch vụ, cấp cứu.</s></p><p>Đơn vị áp dụng: Bệnh viện Đa khoa Mẫu. Hiệu lực từ 01/01/2027.</p><p>Bước 1: Lấy số thứ tự tại quầy Tự động, tầng 1 nhà A.</p><p>Bước 2: Nộp căn cước công dân và thẻ BHYT tại quầy Tiếp đón.</p></div><div class="chi hien"'+d(.9)+'><span><i class="v" style="background:var(--luc)"></i>Khi nào dùng tài liệu này</span><span><i class="v" style="background:#c62f2f"></i>Khi nào không dùng</span></div>'},
+ so:function(){var c=[["Khám buổi sáng, trừ ngày nghỉ.","Thứ Hai đến thứ Sáu: sáng 7h00 đến 11h30, chiều 13h30 đến 16h30."],["Giá khám như thông báo trước.","Khám thường: ghi rõ số tiền mỗi lượt, kèm số quyết định."],["Liên hệ phòng TCCB để được giải quyết.","Gửi đơn cho Phòng Tổ chức cán bộ trước ngày 25 hằng tháng."]];
+  return '<div class="sosanh"><h3 class="sai-h" style="color:#b42323">Khó hiểu</h3><h3 style="color:var(--luc)">Rõ ràng</h3>'+c.map(function(x,i){return '<div class="sai hien"'+d(.2+i*.8)+'><h3><i class="dau-tron">'+ic("gach")+'</i>Không nên</h3>'+x[0]+'</div><div class="dung hien"'+d(.6+i*.8)+'><h3><i class="dau-tron">'+ic("tich")+'</i>Nên</h3>'+x[1]+'</div>'}).join("")+'</div>'}};
+function cacCach(b,phan){return '<section class="caccach"><h2>Các cách đưa tri thức vào Agent</h2><ul>'+T.cach.map(function(c,i){var u=c[b.nhom]?c[b.nhom].split("/"):null,t=bt(c.bt,"to")+'<span><b>'+esc(c.ten)+'</b>'+esc(c.dung)+(u?'<em>Xem cách làm</em>':'')+'</span>';return '<li class="hien"'+d((.1+i*.07).toFixed(2))+'>'+(u?'<a href="'+url(phan,u[0],u[1])+'">'+t+'</a>':'<div>'+t+'</div>')+'</li>'}).join("")+'</ul></section>'}
+function hopMeo(t){return t?'<div class="meo"><b class="td">'+bt("gau")+'Mẹo</b>'+md(t)+'</div>':''}
+function nutTai(st){if(!st.tai)return "";var m=mauId[st.tai];return '<a class="nut vienx lay" href="'+esc((window.TEP&&window.TEP[m.tep])||"mau/"+m.tep)+'" download="'+esc(m.tep)+'">'+ic("tai")+'Tải file Word mẫu để thử</a>'}
 function khungAnh(st,i,cuon){
+ if(st.tranh)return '<div class="c-anh"><div class="tranh">'+TRANH[st.tranh]()+'</div></div>';
  return '<div class="c-anh"><div class="khung" data-b="'+i+'"'+(cuon?' data-tinh="1"':'')+'><img src="'+esc(anh(st.anh))+'" width="'+RONG+'" height="'+CAO+'" alt="'+esc(st.moTaAnh)+'"'+(cuon?' loading="lazy"':'')+'><button type="button" class="vung"'+(cuon?' tabindex="-1" aria-hidden="true" data-f="khong"':' data-f="vung" aria-label="'+LAM[st.lam]+'. Nhấn để sang bước tiếp theo"')+'></button><svg class="mt" aria-hidden="true"></svg></div><div class="duoi-anh">'+(cuon?"":'<button type="button" class="phu" data-f="xem-lai">'+ic("lai")+'Xem lại thao tác</button>')+'<button type="button" class="phu" data-f="zoom" hidden>'+ic("mat")+'<span>Xem cả màn hình</span></button>'+(st.nguonAnh?'<span>'+esc(st.nguonAnh)+'</span>':'')+'</div></div>'}
 function kep(a,b,c){return Math.max(a,Math.min(b,c))}
 function dat(k,st,gan,ngay){ /* tinh vi tri, tra ve khung vung sang */
@@ -2462,26 +2836,28 @@ function ganKhung(g){g.querySelectorAll(".khung").forEach(function(k){var im=k.q
 /* ===== mau de dan ===== */
 function theMau(m,mo){
  var n=m.noiDung.split("\n").length,nd=esc(m.noiDung).replace(/\[[^\]\n]+\]/g,'<span class="cho">$&</span>');
- return '<section class="mau o-the" id="mau-'+m.id+'"><div class="mau-dau"><i>'+ic(m.nhom=="cau-lenh"?"cau":"tl")+'</i><div><h3>'+esc(m.ten)+'</h3><p>Dán vào: '+esc(m.noi)+'</p></div><button type="button" class="nut" data-f="mo-mau" aria-expanded="'+!!mo+'">'+(mo?"Thu gọn":"Xem "+n+" dòng")+'</button>'+(m.tep?'<a class="nut" href="'+esc((window.TEP&&window.TEP[m.tep])||"mau/"+m.tep)+'" download="'+esc(m.tep)+'">'+ic("tai")+'File Word</a>':'')+'<button type="button" class="nut vienx" data-chep="'+m.id+'">'+ic("chep")+'Sao chép</button></div><pre data-n="'+n+'"'+(mo?'':' hidden')+'>'+nd+'</pre></section>'}
+ return '<section class="mau o-the" id="mau-'+m.id+'"><div class="mau-dau"><i>'+(m.nhom=="cau-lenh"?ic("cau"):bt(m.id.indexOf("tt-faq")==0?"faq":"noidung"))+'</i><div><h3>'+esc(m.ten)+'</h3><p>Dán vào: '+esc(m.noi)+'</p></div><button type="button" class="nut" data-f="mo-mau" aria-expanded="'+!!mo+'">'+(mo?"Thu gọn":"Xem "+n+" dòng")+'</button>'+(m.tep?'<a class="nut" href="'+esc((window.TEP&&window.TEP[m.tep])||"mau/"+m.tep)+'" download="'+esc(m.tep)+'">'+ic("tai")+'File Word</a>':'')+'<button type="button" class="nut vienx" data-chep="'+m.id+'">'+ic("chep")+'Sao chép</button></div><pre data-n="'+n+'"'+(mo?'':' hidden')+'>'+nd+'</pre></section>'}
 function chep(id){var t=mauId[id].noiDung;function cu(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();bao(ok?"Đã sao chép. Mở Agentwork và dán vào.":"Trình duyệt chặn sao chép. Mở nội dung rồi bôi đen để chép.")}
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){bao("Đã sao chép. Mở Agentwork và dán vào.")},cu);else cu()}
 
 /* ===== mot bai, dung chung hai phan ===== */
 function hop(c,n,t,nd){return nd?'<div class="'+c+'"><b>'+ic(n)+t+'</b>'+md(nd)+'</div>':''}
 function veBai(b,che,phan){
- var n=b.buoc.length,so=typeof che=="number",p2=phan=="tuy-chon",nutTat=che=="xong"?'':'<a class="nho-nut" href="'+(so?url(phan,b.id,"tat-ca"):url(phan,b.id,1))+'" data-f="tatca" aria-label="'+(so?"Xem tất cả bước":"Xem từng bước")+'">'+ic("ds")+'<span>'+(so?"Tất cả bước":"Từng bước")+'</span></a>',h='<article class="bai'+(che>1?' tiep-buoc':'')+(so?' vao':'')+'">'+(p2?'<div class="dau-bang"><a class="nho-nut" href="#/tuy-chon" data-f="dong">'+ic("trai")+'Về bản đồ</a>'+nutTat.replace("<span>","").replace("</span>","")+'</div>':'')+'<div class="vet"><span>'+esc(nh[b.nhom].ten)+'</span><span>›</span><span>'+esc(gd[b.giaiDoan].ten)+'</span>'+(che==1||che=="tat-ca"?'<span class="nhan">Khoảng '+b.phut+' phút</span>':'')+(b.boTro?'<span class="nhan">Không bắt buộc</span>':'')+'</div><div class="hd"><h1 tabindex="-1">'+esc(b.ten)+'</h1>'+(p2?'':nutTat)+'</div>'+(che==1||che=="tat-ca"?'<p class="bc">'+md(b.boiCanh)+'</p>':'');
+ var n=b.buoc.length,so=typeof che=="number",p2=phan=="tuy-chon",nutTat=che=="xong"?'':'<a class="nho-nut" href="'+(so?url(phan,b.id,"tat-ca"):url(phan,b.id,1))+'" data-f="tatca" aria-label="'+(so?"Xem tất cả bước":"Xem từng bước")+'">'+ic("ds")+'<span>'+(so?"Tất cả bước":"Từng bước")+'</span></a>',h='<article class="bai'+(che>1?' tiep-buoc':'')+(so?' vao':'')+'">'+(p2?'<div class="dau-bang"><a class="nho-nut" href="#/tuy-chon" data-f="dong">'+ic("trai")+'Về bản đồ</a>'+nutTat.replace("<span>","").replace("</span>","")+'</div>':'')+'<div class="vet"><span>'+esc(nh[b.nhom].ten)+'</span><span>›</span><span>'+esc(gd[b.giaiDoan].ten)+'</span>'+(che==1||che=="tat-ca"?'<span class="nhan">Khoảng '+b.phut+' phút</span>':'')+(b.boTro?'<span class="nhan">Không bắt buộc</span>':'')+'</div><div class="hd"><span class="o-bt">'+bt(b.bt)+'</span><h1 tabindex="-1">'+esc(b.ten)+'</h1>'+(p2?'':nutTat)+'</div>'+(che==1||che=="tat-ca"?'<p class="bc">'+md(b.boiCanh)+'</p>':'');
  if(p2&&!(che>1)&&b.canTruoc.length)h+='<div class="truoc"><span>Cần làm trước:</span>'+b.canTruoc.map(function(i){return '<a href="'+url(phan,i,1)+'">'+(luu.xong[i]?"✓ ":"")+esc(theoId[i].tenNgan)+'</a>'}).join("")+'</div>';
  if(che=="tat-ca"){
-  h+='<ol class="tatca">'+b.buoc.map(function(s,i){return '<li class="o-the"><p class="buoc-so">Bước '+(i+1)+'/'+n+'</p><p class="viec">'+md(s.viec)+'</p>'+khungAnh(s,i,true)+hop("thay","mat","Bạn sẽ thấy",s.thay)+hop("luu","den","Lưu ý",s.luuY)+(s.mau?'<div class="mau-nhom">'+s.mau.map(function(m){return theMau(mauId[m],false)}).join("")+'</div>':'')+'</li>'}).join("")+'</ol>'+veHet(b,phan);
+  h+='<ol class="tatca">'+b.buoc.map(function(s,i){return '<li class="o-the">'+dem2(s,i+1,n)+'<p class="viec">'+md(s.viec)+'</p>'+khungAnh(s,i,true)+hop("thay","mat","Bạn sẽ thấy",s.thay)+hop("luu","den","Lưu ý",s.luuY)+hopMeo(s.meo)+nutTai(s)+(s.them?cacCach(b,phan):"")+(s.mau?'<div class="mau-nhom">'+s.mau.map(function(m){return theMau(mauId[m],false)}).join("")+'</div>':'')+'</li>'}).join("")+'</ol>'+veHet(b,phan);
  }else if(che=="xong")h+=veHet(b,phan);
  else{
   var i=che-1,s=b.buoc[i];
-  h+='<div class="san"><div class="c-chu"><p class="buoc-so">Bước '+che+'/'+n+'</p><p class="viec">'+md(s.viec)+'</p></div>'+khungAnh(s,i)+'<div class="c-duoi">'+hop("thay","mat","Bạn sẽ thấy",s.thay)+hop("luu","den","Lưu ý",s.luuY)+(s.mau?(s.mau.length==1?'<button type="button" class="nut vienx lay" data-chep="'+s.mau[0]+'">'+ic("chep")+(mauId[s.mau[0]].nhom=="cau-lenh"?"Sao chép mẫu này":"Sao chép tri thức mẫu")+'</button>':'<button type="button" class="nut vienx lay" data-f="xuong">Xem '+s.mau.length+' mẫu bên dưới</button>'):'')+'</div></div>';
+  h+='<div class="san"><div class="c-chu">'+dem2(s,che,n,true)+'<p class="viec">'+md(s.viec)+'</p></div>'+khungAnh(s,i)+'<div class="c-duoi">'+hop("thay","mat","Bạn sẽ thấy",s.thay)+hop("luu","den","Lưu ý",s.luuY)+hopMeo(s.meo)+nutTai(s)+(s.mau?(s.mau.length==1?'<button type="button" class="nut vienx lay" data-chep="'+s.mau[0]+'">'+ic("chep")+(mauId[s.mau[0]].nhom=="cau-lenh"?"Sao chép mẫu này":"Sao chép tri thức mẫu")+'</button>':'<button type="button" class="nut vienx lay" data-f="xuong">Xem '+s.mau.length+' mẫu bên dưới</button>'):'')+'</div></div>';
+  if(s.them)h+=cacCach(b,phan);
   if(s.mau)h+='<div class="mau-nhom"><h2 id="mau-buoc">Mẫu dùng cho bước này</h2>'+s.mau.map(function(m){return theMau(mauId[m],s.mau.length==1&&mauId[m].noiDung.split("\n").length<=9)}).join("")+'</div>';
  }
  return h+'</article>'}
 function veHet(b,phan){
- return '<div class="het o-the"><div class="dau-het"><i>'+ic("tich")+'</i><div><h2>Kết quả bạn cần thấy</h2><p class="kqua">'+md(b.ketQua)+'</p></div></div>'+(b.loiHayGap.length?'<div class="loi"><h2>Nếu gặp trục trặc</h2><dl>'+b.loiHayGap.map(function(l){return '<dt>'+md(l.trieuChung)+'</dt><dd>'+md(l.cachXuLy)+'</dd>'}).join("")+'</dl></div>':'')+'</div>'}
+ var m=b.buoc.filter(function(s){return s.meo}),ph="";for(var i=0;i<16;i++){var g=i/16*6.283,k=70+i%4*24;ph+='<span class="phao" style="--x:'+(Math.cos(g)*k).toFixed(0)+'px;--y:'+(Math.sin(g)*k*.8-20).toFixed(0)+'px;--q:'+i*67+'deg;background:'+["#4155f5","#d9480f","#0e9f5b","#f7b500","#a06be8"][i%5]+'"></span>'}
+ return '<div class="het o-the"><div class="dau-het"><i>'+ph+ic("tich")+'</i><div><h2>Kết quả bạn cần thấy</h2><p class="kqua">'+md(b.ketQua)+'</p></div></div>'+(m.length?'<div class="nho-meo"><h2>'+bt("gau")+'Mẹo cần nhớ</h2><ul>'+m.map(function(s){return '<li>'+ic("tich")+'<span>'+md(s.meo)+'</span></li>'}).join("")+'</ul></div>':'')+(b.loiHayGap.length?'<div class="loi"><h2>Nếu gặp trục trặc</h2><dl>'+b.loiHayGap.map(function(l){return '<dt>'+md(l.trieuChung)+'</dt><dd>'+md(l.cachXuLy)+'</dd>'}).join("")+'</dl></div>':'')+'</div>'}
 function veDay(b,che,phan){
  var s=B[b.stt+1],het=che=="xong"||che=="tat-ca";
  return '<div class="day-nut"><i class="chay"></i>'+(typeof che=="number"?'<button type="button" class="nut tu-chay" data-f="tu-chay" aria-pressed="'+!!tuChay+'" aria-label="'+(tuChay?"Tạm dừng":"Tự chạy")+'">'+ic(tuChay?"dung":"phat")+'<span>'+(tuChay?"Tạm dừng":"Tự chạy")+'</span></button><span class="phim">Bấm phím ← → để chuyển bước</span>':'')+
@@ -2491,7 +2867,7 @@ function lui(b,che,phan){if(che=="xong")return url(phan,b.id,b.buoc.length);if(c
 /* tu chay */
 var tuChay=false,hTu;
 function henTu(){clearTimeout(hTu);if(!tuChay||typeof nay.che!="number"){tuChay=false;return}
- var s=theoId[nay.b].buoc[nay.che-1],ms=4200+(tron(s.viec).length+tron(s.thay).length)*42+(s.go?s.go.length*700:0),t=document.querySelector(".chay");
+ var s=theoId[nay.b].buoc[nay.che-1],ms=4200+(tron(s.viec).length+tron(s.thay).length)*42+(s.go?s.go.length*700:0)+(s.tranh?4000:0)+(s.meo?s.meo.length*30:0),t=document.querySelector(".chay");
  if(t&&t.animate)t.animate([{width:"0%"},{width:"100%"}],{duration:ms,fill:"forwards"});
  hTu=setTimeout(function(){tuDong=true;di(tiep(theoId[nay.b],nay.che,nay.p))},ms)}
 var tuDong=false,tuTim=false;
@@ -2499,17 +2875,17 @@ var tuDong=false,tuTim=false;
 /* ===== trang ===== */
 var MENU=[["","home","Tổng quan"],["toan-bo","ds","Hướng dẫn toàn bộ","toàn bộ"],["tuy-chon","ban","Hướng dẫn tùy chọn","tùy chọn"],["mau","mau","Mẫu để dán"]];
 function trang(p,nd,gon){return '<div class="trang'+(luu.gon||gon?' gon':'')+'"><nav class="menu" aria-label="Chính">'+MENU.map(function(m){return '<a href="#/'+m[0]+'"'+(m[0]==p?' aria-current="page"':'')+' title="'+m[2]+'">'+ic(m[1])+'<span>'+(m[3]?'<em>Hướng dẫn </em>'+m[3]:m[2])+'</span></a>'}).join("")+'<button type="button" data-f="gon" aria-label="Thu gọn hoặc mở rộng menu">'+ic("gon")+'<span>Thu gọn</span></button></nav>'+nd+'</div>'}
-var GOI=["Nhập từ Excel","Kết nối Zalo OA","Agent trả lời sai","Gắn vào web","Đổi tên Agent"];
+var GOI=["Tải file lên","Nhập từ Excel","Kết nối Zalo OA","Agent trả lời sai","Gắn vào web","Đổi tên Agent"];
 function goiY(t){return '<div class="goi-y"><span>'+t+'</span>'+GOI.map(function(x){return '<button type="button" data-goi="'+x+'">'+x+'</button>'}).join("")+'</div>'}
 function veDau(tb){
  var c=luu.cuoi&&theoId[luu.cuoi.bai]?luu.cuoi:null;
  app.innerHTML=trang("",'<div class="nd">'+(tb?'<div class="o-the tiep-hoc" role="alert" style="margin:0 0 14px"><p>'+esc(tb)+'</p></div>':'')+'<h1>Tạo nhân viên AI trên '+esc(T.phanMem.ten)+'</h1><p class="dan">'+esc(T.tinhHuong)+'</p>'+
  (c?'<div class="o-the tiep-hoc"><p><strong>Học tiếp từ bài '+(theoId[c.bai].stt+1)+'?</strong> '+esc(theoId[c.bai].ten)+'.</p><button type="button" class="phu" data-f="lam-lai">Học lại từ đầu</button><a class="nut chinh" href="'+url(c.phan,c.bai,c.buoc)+'">Học tiếp</a></div>':'')+
- '<section class="o-the tim-lon" role="search"><label for="tim2">Tìm nhanh việc bạn cần làm</label><p>Gõ vài chữ, không dấu cũng được, rồi nhấn vào kết quả để mở đúng bước cần làm.</p><div class="tim">'+ic("kinh")+'<input id="tim2" type="search" placeholder="Bạn đang cần làm gì?" autocomplete="off"><div class="kq" hidden></div></div>'+goiY("Ví dụ:")+'</section>'+
+ '<section class="o-the tim-lon" role="search"><label for="tim2">Tìm nhanh việc bạn cần làm</label><p>Gõ vài chữ, không dấu cũng được, rồi nhấn vào kết quả để mở đúng bước cần làm.</p><div class="tim">'+ic("kinh")+'<input id="tim2" type="search" placeholder="Bạn đang cần làm gì?" autocomplete="off"><div class="kq" hidden></div></div>'+goiY("Ví dụ:")+'</section>'+haiLoai(true)+
  '<div class="hai"><a class="o-the" href="#/toan-bo/'+B[0].id+'/1"><div><b>Tôi mới dùng lần đầu</b><p>Đi lần lượt '+B.length+' bài, làm theo từng bước. Bấm “Tự chạy” để xem như video.</p><span class="nut '+(c?'vienx':'chinh')+'">Bắt đầu bài 1</span></div><svg viewBox="0 0 176 120" aria-hidden="true"><path d="M20 18v84" stroke="#c9cdd6" stroke-width="3"/><path d="M20 18v42" stroke="#4155f5" stroke-width="3"/><g fill="#4155f5"><circle cx="20" cy="18" r="11"/><circle cx="20" cy="60" r="11"/></g><circle cx="20" cy="102" r="10" fill="#fff" stroke="#c9cdd6" stroke-width="2.5"/><path d="M15 18l3.5 3.5L25 15" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="48" y="4" width="124" height="112" rx="9" fill="#f0f1f4"/><rect x="58" y="16" width="70" height="8" rx="4" fill="#c9cdd6"/><rect x="58" y="32" width="104" height="8" rx="4" fill="#dfe2e8"/><rect x="58" y="48" width="104" height="8" rx="4" fill="#dfe2e8"/><rect x="112" y="82" width="50" height="22" rx="6" fill="#4155f5"/><rect x="107" y="77" width="60" height="32" rx="9" fill="none" stroke="#d9480f" stroke-width="3"/><path d="M70 74q16 22 30 20" fill="none" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/><path d="M106 93l-11-7 1 13z" fill="#d9480f"/></svg></a>'+
  '<a class="o-the" href="#/tuy-chon"><div><b>Tôi muốn xem cả quy trình</b><p>Bản đồ các việc theo thứ tự trước sau, nhấn vào ô nào là mở hướng dẫn ô đó.</p><span class="nut vienx">Mở bản đồ</span></div><svg viewBox="0 0 176 120" aria-hidden="true"><g fill="none" stroke="#9aa1b0" stroke-width="2.5"><path d="M46 22h20M86 34v18M108 63h18M88 76v18M66 105H46"/></g><g fill="#fff" stroke="#c9cdd6" stroke-width="2.5"><rect x="4" y="10" width="42" height="24" rx="6"/><rect x="66" y="10" width="42" height="24" rx="6"/><rect x="126" y="51" width="46" height="24" rx="6"/><rect x="66" y="94" width="42" height="22" rx="6"/><rect x="4" y="94" width="42" height="22" rx="6"/></g><rect x="66" y="52" width="42" height="24" rx="6" fill="#e0eaff" stroke="#4155f5" stroke-width="3"/></svg></a></div>'+
- '<section class="o-the bon"><h2>Agent nào cũng làm qua 4 chặng</h2><ol class="chang">'+T.giaiDoan.map(function(g){return '<li><i>'+g.so+'</i><b>'+esc(g.ten)+'</b><span>'+esc(g.moTa)+'</span></li>'}).join("")+'</ol></section>'+
- '<section class="o-the tu"><h2>Bốn từ hay gặp</h2><dl>'+T.tuDien.map(function(t){return '<div><dt>'+esc(t.tu)+'</dt><dd>'+esc(t.nghia)+'</dd></div>'}).join("")+'</dl></section><p class="chan">'+esc(T.ghiChuMau)+' '+esc(T.phanMem.phienBan)+'.</p></div>')}
+ '<section class="o-the bon"><h2>Agent nào cũng làm qua 4 chặng</h2><ol class="chang">'+T.giaiDoan.map(function(g){return '<li><i>'+g.so+'</i><b>'+bt(g.bt)+esc(g.ten)+'</b><span>'+esc(g.moTa)+'</span></li>'}).join("")+'</ol></section>'+
+ '<section class="o-the tu"><h2>Bốn từ hay gặp</h2><dl>'+T.tuDien.map(function(t){return '<div><dt>'+bt(t.bt)+esc(t.tu)+'</dt><dd>'+esc(t.nghia)+'</dd></div>'}).join("")+'</dl></section><p class="chan">'+esc(T.ghiChuMau)+' '+esc(T.phanMem.phienBan)+'.</p></div>')}
 var HANG=[{ten:"Bắt đầu",l:"n0",f:function(b){return b.nhom=="chung"&&b.giaiDoan=="tao"}},{ten:"Agent bên ngoài",l:"n1",f:function(b){return b.nhom=="ngoai"}},{ten:"Agent nội bộ",l:"n2",f:function(b){return b.nhom=="noi"}},{ten:"Sau khi phát hành",l:"n3",f:function(b){return b.nhom=="chung"&&b.giaiDoan!="tao"}}];
 function hangCua(b){return HANG.filter(function(h){return h.f(b)})[0]}
 function veToanBo(b,che){
@@ -2522,7 +2898,7 @@ function veToanBo(b,che){
  var c=app.querySelector(".cot");c.scrollTop=cuon;var h=c.querySelector('.con [aria-current],.day>a');
  if(h&&innerWidth>860){var t=h.getBoundingClientRect().top-c.getBoundingClientRect().top;if(t<60||t>c.clientHeight-90)c.scrollTop+=t-c.clientHeight/2}}
 var TICK='<span class="tick" aria-hidden="true">'+ic("tich")+'</span><span class="an"> (đã học)</span>';
-function the(b,dai){return '<a class="the'+(b.boTro?' phu-tro':'')+'" data-b="'+b.id+'" href="'+url("tuy-chon",b.id,1)+'">'+(dai?'<b>'+esc(b.ten)+'</b><span class="nhan">'+esc(nh[b.nhom].ten)+'</span>'+(b.boTro?' <span class="nhan">Không bắt buộc</span>':'')+'<span class="mt2">'+esc(b.tomTat)+'</span>':esc(b.tenNgan)+(b.boTro?'<span class="an"> (không bắt buộc)</span>':''))+(luu.xong[b.id]?TICK:'')+'</a>'}
+function the(b,dai){return '<a class="the'+(b.boTro?' phu-tro':'')+'" data-b="'+b.id+'" href="'+url("tuy-chon",b.id,1)+'">'+(dai?'<b>'+bt(b.bt)+esc(b.ten)+'</b><span class="nhan">'+esc(nh[b.nhom].ten)+'</span>'+(b.boTro?' <span class="nhan">Không bắt buộc</span>':'')+'<span class="mt2">'+esc(b.tomTat)+'</span>':bt(b.bt)+'<span>'+esc(b.tenNgan)+(b.boTro?'<span class="an"> (không bắt buộc)</span>':'')+'</span>')+(luu.xong[b.id]?TICK:'')+'</a>'}
 var MACH="Rê chuột vào một ô để xem việc đó dùng khi nào và làm trước, sau việc gì. Nhấn vào ô để mở hướng dẫn.";
 function veTuyChon(b,che){
  var p=app.querySelector(".p2");
@@ -2596,7 +2972,7 @@ function chay(){
  if(p=="toan-bo")veToanBo(b,che);else{if(!app.querySelector(".p2"))app.innerHTML="";veTuyChon(b,che)}
  veDauTrang();ganKhung(app);
  document.title=(typeof che=="number"?"Bước "+che+", ":"")+b.ten+" | Hướng dẫn Agentwork";
- if(typeof che=="number"){var k2=b.buoc[che];if(k2)new Image().src=anh(k2.anh);document.getElementById("doc-len").textContent="Bước "+che+" trên "+b.buoc.length+". "+tron(b.buoc[che-1].viec)}
+ if(typeof che=="number"){var k2=b.buoc[che];if(k2&&k2.anh)new Image().src=anh(k2.anh);document.getElementById("doc-len").textContent="Bước "+che+" trên "+b.buoc.length+". "+tron(b.buoc[che-1].viec)}
  else document.getElementById("doc-len").textContent=che=="xong"?"Hết bài. Kết quả bạn cần thấy: "+tron(b.ketQua):"";
  var doi=cu.b!=id||cu.p!=p||typeof cu.che!=typeof che;
  if(trong||doi&&cu.p!==undefined){var n=f&&f!="vung"?app.querySelector('[data-f="'+f+'"]:not([disabled])'):null;if(!n&&(f=="tiep"||f=="lui"||f=="vung"))n=app.querySelector('[data-f="tiep"],[data-f="tiep-het"]');if(!n)n=app.querySelector(".bai h1");if(n)n.focus({preventScroll:true})}
@@ -2615,7 +2991,7 @@ app.addEventListener("click",function(e){
  else if(f=="xem-lai"){var k1=k.closest(".c-anh").firstChild;delete k1.dataset.ca;dien(k1,stCua(k1))}
  else if(f=="zoom"){var kh=k.closest(".c-anh").firstChild;if(kh.dataset.ca)delete kh.dataset.ca;else kh.dataset.ca=1;dien(kh,stCua(kh),true)}
  else if(f=="tu-chay"){tuChay=!tuChay;var t=app.querySelector(".tu-chay");t.innerHTML=ic(tuChay?"dung":"phat")+"<span>"+(tuChay?"Tạm dừng":"Tự chạy")+"</span>";t.setAttribute("aria-pressed",tuChay);t.setAttribute("aria-label",tuChay?"Tạm dừng":"Tự chạy");
-  if(tuChay){var q=app.querySelector(".khung");dien(q,stCua(q));henTu()}else{clearTimeout(hTu);var y=app.querySelector(".chay");if(y.getAnimations)y.getAnimations().forEach(function(a){a.cancel()})}}
+  if(tuChay){var q=app.querySelector(".khung");if(q)dien(q,stCua(q));henTu()}else{clearTimeout(hTu);var y=app.querySelector(".chay");if(y.getAnimations)y.getAnimations().forEach(function(a){a.cancel()})}}
  else if(f=="mo-mau"){var pr=k.closest(".mau").querySelector("pre");pr.hidden=!pr.hidden;k.setAttribute("aria-expanded",!pr.hidden);k.textContent=pr.hidden?"Xem "+pr.dataset.n+" dòng":"Thu gọn"}
  else if(f=="xuong"){var mb=document.getElementById("mau-buoc");mb.scrollIntoView({behavior:IT.matches?"auto":"smooth",block:"start"})}
  else if(f=="gon"){luu.gon=!app.querySelector(".trang").classList.contains("gon");ghi();app.querySelector(".trang").classList.toggle("gon",luu.gon)}
@@ -2635,7 +3011,7 @@ addEventListener("keydown",function(e){
 var THUA=" cach lam sao the nao de toi minh muon can khong ko bi o dau cho duoc thi la gi va hay nhu voi roi ma vao len bang nhanh viec huong dan ",TK=T.tuKhoa||{};
 function sach(x){return bo(tron(x)).replace(/[^a-z0-9]+/g," ").trim()}
 function dem(tu,s){s=" "+s;return tu.filter(function(t){return s.indexOf(" "+t)>=0})}
-var chiMuc=B.map(function(b){var cho=b.buoc.map(function(s,i){return{che:i+1,nhan:"Bước "+(i+1)+": "+s.ngan,chinh:sach(s.ngan+" "+(TK[b.id+"/"+(i+1)]||"")),phu:sach(s.viec+" "+(s.thay||"")+" "+(s.luuY||""))}});
+var chiMuc=B.map(function(b){var cho=b.buoc.map(function(s,i){return{che:i+1,nhan:"Bước "+(i+1)+": "+s.ngan,chinh:sach(s.ngan+" "+(TK[b.id+"/"+(i+1)]||"")),phu:sach(tron(s.viec+" "+(s.thay||"")+" "+(s.luuY||"")+" "+(s.meo||"")))}});
  b.loiHayGap.forEach(function(l){cho.push({che:"xong",nhan:"Cách xử lý: "+tron(l.trieuChung),chinh:sach(l.trieuChung),phu:sach(l.cachXuLy)})});
  return{b:b,ten:sach(b.ten+" "+b.tenNgan+" "+nh[b.nhom].ten+" "+(TK[b.id]||"")),ngan:sach(b.ten+" | "+b.tenNgan),het:sach([b.tomTat,b.boiCanh,b.ketQua].join(" ")),cho:cho}});
 var chiMau=T.mau.map(function(m){return{m:m,ten:sach(m.ten+" "+m.noi+(m.nhom=="cau-lenh"?" câu lệnh mẫu prompt":" tri thức mẫu tài liệu mẫu"))}});
