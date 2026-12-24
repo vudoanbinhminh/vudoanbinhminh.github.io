@@ -235,8 +235,8 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .luoi>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .luoi .gd{display:flex;gap:9px;align-items:center;font-weight:650;line-height:1.25;padding:12px 19px 10px}
 .luoi .gd i{width:26px;height:26px;border-radius:50%;background:var(--xanh);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
-.luoi .vt{font-weight:650;font-size:15px;line-height:1.3;padding:14px 8px 14px 16px;border-top:1px solid var(--vien)}
-.luoi .o{border-top:1px solid var(--vien);padding:12px 19px;display:flex;flex-direction:column;gap:12px}
+.luoi .vt{font-weight:650;font-size:15px;line-height:1.3;padding:11px 8px 11px 16px;border-top:1px solid var(--vien)}
+.luoi .o{border-top:1px solid var(--vien);padding:9px 19px;display:flex;flex-direction:column;gap:9px}
 .luoi .n1{background:#f3f6ff}.luoi .n2{background:#f2f9f5}
 .luoi .rong{grid-column:2/-1;flex-direction:row;gap:14px}
 .luoi .rong .the{width:auto;min-width:172px}
@@ -360,7 +360,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 </head>
 <body>
 <header class="dau">
- <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T10:46:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 10:46</time></span></p>
+ <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T11:33:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 11:33</time></span></p>
  <div class="tim" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="tim" type="search" placeholder="Tìm việc: zalo, excel, đổi tên" aria-label="Tìm nhanh việc cần làm, gõ không dấu cũng được" autocomplete="off"><div class="kq" id="kq" hidden></div></div>
  <div class="vien" id="tien"></div><a class="nut chinh" id="nut-hoc" href="#/toan-bo">Bắt đầu học</a>
 </header>
@@ -408,6 +408,10 @@ const TAI_LIEU = {
     "ph-zalo/1": "tiện ích công đổi danh mục không chat 1-1 tin nhắn riêng",
     "ph-chatbot": "nhúng website gắn vào web",
     "ph-chatbot/3": "script mã nhúng",
+    "ph-robot": "robot lễ tân sảnh đón tiếp màn hình",
+    "ph-robot/2": "đổi logo ảnh nền robot",
+    "ph-robot/4": "video hình ảnh màn hình dưới",
+    "ph-robot/5": "mã truy cập robot hết hạn",
     "noi-lien-ket": "liên kết nhiều agent",
     "noi-phat-hanh/2": "phân quyền ai được dùng cho phép đồng nghiệp chia sẻ",
     "noi-phat-hanh/1": "phân quyền",
@@ -993,6 +997,7 @@ const TAI_LIEU = {
         { den: "ph-facebook", kieu: "nhanh" },
         { den: "ph-zalo", kieu: "nhanh" },
         { den: "ph-chatbot", kieu: "nhanh" },
+        { den: "ph-robot", kieu: "nhanh" },
         { den: "ngoai-tri-thuc", kieu: "tra-lai" }
       ],
       buoc: [
@@ -1359,6 +1364,103 @@ const TAI_LIEU = {
         {
           trieuChung: "Trang web không hiện khung chat",
           cachXuLy: "Kiểm tra tên miền đã thêm có đúng với địa chỉ trang web không, kể cả phần www."
+        }
+      ]
+    },
+    {
+      id: "ph-robot",
+      ten: "Kết nối Agent với Robot lễ tân",
+      tenNgan: "Kết nối Robot lễ tân",
+      tomTat: "Robot đứng ở sảnh, dùng Agent để trả lời người bệnh.",
+      nhom: "ngoai",
+      giaiDoan: "phat-hanh",
+      phut: 8,
+      boTro: true,
+      boiCanh: "Bệnh viện đặt một robot lễ tân ở sảnh để đón người bệnh. Đơn vị cần có robot trước khi làm bài này.",
+      canTruoc: ["ngoai-kiem-tra"],
+      tiepTheo: [
+        { den: "sua-agent", kieu: "nhanh" }
+      ],
+      buoc: [
+        {
+          ngan: "Bật Robot lễ tân",
+          lam: "bat",
+          viec: "Ở mục **Phát hành**, kéo xuống cuối danh sách, bật công tắc **Kết nối Robot lễ tân**.",
+          thay: "Phần thiết lập mở ra. Hình robot bên phải cho biết **Màn hình 1** ở trên, **Màn hình 2** ở dưới.",
+          anh: "img/robot-ds.webp",
+          moTaAnh: "Công tắc của kênh Kết nối Robot lễ tân, nằm cuối danh sách kênh",
+          vung: { x: 92.78, y: 79.5, w: 3.48, h: 3.81 }
+        },
+        {
+          ngan: "Thêm logo, ảnh nền",
+          lam: "nhan",
+          viec: "Ở **Màn hình 1**, thêm **Logo đơn vị**, rồi chọn một **Ảnh nền** có sẵn hoặc tải ảnh lên.",
+          thay: "Logo và ảnh nền này dành cho màn hình phía trên của robot.",
+          anh: "img/robot-mh1.webp",
+          moTaAnh: "Phần Màn hình 1 với ô Logo đơn vị và các Ảnh nền",
+          vung: { x: 22.17, y: 39.24, w: 49.91, h: 25.18 },
+          luuY: "Ảnh nền tự tải lên nên dùng ảnh ngang 16:9, cỡ 1920×1080."
+        },
+        {
+          ngan: "Sửa câu hỏi gợi ý",
+          lam: "nhap",
+          viec: "Sửa **Câu hỏi gợi ý** thành những câu người bệnh hay hỏi ở sảnh.",
+          thay: "Các câu này dành cho màn hình phía trên của robot.",
+          anh: "img/robot-mh1.webp",
+          moTaAnh: "Danh sách Câu hỏi gợi ý của Màn hình 1",
+          vung: { x: 22.17, y: 66.18, w: 47.83, h: 20.79 }
+        },
+        {
+          ngan: "Thêm hình Màn hình 2",
+          lam: "nhan",
+          viec: "Kéo xuống **Màn hình 2**, nhấn ô tải lên để thêm ảnh hoặc video của đơn vị. Muốn bỏ hình có sẵn thì nhấn dấu × đỏ.",
+          thay: "Phần này dành cho màn hình lớn phía dưới của robot.",
+          anh: "img/robot-mh2.webp",
+          moTaAnh: "Phần Màn hình 2 với ô tải lên và hình có sẵn",
+          vung: { x: 22.7, y: 46.27, w: 8.78, h: 26.35 },
+          luuY: "Dùng ảnh hoặc video dọc 9:16, cỡ 1620×2880."
+        },
+        {
+          ngan: "Tạo mã kết nối",
+          lam: "nhan",
+          viec: "Kéo lên **Mã kết nối**, nhấn **Tạo mã** để lấy mã mới.",
+          thay: "Mã 6 số hiện ra, dùng được trong 30 phút.",
+          anh: "img/robot-ma.webp",
+          moTaAnh: "Nút Tạo mã nằm cạnh ô Mã kết nối",
+          vung: { x: 63.48, y: 55.64, w: 6.96, h: 4.69 },
+          luuY: "Mã tự có khi bật kênh. Tạo lại ngay trước khi phát hành để còn đủ 30 phút."
+        },
+        {
+          ngan: "Phát hành",
+          lam: "nhan",
+          viec: "Ở góc dưới bên phải, nhấn **Lưu và phát hành**.",
+          thay: "Agent được phát hành và mã bắt đầu có hiệu lực.",
+          anh: "img/robot-ma.webp",
+          moTaAnh: "Nút Lưu và phát hành ở góc dưới bên phải",
+          vung: { x: 86.35, y: 93.56, w: 11.57, h: 4.69 },
+          luuY: "Phải phát hành trước, nhập mã sau. Chưa phát hành thì mã chưa dùng được."
+        },
+        {
+          ngan: "Nhập mã trên robot",
+          lam: "xem",
+          viec: "Ra chỗ robot, nhập mã 6 số vừa tạo. Kết nối xong, hỏi thử một câu trong 10 câu mẫu.",
+          thay: "Robot trả lời đúng như lúc bạn kiểm thử.",
+          anh: "img/robot-ma.webp",
+          moTaAnh: "Hình robot lễ tân có Màn hình 1 ở trên và Màn hình 2 ở dưới",
+          vung: { x: 75.83, y: 19.91, w: 21.22, h: 59.15 },
+          luuY: "Chưa biết nhập mã ở đâu trên robot thì nhờ kỹ thuật MISA hướng dẫn.",
+          mau: ["cl-hoi-thu-ngoai"]
+        }
+      ],
+      ketQua: "Robot trả lời được câu hỏi thử. Hai màn hình hiện đúng logo và hình ảnh của đơn vị.",
+      loiHayGap: [
+        {
+          trieuChung: "Nhập mã nhưng robot không kết nối",
+          cachXuLy: "Mã đã quá 30 phút hoặc Agent chưa phát hành. Nhấn **Tạo mã**, nhấn **Lưu và phát hành**, rồi nhập mã mới."
+        },
+        {
+          trieuChung: "Robot tự nói khi không có ai hỏi",
+          cachXuLy: "Đây là lời chào tự động. Robot phát lại sau mỗi 5 phút không có người tương tác."
         }
       ]
     },
