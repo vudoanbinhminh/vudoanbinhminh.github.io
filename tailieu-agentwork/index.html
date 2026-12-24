@@ -126,6 +126,12 @@ h1:focus,main:focus{outline:none}
 a.ten-nhom{font-weight:500;color:var(--sang)}
 a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .ten-nhom small{font-size:14px;font-weight:450;color:#aab4dc}
+.doi-loai{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 10px;padding:4px;border-radius:10px;background:var(--dem2)}
+.doi-loai button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:0;border-radius:7px;background:none;color:var(--sang);font-size:15px;white-space:nowrap}
+.doi-loai button:hover{color:#fff}
+.doi-loai button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:650}
+.nd.chon{max-width:1080px}
+.nd.chon .loai{margin-top:18px}
 .cot h2{font-size:14px;font-weight:550;color:#aab4dc;margin:10px 0 4px;padding:0 10px}
 .cot .bt{width:22px;height:22px;vertical-align:middle}
 .cot .bt.net{filter:brightness(0) invert(1);opacity:.85}
@@ -284,6 +290,8 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .day-nut{position:sticky;bottom:0;z-index:20;height:var(--day);flex:none;background:var(--the);border-top:1px solid var(--vien2);display:flex;align-items:center;gap:12px;padding:0 20px}
 .day-nut .nut{min-height:38px;padding:0 18px}
 .day-nut .cach{margin-left:auto}
+.day-nut .nghe{border-color:#b9c8ff;color:var(--xanh2);background:var(--nhat2)}
+.day-nut .nghe[aria-pressed=true]{background:var(--xanh);border-color:var(--xanh);color:#fff}
 .day-nut .chay{position:absolute;left:0;top:-2px;height:3px;background:var(--cam);width:0}
 .phim{color:var(--mo);font-size:15px}
 /* mau */
@@ -361,7 +369,8 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .bang .c-chu{order:1}.bang .c-anh{order:2}.bang .c-duoi{order:3}
 .bang .thay{margin-top:0}
 .bang .day-nut{padding:0 18px;margin:0;flex:none}
-.bang .phim,.bang .vet{display:none}
+.bang .phim,.bang .vet,.bang .tu-chay span,.bang .nghe span{display:none}
+.bang .tu-chay,.bang .nghe{padding:0 12px}
 .bang .hd{margin-top:8px}
 .bang .hd h1{font-size:21px}
 .dau-bang{display:flex;justify-content:space-between;gap:10px}
@@ -443,7 +452,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
  .day-nut .chinh{flex:1;min-width:0;white-space:normal;line-height:1.2;text-align:center}
  .day-nut .cach{margin:0}
  .phim{display:none}
- .day-nut .tu-chay span{display:none}
+ .day-nut .tu-chay span,.day-nut .nghe span{display:none}
  .phu{min-height:44px}
  .nut{min-height:44px}
  .loc{display:flex}.loc label{flex:1}.loc span{min-height:44px;padding:0 6px;justify-content:center;text-align:center;line-height:1.2}
@@ -473,7 +482,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 </head>
 <body>
 <header class="dau">
- <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><img src="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='%233B1FF2'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint0_radial_48022_4085)' fill-opacity='0.8'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint1_radial_48022_4085)'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint2_radial_48022_4085)'/%3E%3Cpath d='M15.9365 18.7227C15.9475 18.648 16.0512 18.648 16.0635 18.7227C16.4225 21.0629 18.2715 22.9128 20.6104 23.2706C20.6852 23.2814 20.6852 23.3847 20.6104 23.3956C18.2716 23.7547 16.4225 25.6042 16.0635 27.9444C16.0524 28.0187 15.949 28.0187 15.9365 27.9444C15.5776 25.6041 13.7285 23.7542 11.3897 23.3965C11.3149 23.3857 11.3149 23.2828 11.3897 23.2706C13.7299 22.9115 15.5789 21.0616 15.9365 18.7227ZM14.5323 6.19146C15.176 5.04717 16.8241 5.04719 17.4678 6.19146L25.8848 21.1553C26.2176 21.7469 25.7901 22.4784 25.1114 22.4786C20.0795 22.4785 16.0001 18.3991 16 13.3672C15.9999 18.3991 11.9206 22.4785 6.8887 22.4786C6.21002 22.4784 5.7825 21.7469 6.11526 21.1553L14.5323 6.19146Z' fill='white'/%3E%3Cdefs%3E%3CradialGradient id='paint0_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(30 1.95702e-06) rotate(132.274) scale(19.8214)'%3E%3Cstop stop-color='%23FF36DA'/%3E%3Cstop offset='1' stop-color='%23FF36DA' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint1_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(3 29) rotate(-64.5024) scale(24.0046)'%3E%3Cstop stop-color='%2325AAFF'/%3E%3Cstop offset='1' stop-color='%232DADFE' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint2_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(4.33333 1.66666) rotate(70.1278) scale(29.4184)'%3E%3Cstop stop-color='%23FF625E'/%3E%3Cstop offset='1' stop-color='%23FF615D' stop-opacity='0.12'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E" width="34" height="34" alt=""><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn có thể tương tác</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T17:10:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 17:10</time></span></p>
+ <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><img src="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='%233B1FF2'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint0_radial_48022_4085)' fill-opacity='0.8'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint1_radial_48022_4085)'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint2_radial_48022_4085)'/%3E%3Cpath d='M15.9365 18.7227C15.9475 18.648 16.0512 18.648 16.0635 18.7227C16.4225 21.0629 18.2715 22.9128 20.6104 23.2706C20.6852 23.2814 20.6852 23.3847 20.6104 23.3956C18.2716 23.7547 16.4225 25.6042 16.0635 27.9444C16.0524 28.0187 15.949 28.0187 15.9365 27.9444C15.5776 25.6041 13.7285 23.7542 11.3897 23.3965C11.3149 23.3857 11.3149 23.2828 11.3897 23.2706C13.7299 22.9115 15.5789 21.0616 15.9365 18.7227ZM14.5323 6.19146C15.176 5.04717 16.8241 5.04719 17.4678 6.19146L25.8848 21.1553C26.2176 21.7469 25.7901 22.4784 25.1114 22.4786C20.0795 22.4785 16.0001 18.3991 16 13.3672C15.9999 18.3991 11.9206 22.4785 6.8887 22.4786C6.21002 22.4784 5.7825 21.7469 6.11526 21.1553L14.5323 6.19146Z' fill='white'/%3E%3Cdefs%3E%3CradialGradient id='paint0_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(30 1.95702e-06) rotate(132.274) scale(19.8214)'%3E%3Cstop stop-color='%23FF36DA'/%3E%3Cstop offset='1' stop-color='%23FF36DA' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint1_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(3 29) rotate(-64.5024) scale(24.0046)'%3E%3Cstop stop-color='%2325AAFF'/%3E%3Cstop offset='1' stop-color='%232DADFE' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint2_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(4.33333 1.66666) rotate(70.1278) scale(29.4184)'%3E%3Cstop stop-color='%23FF625E'/%3E%3Cstop offset='1' stop-color='%23FF615D' stop-opacity='0.12'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E" width="34" height="34" alt=""><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn có thể tương tác</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T17:33:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 17:33</time></span></p>
  <div class="tim" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="tim" type="search" placeholder="Tìm việc: zalo, excel, đổi tên" aria-label="Tìm nhanh việc cần làm, gõ không dấu cũng được" autocomplete="off"><div class="kq" id="kq" hidden></div></div>
  <div class="vien" id="tien"></div><a class="nut chinh" id="nut-hoc" href="#/toan-bo">Bắt đầu học</a>
 </header>
@@ -3549,7 +3558,8 @@ Hỏi: Đổi ca trực cần báo trước bao lâu?
 Hỏi: Lấy mẫu đơn xin nghỉ ở đâu?
 Đáp: Dạ mẫu đơn có tại [đường dẫn hoặc nơi lấy mẫu đơn] ạ.`
     }
-  ]
+  ],
+  tieng: {  }
 };
 </script>
 <script>
@@ -3561,7 +3571,7 @@ var theoId={},mauId={},nh={},gd={};
 B.forEach(function(b,i){b.stt=i;theoId[b.id]=b});T.mau.forEach(function(m){mauId[m.id]=m});
 T.nhom.forEach(function(v){nh[v.id]=v});T.giaiDoan.forEach(function(g,i){g.so=i+1;gd[g.id]=g});
 var LAM={"nhan":"Nhấn vào đây","nhan-dup":"Nhấn đúp vào đây","nhap":"Nhập ở đây","chon":"Chọn ở đây","bat":"Bật ở đây","xem":"Xem chỗ này"};
-var HINH={tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.500h.1M11 10.500h.1M15 10.500h.1M8 14h8",chon:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.500 12l2.500 2.500 4.500-4.500",bat:"M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",gach:"M6 6l12 12M18 6L6 18",home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",gon:"M4 5h16v14H4zM10 5v14M7 10l-1.5 2L7 14",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",cau:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",tl:"M7 3h7l4 4v14H7zM10 11h5M10 15h5"};
+var HINH={loa:"M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15 9a4 4 0 0 1 0 6M17.500 6.500a7.500 7.500 0 0 1 0 11",tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.500h.1M11 10.500h.1M15 10.500h.1M8 14h8",chon:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.500 12l2.500 2.500 4.500-4.500",bat:"M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5",gach:"M6 6l12 12M18 6L6 18",home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",gon:"M4 5h16v14H4zM10 5v14M7 10l-1.5 2L7 14",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",cau:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",tl:"M7 3h7l4 4v14H7zM10 11h5M10 15h5"};
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+HINH[n]+'"/></svg>'}
 /* bieu tuong cua phan mem, 8 cot x 5 hang trong img/bieu-tuong-2.webp. Trong noi dung viet {tep} la hien bieu tuong Tep */
 var BT="thuvien thumuc tep lienket noidung faq youtube drive ghichep thumuctim gui linh thongtin benhvien kynang quytac daotao phathanh sua ds mau ketnoi facebook zalo web chatbot zalocn robot an gau bacham home chat phanquyen nhatky chitieu tudien danhgia banhrang".split(" ");
@@ -3576,7 +3586,11 @@ function md(s){return esc(s||"").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
 function tron(s){return (s||"").replace(/\*\*/g,"").replace(/\{(\w+)\} ?/g,function(m,n){return BT.indexOf(n)<0?m:""})}
 function bo(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
 function anh(p){return (window.ANH&&window.ANH[p])||p}
-function soXong(){return B.filter(function(b){return luu.xong[b.id]}).length}
+/* hoc theo tung buoc: da chon loai Agent nao thi chi hien bai cua loai do va bai dung chung */
+function dsHoc(){var k=luu.loai;return k?B.filter(function(b){return b.nhom==k||b.nhom=="chung"&&(b.id!="chon-loai"||nay.b=="chon-loai")}):B}
+function soBai(b){return dsHoc().indexOf(b)+1}
+function ke(b,phan,d){var l=phan=="toan-bo"?dsHoc():B;return l[l.indexOf(b)+d]}
+function soXong(){return dsHoc().filter(function(b){return luu.xong[b.id]}).length}
 function url(p,id,b){return "#/"+p+(id?"/"+id+(b?"/"+b:""):"")}
 [["--linh","img/avatar-linh-1.webp"],["--anh-an","img/avatar-an-1.webp"]].forEach(function(a){document.documentElement.style.setProperty(a[0],'url("'+new URL(anh(a[1]),location.href).href+'")')});
 document.documentElement.style.setProperty("--bt",'url("'+new URL(anh("img/bieu-tuong-2.webp"),location.href).href+'")');
@@ -3690,14 +3704,25 @@ function veHet(b,phan){
  var m=b.buoc.filter(function(s){return s.meo}),ph="";for(var i=0;i<16;i++){var g=i/16*6.283,k=70+i%4*24;ph+='<span class="phao" style="--x:'+(Math.cos(g)*k).toFixed(0)+'px;--y:'+(Math.sin(g)*k*.8-20).toFixed(0)+'px;--q:'+i*67+'deg;background:'+["#4155f5","#d9480f","#0e9f5b","#f7b500","#a06be8"][i%5]+'"></span>'}
  return '<div class="het o-the"><div class="dau-het"><i>'+ph+ic("tich")+'</i><div><h2>Kết quả bạn cần thấy</h2><p class="kqua">'+md(b.ketQua)+'</p></div></div>'+(m.length?'<div class="nho-meo"><h2>'+bt("gau")+'Mẹo cần nhớ</h2><ul>'+m.map(function(s){return '<li>'+ic("tich")+'<span>'+md(s.meo)+'</span></li>'}).join("")+'</ul></div>':'')+(b.loiHayGap.length?'<div class="loi"><h2>Nếu gặp trục trặc</h2><dl>'+b.loiHayGap.map(function(l){return '<dt>'+md(l.trieuChung)+'</dt><dd>'+md(l.cachXuLy)+'</dd>'}).join("")+'</dl></div>':'')+'</div>'}
 function veDay(b,che,phan){
- var s=B[b.stt+1],het=che=="xong"||che=="tat-ca";
- return '<div class="day-nut"><i class="chay"></i>'+(typeof che=="number"?'<button type="button" class="nut tu-chay" data-f="tu-chay" aria-pressed="'+!!tuChay+'" aria-label="'+(tuChay?"Tạm dừng":"Tự chạy")+'">'+ic(tuChay?"dung":"phat")+'<span>'+(tuChay?"Tạm dừng":"Tự chạy")+'</span></button><span class="phim">Bấm phím ← → để chuyển bước</span>':'')+
+ var s=ke(b,phan,1),het=che=="xong"||che=="tat-ca";
+ return '<div class="day-nut"><i class="chay"></i>'+(typeof che=="number"?'<button type="button" class="nut tu-chay" data-f="tu-chay" aria-pressed="'+!!tuChay+'" aria-label="'+(tuChay?"Tạm dừng":"Tự chạy")+'">'+ic(tuChay?"dung":"phat")+'<span>'+(tuChay?"Tạm dừng":"Tự chạy")+'</span></button>':'')+(T.tieng[b.id+"/"+che]?'<button type="button" class="nut nghe" data-f="nghe">'+ic("loa")+'<span>Nghe đọc</span></button>':'')+(typeof che=="number"?'<span class="phim">Bấm phím ← → để chuyển bước</span>':'')+
  '<button type="button" class="nut cach" data-f="lui"'+(lui(b,che,phan)?'':' disabled')+'>Quay lại</button>'+(het&&!s?'<a class="nut chinh" href="#/" data-f="tiep-het">Hoàn thành</a>':'<button type="button" class="nut chinh" data-f="tiep">'+(het?'Bài tiếp: '+esc(s.tenNgan):'Tiếp tục')+'</button>')+'</div>'}
-function tiep(b,che,phan){if(che=="xong"||che=="tat-ca"){var s=B[b.stt+1];return s?url(phan,s.id,1):null}return che<b.buoc.length?url(phan,b.id,che+1):url(phan,b.id,"xong")}
-function lui(b,che,phan){if(che=="xong")return url(phan,b.id,b.buoc.length);if(che=="tat-ca")return url(phan,b.id,1);if(che>1)return url(phan,b.id,che-1);var t=B[b.stt-1];return phan=="toan-bo"&&t?url(phan,t.id,"xong"):null}
+function tiep(b,che,phan){if(che=="xong"||che=="tat-ca"){var s=ke(b,phan,1);return s?url(phan,s.id,1):null}return che<b.buoc.length?url(phan,b.id,che+1):url(phan,b.id,"xong")}
+function lui(b,che,phan){if(che=="xong")return url(phan,b.id,b.buoc.length);if(che=="tat-ca")return url(phan,b.id,1);if(che>1)return url(phan,b.id,che-1);var t=ke(b,phan,-1);return phan=="toan-bo"&&t?url(phan,t.id,"xong"):null}
 /* tu chay */
 var tuChay=false,hTu;
+/* nghe doc: moi buoc mot tep mp3, ten tep doi theo noi dung (giong.py tao). Dung chung mot the audio de iPhone khong chan */
+var ngheBat=false,loaDoc=new Audio();loaDoc.preload="none";
+function maDoc(){return nay.b&&T.tieng[nay.b+"/"+nay.che]}
+function nutNghe(){var n=app.querySelector(".nghe");if(!n)return;var dang=ngheBat&&!loaDoc.ended,c=dang?"Dừng đọc":ngheBat?"Nghe lại":"Nghe đọc";n.innerHTML=ic(dang?"dung":"loa")+"<span>"+c+"</span>";n.setAttribute("aria-label",c);n.setAttribute("aria-pressed",dang)}
+function tatDoc(){ngheBat=false;loaDoc.pause();nutNghe();if(tuChay)henTu()}
+function phatDoc(){var m=maDoc();if(!m){loaDoc.pause();return}clearTimeout(hTu);loaDoc.src=(window.GOC_TIENG||"")+"tieng/"+m+".mp3";var p=loaDoc.play();nutNghe();
+ if(p)p.catch(function(e){if(e.name=="AbortError")return;tatDoc();bao(e.name=="NotAllowedError"?"Trình duyệt chặn tự phát. Nhấn Nghe đọc để nghe.":"Chưa tải được giọng đọc. Kiểm tra mạng rồi nhấn lại.")})}
+loaDoc.addEventListener("ended",function(){nutNghe();if(tuChay&&typeof nay.che=="number")hTu=setTimeout(function(){tuDong=true;di(tiep(theoId[nay.b],nay.che,nay.p))},700)});
+loaDoc.addEventListener("playing",thanhDoc);
+function thanhDoc(){var t=document.querySelector(".chay"),d=loaDoc.duration;if(!tuChay||!t||!t.animate||!(d>0))return;t.getAnimations().forEach(function(a){a.cancel()});t.animate([{width:loaDoc.currentTime/d*100+"%"},{width:"100%"}],{duration:(d-loaDoc.currentTime)*1000,fill:"forwards"})}
 function henTu(){clearTimeout(hTu);if(!tuChay||typeof nay.che!="number"){tuChay=false;return}
+ if(ngheBat&&!loaDoc.paused&&!loaDoc.ended){thanhDoc();return}
  var s=theoId[nay.b].buoc[nay.che-1],ms=4200+(tron(s.viec).length+tron(s.thay).length)*42+(s.go?s.go.length*700:0)+(s.tranh?4000:0)+(s.meo?s.meo.length*30:0),t=document.querySelector(".chay");
  if(t&&t.animate)t.animate([{width:"0%"},{width:"100%"}],{duration:ms,fill:"forwards"});
  hTu=setTimeout(function(){tuDong=true;di(tiep(theoId[nay.b],nay.che,nay.p))},ms)}
@@ -3711,9 +3736,9 @@ function goiY(t){return '<div class="goi-y"><span>'+t+'</span>'+GOI.map(function
 function veDau(tb){
  var c=luu.cuoi&&theoId[luu.cuoi.bai]?luu.cuoi:null;
  app.innerHTML=trang("",'<div class="nd">'+(tb?'<div class="o-the tiep-hoc" role="alert" style="margin:0 0 14px"><p>'+esc(tb)+'</p></div>':'')+'<h1>Tạo nhân viên AI trên '+esc(T.phanMem.ten)+'</h1><p class="dan">'+esc(T.tinhHuong)+'</p>'+
- (c?'<div class="o-the tiep-hoc"><p><strong>Học tiếp từ bài '+(theoId[c.bai].stt+1)+'?</strong> '+esc(theoId[c.bai].ten)+'.</p><button type="button" class="phu" data-f="lam-lai">Học lại từ đầu</button><a class="nut chinh" href="'+url(c.phan,c.bai,c.buoc)+'">Học tiếp</a></div>':'')+
+ (c?'<div class="o-the tiep-hoc"><p><strong>Học tiếp từ bài '+(soBai(theoId[c.bai])||theoId[c.bai].stt+1)+'?</strong> '+esc(theoId[c.bai].ten)+'.</p><button type="button" class="phu" data-f="lam-lai">Học lại từ đầu</button><a class="nut chinh" href="'+url(c.phan,c.bai,c.buoc)+'">Học tiếp</a></div>':'')+
  '<section class="o-the tim-lon" role="search"><label for="tim2">Tìm nhanh việc bạn cần làm</label><div class="tim">'+ic("kinh")+'<input id="tim2" type="search" placeholder="Bạn đang cần làm gì?" autocomplete="off"><div class="kq" hidden></div></div>'+goiY("Ví dụ:")+'</section>'+haiLoai(true)+
- '<div class="hai"><a class="o-the" href="#/toan-bo/'+B[0].id+'/1"><div><b>Tôi mới dùng lần đầu</b><p>Đi lần lượt '+B.length+' bài, làm theo từng bước. Bấm “Tự chạy” để xem như video.</p><span class="nut '+(c?'vienx':'chinh')+'">Bắt đầu bài 1</span></div><svg viewBox="0 0 176 120" aria-hidden="true"><path d="M20 18v84" stroke="#c9cdd6" stroke-width="3"/><path d="M20 18v42" stroke="#4155f5" stroke-width="3"/><g fill="#4155f5"><circle cx="20" cy="18" r="11"/><circle cx="20" cy="60" r="11"/></g><circle cx="20" cy="102" r="10" fill="#fff" stroke="#c9cdd6" stroke-width="2.5"/><path d="M15 18l3.5 3.5L25 15" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="48" y="4" width="124" height="112" rx="9" fill="#f0f1f4"/><rect x="58" y="16" width="70" height="8" rx="4" fill="#c9cdd6"/><rect x="58" y="32" width="104" height="8" rx="4" fill="#dfe2e8"/><rect x="58" y="48" width="104" height="8" rx="4" fill="#dfe2e8"/><rect x="112" y="82" width="50" height="22" rx="6" fill="#4155f5"/><rect x="107" y="77" width="60" height="32" rx="9" fill="none" stroke="#d9480f" stroke-width="3"/><path d="M70 74q16 22 30 20" fill="none" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/><path d="M106 93l-11-7 1 13z" fill="#d9480f"/></svg></a>'+
+ '<div class="hai"><a class="o-the" href="#/toan-bo"><div><b>Tôi mới dùng lần đầu</b><p>Chọn loại Agent rồi làm theo từng bước. Bấm “Tự chạy” để xem như video.</p><span class="nut '+(c?'vienx':'chinh')+'">Bắt đầu</span></div><svg viewBox="0 0 176 120" aria-hidden="true"><path d="M20 18v84" stroke="#c9cdd6" stroke-width="3"/><path d="M20 18v42" stroke="#4155f5" stroke-width="3"/><g fill="#4155f5"><circle cx="20" cy="18" r="11"/><circle cx="20" cy="60" r="11"/></g><circle cx="20" cy="102" r="10" fill="#fff" stroke="#c9cdd6" stroke-width="2.5"/><path d="M15 18l3.5 3.5L25 15" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="48" y="4" width="124" height="112" rx="9" fill="#f0f1f4"/><rect x="58" y="16" width="70" height="8" rx="4" fill="#c9cdd6"/><rect x="58" y="32" width="104" height="8" rx="4" fill="#dfe2e8"/><rect x="58" y="48" width="104" height="8" rx="4" fill="#dfe2e8"/><rect x="112" y="82" width="50" height="22" rx="6" fill="#4155f5"/><rect x="107" y="77" width="60" height="32" rx="9" fill="none" stroke="#d9480f" stroke-width="3"/><path d="M70 74q16 22 30 20" fill="none" stroke="#d9480f" stroke-width="4" stroke-linecap="round"/><path d="M106 93l-11-7 1 13z" fill="#d9480f"/></svg></a>'+
  '<a class="o-the" href="#/tuy-chon"><div><b>Tôi muốn xem cả quy trình</b><p>Các việc theo thứ tự trước sau, nhấn vào ô nào là mở hướng dẫn ô đó.</p><span class="nut vienx">Xem quy trình</span></div><svg viewBox="0 0 176 120" aria-hidden="true"><g fill="none" stroke="#9aa1b0" stroke-width="2.5"><path d="M46 22h20M86 34v18M108 63h18M88 76v18M66 105H46"/></g><g fill="#fff" stroke="#c9cdd6" stroke-width="2.5"><rect x="4" y="10" width="42" height="24" rx="6"/><rect x="66" y="10" width="42" height="24" rx="6"/><rect x="126" y="51" width="46" height="24" rx="6"/><rect x="66" y="94" width="42" height="22" rx="6"/><rect x="4" y="94" width="42" height="22" rx="6"/></g><rect x="66" y="52" width="42" height="24" rx="6" fill="#e0eaff" stroke="#4155f5" stroke-width="3"/></svg></a></div>'+
  '<section class="o-the bon"><h2>Agent nào cũng làm qua 4 chặng</h2><ol class="chang">'+T.giaiDoan.map(function(g){return '<li><i>'+g.so+'</i><b>'+bt(g.bt)+esc(g.ten)+'</b><span>'+esc(g.moTa)+'</span></li>'}).join("")+'</ol></section>'+
  '<section class="o-the tu"><h2>Bốn từ hay gặp</h2><dl>'+T.tuDien.map(function(t){return '<div><dt>'+bt(t.bt)+esc(t.tu)+'</dt><dd>'+esc(t.nghia)+'</dd></div>'}).join("")+'</dl></section><p class="chan">'+esc(T.ghiChuMau)+' '+esc(T.phanMem.phienBan)+'.</p></div>')}
@@ -3721,13 +3746,15 @@ var HANG=[{ten:"Bắt đầu",l:"n0",bt:"ds",f:function(b){return b.nhom=="chung
 function hangCua(b){return HANG.filter(function(h){return h.f(b)})[0]}
 function veToanBo(b,che){
  var cu=app.querySelector(".cot"),cuon=cu?cu.scrollTop:0,hb=hangCua(b);
- var ds=HANG.map(function(h){var l=B.filter(h.f),x=l.filter(function(a){return luu.xong[a.id]}).length,dem='<small>'+x+'/'+l.length+'</small>';
+ var hoc=dsHoc(),ds=HANG.map(function(h){var l=hoc.filter(h.f);if(!l.length)return "";var x=l.filter(function(a){return luu.xong[a.id]}).length,dem='<small>'+x+'/'+l.length+'</small>';
   if(h!=hb)return '<div class="nhom-bai"><a class="ten-nhom" href="'+url("toan-bo",l[0].id,1)+'"><span>'+bt(h.bt)+h.ten+'</span>'+dem+'</a></div>';
   return '<div class="nhom-bai"><div class="ten-nhom"><span>'+bt(h.bt)+h.ten+'</span>'+dem+'</div>'+T.giaiDoan.map(function(q){var c=l.filter(function(a){return a.giaiDoan==q.id});if(!c.length)return "";
-   return (b.nhom=="chung"?"":'<h2>Chặng '+q.so+': '+esc(q.ten)+'</h2>')+'<ol class="thang">'+c.map(function(a){var x=luu.xong[a.id],d=a==b;return '<li class="'+(x?"xong ":"")+(d?"day":"")+'"><a href="'+url("toan-bo",a.id,1)+'"'+(d?' aria-current="true"':'')+'><span class="so">'+(x&&!d?ic("tich"):a.stt+1)+'</span>'+bt(a.bt)+'<span>'+esc(a.tenNgan)+(x?'<span class="an"> (đã học)</span>':'')+'</span></a>'+(d?'<ol class="con">'+a.buoc.map(function(s,i){return '<li><a href="'+url("toan-bo",a.id,i+1)+'"'+(che==i+1?' aria-current="step"':'')+'>'+esc(s.ngan)+'</a></li>'}).join("")+'</ol>':'')+'</li>'}).join("")+'</ol>'}).join("")+'</div>'}).join("");
- app.innerHTML='<div class="hoc"><aside class="cot" aria-label="Danh sách bài"><button type="button" class="mo-ds" data-f="ds" aria-expanded="false"><span>Bài '+(b.stt+1)+'/'+B.length+': '+hb.ten+'</span><span>Danh sách bài'+ic("phai")+'</span></button><div class="trong"><a class="ve-nha" href="#/">'+ic("trai")+'Về Tổng quan</a>'+ds+'</div></aside><div class="phai">'+veBai(b,che,"toan-bo")+veDay(b,che,"toan-bo")+'</div></div>';
+   return (b.nhom=="chung"?"":'<h2>Chặng '+q.so+': '+esc(q.ten)+'</h2>')+'<ol class="thang">'+c.map(function(a){var x=luu.xong[a.id],d=a==b;return '<li class="'+(x?"xong ":"")+(d?"day":"")+'"><a href="'+url("toan-bo",a.id,1)+'"'+(d?' aria-current="true"':'')+'><span class="so">'+(x&&!d?ic("tich"):hoc.indexOf(a)+1)+'</span>'+bt(a.bt)+'<span>'+esc(a.tenNgan)+(x?'<span class="an"> (đã học)</span>':'')+'</span></a>'+(d?'<ol class="con">'+a.buoc.map(function(s,i){return '<li><a href="'+url("toan-bo",a.id,i+1)+'"'+(che==i+1?' aria-current="step"':'')+'>'+esc(s.ngan)+'</a></li>'}).join("")+'</ol>':'')+'</li>'}).join("")+'</ol>'}).join("")+'</div>'}).join("");
+ app.innerHTML='<div class="hoc"><aside class="cot" aria-label="Danh sách bài"><button type="button" class="mo-ds" data-f="ds" aria-expanded="false"><span>Bài '+soBai(b)+'/'+hoc.length+': '+hb.ten+'</span><span>Danh sách bài'+ic("phai")+'</span></button><div class="trong"><a class="ve-nha" href="#/">'+ic("trai")+'Về Tổng quan</a>'+(luu.loai?'<div class="doi-loai" role="group" aria-label="Loại Agent đang xem">'+[["ngoai","linh","Bên ngoài"],["noi","an","Nội bộ"]].map(function(k){return '<button type="button" data-f="doi-loai" data-k="'+k[0]+'" aria-pressed="'+(k[0]==luu.loai)+'">'+bt(k[1])+k[2]+'</button>'}).join("")+'</div>':'')+ds+'</div></aside><div class="phai">'+veBai(b,che,"toan-bo")+veDay(b,che,"toan-bo")+'</div></div>';
  var c=app.querySelector(".cot");c.scrollTop=cuon;var h=c.querySelector('.con [aria-current]')||c.querySelector('.day>a');
  if(h&&innerWidth>860){var t=h.getBoundingClientRect().top-c.getBoundingClientRect().top;if(t<60||t>c.clientHeight-90)c.scrollTop+=t-c.clientHeight/2}}
+var DAU={ngoai:"mo-mau",noi:"noi-form"};
+function veChon(){app.innerHTML=trang("toan-bo",'<div class="nd chon"><h1>Bạn cần làm Agent nào?</h1><p class="dan">Chọn một loại. Từ đây các bước chỉ hiện phần dành cho loại đó, muốn đổi thì nhấn lại ở đầu danh sách bài.</p>'+haiLoai(true)+'</div>')}
 var TICK='<span class="tick" aria-hidden="true">'+ic("tich")+'</span><span class="an"> (đã học)</span>';
 function the(b,dai){return '<a class="the'+(b.boTro?' phu-tro':'')+'" data-b="'+b.id+'" href="'+url("tuy-chon",b.id,1)+'">'+(dai?'<b>'+bt(b.bt)+esc(b.ten)+'</b><span class="nhan">'+esc(nh[b.nhom].ten)+'</span>'+(b.boTro?' <span class="nhan">Không bắt buộc</span>':'')+'<span class="mt2">'+esc(b.tomTat)+'</span>':bt(b.bt)+'<span>'+esc(b.tenNgan)+(b.boTro?'<span class="an"> (không bắt buộc)</span>':'')+'</span>')+(luu.xong[b.id]?TICK:'')+'</a>'}
 var MACH="Rê chuột vào một ô để xem việc đó dùng khi nào và làm trước, sau việc gì. Nhấn vào ô để mở hướng dẫn.";
@@ -3777,7 +3804,7 @@ function veKho(k,id){
  function nhomMau(l,t){var m=T.mau.filter(function(m){return m.loai==l&&m.nhom==k});return m.length?'<h2>'+t+'</h2><div class="mau-nhom" style="margin-top:8px">'+m.map(function(m){return theMau(m,m.id==id)}).join("")+'</div>':''}
  app.innerHTML=trang("mau",'<div class="nd kho"><h1>Câu lệnh mẫu, Kiến thức mẫu</h1><p class="dan">'+esc(T.ghiChuMau)+' Chỗ tô vàng là chỗ bắt buộc phải điền.</p><div class="tab"><a href="#/mau/cau-lenh"'+(k=="cau-lenh"?' aria-current="page"':'')+'>Câu lệnh mẫu</a><a href="#/mau/tri-thuc"'+(k=="tri-thuc"?' aria-current="page"':'')+'>Kiến thức mẫu</a></div>'+nhomMau("ngoai","Agent bên ngoài")+nhomMau("noi","Agent nội bộ")+nhomMau("chung","Dùng chung")+'</div>');
  if(id){var e=document.getElementById("mau-"+id);if(e)e.scrollIntoView({block:"start"})}}
-function veDauTrang(){var x=soXong(),c=luu.cuoi&&theoId[luu.cuoi.bai]?luu.cuoi:null,n=document.getElementById("nut-hoc");document.getElementById("tien").innerHTML=ic("tich")+"Đã học "+x+"/"+B.length;n.textContent=c?"Học tiếp":"Bắt đầu học";n.href=c?url(c.phan,c.bai,c.buoc):url("toan-bo",B[0].id,1);n.style.display=nay.b||nay.p===""?"none":"";document.body.classList.toggle("o-nha",nay.p==="");canTim()}
+function veDauTrang(){var x=soXong(),c=luu.cuoi&&theoId[luu.cuoi.bai]?luu.cuoi:null,n=document.getElementById("nut-hoc");document.getElementById("tien").innerHTML=ic("tich")+"Đã học "+x+"/"+dsHoc().length;n.textContent=c?"Học tiếp":"Bắt đầu học";n.href=c?url(c.phan,c.bai,c.buoc):"#/toan-bo";n.style.display=nay.b||nay.p===""?"none":"";document.body.classList.toggle("o-nha",nay.p==="");canTim()}
 
 /* ===== dieu huong ===== */
 var nay={};
@@ -3786,22 +3813,23 @@ function thay(u){history.replaceState(null,"",u);chay()}
 function chay(){
  var h=location.hash.replace(/^#\/?/,"").split("/").map(function(x){try{return decodeURIComponent(x)}catch(e){return x}}),p=h[0]||"",id=h[1],bu=h[2];
  var f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null,trong=app.contains(document.activeElement),cu=nay;
- dongTim();dung();clearTimeout(hTu);if(!tuDong)tuChay=false;tuDong=false;
+ dongTim();dung();clearTimeout(hTu);if(ngheBat&&!theoId[id]){ngheBat=false;loaDoc.pause()}if(!tuDong)tuChay=false;tuDong=false;
  var tb=thongBao;thongBao="";
  if(p&&p!="toan-bo"&&p!="tuy-chon"&&p!="mau"){thongBao="Không tìm thấy trang này. Bạn chọn lại một trong hai cách học bên dưới.";return thay("#/")}
  if(!p){nay={p:""};veDau(tb);veDauTrang();document.title="Hướng dẫn tạo Agent trên "+T.phanMem.ten;if(cu.p!==undefined)scrollTo(0,0);return}
  if(p=="mau"){var k=id;if(!id)k="cau-lenh";else if(mauId[id])k=mauId[id].nhom;else if(id!="cau-lenh"&&id!="tri-thuc"){thongBao="Mẫu này không còn trong tài liệu.";return thay("#/")}nay={p:p};veKho(k,mauId[id]?id:null);veDauTrang();document.title="Câu lệnh mẫu, Kiến thức mẫu | Hướng dẫn Agentwork";if(!mauId[id])scrollTo(0,0);return}
- if(!id){if(p=="toan-bo"){var c=luu.cuoi&&luu.cuoi.phan=="toan-bo"&&theoId[luu.cuoi.bai]?luu.cuoi:null;return thay(c?url(p,c.bai,c.buoc):url(p,B[0].id,1))}
+ if(!id){if(p=="toan-bo"){var c=luu.cuoi&&luu.cuoi.phan=="toan-bo"&&theoId[luu.cuoi.bai]?luu.cuoi:null;if(c&&(luu.loai||theoId[c.bai].nhom!="chung"))return thay(url(p,c.bai,c.buoc));if(luu.loai)return thay(url(p,DAU[luu.loai],1));nay={p:p};veChon();veDauTrang();document.title="Chọn loại Agent | Hướng dẫn Agentwork";scrollTo(0,0);return}
   nay={p:p};if(!app.querySelector(".p2"))app.innerHTML="";veTuyChon();veDauTrang();document.title="Quy trình | Hướng dẫn Agentwork";scrollTo(0,cu.p==p&&cu.cuon||0);
   if(cu.p==p&&cu.b&&trong|| f=="dong"){var tt=app.querySelector((innerWidth>860?".luoi":".doc")+' [data-b="'+cu.b+'"]');if(tt)tt.focus({preventScroll:true})}return}
  var b=theoId[id];if(!b){thongBao="Bài hướng dẫn này không còn trong tài liệu. Bạn chọn lại một trong hai cách học bên dưới.";return thay("#/")}
  var che=bu=="tat-ca"||bu=="xong"?bu:parseInt(bu||"1",10);
  if(typeof che=="number"&&!(che>=1&&che<=b.buoc.length))return thay(url(p,id,1));
+ if(p=="toan-bo"&&b.nhom!="chung")luu.loai=b.nhom;
  nay={p:p,b:id,che:che,cuon:cu.p==p&&!cu.b?scrollY:cu.cuon};
  if((che=="xong"||che=="tat-ca")&&!tuTim)luu.xong[id]=1;tuTim=false;
  luu.cuoi={phan:p,bai:id,buoc:che};ghi();
  if(p=="toan-bo")veToanBo(b,che);else{if(!app.querySelector(".p2"))app.innerHTML="";veTuyChon(b,che)}
- veDauTrang();ganKhung(app);
+ veDauTrang();ganKhung(app);if(ngheBat)phatDoc();nutNghe();
  document.title=(typeof che=="number"?"Bước "+che+", ":"")+b.ten+" | Hướng dẫn Agentwork";
  if(typeof che=="number"){var k2=b.buoc[che];if(k2&&k2.anh)new Image().src=anh(k2.anh);document.getElementById("doc-len").textContent="Bước "+che+" trên "+b.buoc.length+". "+tron(b.buoc[che-1].viec)}
  else document.getElementById("doc-len").textContent=che=="xong"?"Hết bài. Kết quả bạn cần thấy: "+tron(b.ketQua):"";
@@ -3821,12 +3849,14 @@ app.addEventListener("click",function(e){
  else if(f=="lui")di(lui(b,nay.che,nay.p));
  else if(f=="xem-lai"){var k1=k.closest(".c-anh").firstChild;delete k1.dataset.ca;dien(k1,stCua(k1))}
  else if(f=="zoom"){var kh=k.closest(".c-anh").firstChild;if(kh.dataset.ca)delete kh.dataset.ca;else kh.dataset.ca=1;dien(kh,stCua(kh),true)}
+ else if(f=="doi-loai"){var lo=k.dataset.k;if(lo!=luu.loai){luu.loai=lo;ghi();di(url("toan-bo",DAU[lo],1))}}
+ else if(f=="nghe"){if(!ngheBat||loaDoc.ended){ngheBat=true;phatDoc()}else tatDoc()}
  else if(f=="tu-chay"){tuChay=!tuChay;var t=app.querySelector(".tu-chay");t.innerHTML=ic(tuChay?"dung":"phat")+"<span>"+(tuChay?"Tạm dừng":"Tự chạy")+"</span>";t.setAttribute("aria-pressed",tuChay);t.setAttribute("aria-label",tuChay?"Tạm dừng":"Tự chạy");
   if(tuChay){var q=app.querySelector(".khung");if(q)dien(q,stCua(q));henTu()}else{clearTimeout(hTu);var y=app.querySelector(".chay");if(y.getAnimations)y.getAnimations().forEach(function(a){a.cancel()})}}
  else if(f=="mo-mau"){var pr=k.closest(".mau").querySelector("pre");pr.hidden=!pr.hidden;k.setAttribute("aria-expanded",!pr.hidden);k.textContent=pr.hidden?"Xem "+pr.dataset.n+" dòng":"Thu gọn"}
  else if(f=="xuong"){var mb=document.getElementById("mau-buoc");mb.scrollIntoView({behavior:IT.matches?"auto":"smooth",block:"start"})}
  else if(f=="gon"){luu.gon=!app.querySelector(".trang").classList.contains("gon");ghi();app.querySelector(".trang").classList.toggle("gon",luu.gon)}
- else if(f=="lam-lai"){luu.xong={};luu.cuoi=null;ghi();di(url("toan-bo",B[0].id,1))}
+ else if(f=="lam-lai"){luu.xong={};luu.cuoi=null;luu.loai=null;ghi();di("#/toan-bo")}
  else if(f=="ds"){var m=k.parentNode.classList.toggle("mo-ra");k.setAttribute("aria-expanded",m)}
 });
 app.addEventListener("change",function(e){if(e.target.name=="loc"){luu.loc=e.target.value;ghi();loc()}});
