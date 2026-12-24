@@ -48,6 +48,10 @@ h1:focus,main:focus{outline:none}
 .goi-y button:hover{border-color:var(--xanh);color:var(--xanh2)}
 .o-nha .dau .tim{display:none}
 .o-nha .dau .vien{margin-left:auto}
+/* trang Tong quan: keo qua o tim lon thi o tim hien tren dau trang */
+.o-nha.tim-len .dau .tim{display:block;animation:len-dau .28s cubic-bezier(.2,.8,.3,1)}
+.o-nha.tim-len .dau .vien{margin-left:0}
+@keyframes len-dau{from{opacity:0;transform:translateY(26px)}}
 .tim-lon{padding:18px 20px 16px;margin-top:14px;border-color:#b9c8ff;position:relative;z-index:5}
 .tim-lon label{display:block;font-size:20px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
 .tim-lon>p{color:var(--mo);margin-top:3px}
@@ -107,7 +111,6 @@ h1:focus,main:focus{outline:none}
 .tu dt{font-weight:650;display:flex;gap:8px;align-items:center;margin-bottom:2px}
 .tu dt .bt{width:26px;height:26px}
 .nd>.loai{margin-top:16px}
-.nd>.loai .lo{background-color:var(--the)}
 .tu dd{color:var(--mo)}
 .chan{margin-top:16px;color:var(--mo);font-size:15px}
 /* trang hoc: bo cuc man Tao nhan vien AI */
@@ -215,13 +218,15 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 @keyframes len{from{opacity:0;transform:translateY(12px)}}
 .loai{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .lo{border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--vien)}
-.lo.ngoai{background:#f1f5ff;border-color:#c6d3ff}.lo.noi{background:#eefaf3;border-color:#bfe6cf}
+.lo.ngoai{background:#e1eaff;border-color:#b3c5ff}.lo.noi{background:#dcf5e5;border-color:#a3dbb9}
+.lo .bt.lon{border-radius:50%;box-shadow:0 0 0 3px #fff}
 .lo-dau{display:flex;gap:12px;align-items:center}
 .lo-dau h2,.lo-dau h3{font-size:19px;line-height:1.25;font-weight:680;letter-spacing:-.01em}
 .lo-dau span{color:var(--mo);font-size:15px}
 .chat{display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.4}
 .chat p{padding:7px 12px;border-radius:14px;max-width:88%}
 .chat .hoi{align-self:flex-end;background:#dfe5f2;border-bottom-right-radius:4px}
+.lo.ngoai .hoi{background:#c5d4fd}.lo.noi .hoi{background:#b9e6cb}
 .chat .dap{align-self:flex-start;background:var(--the);border:1px solid var(--vien);border-bottom-left-radius:4px}
 .chat .dap span{display:block}
 .o-dau{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px;color:var(--chu);margin-top:auto}
@@ -385,6 +390,10 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
  .tim{width:auto;flex:1;min-width:0;margin:0}
  .tim input{height:44px;font-size:16px}.tim .i{top:13px}
  .o-nha .hieu{min-height:40px}
+ .o-nha.tim-len .dau .tim{position:fixed;top:0;left:0;right:0;z-index:35;padding:8px 14px;background:var(--the);border-bottom:1px solid var(--vien);box-shadow:0 4px 14px rgba(17,24,39,.1);animation-name:xuong-dau}
+ .o-nha.tim-len .dau .tim .i{left:26px;top:21px}
+ .o-nha.tim-len .dau .kq{left:14px;right:14px;top:58px;width:auto}
+ @keyframes xuong-dau{from{transform:translateY(-100%)}}
  .goi-y button{min-height:44px;border-radius:22px}
  .tim-lon{padding:14px 14px 12px}
  .trang,.trang.gon{display:block}
@@ -458,7 +467,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 </head>
 <body>
 <header class="dau">
- <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T14:51:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 14:51</time></span></p>
+ <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T14:55:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 14:55</time></span></p>
  <div class="tim" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="tim" type="search" placeholder="Tìm việc: zalo, excel, đổi tên" aria-label="Tìm nhanh việc cần làm, gõ không dấu cũng được" autocomplete="off"><div class="kq" id="kq" hidden></div></div>
  <div class="vien" id="tien"></div><a class="nut chinh" id="nut-hoc" href="#/toan-bo">Bắt đầu học</a>
 </header>
@@ -3093,7 +3102,7 @@ function veKho(k,id){
  function nhomMau(l,t){var m=T.mau.filter(function(m){return m.loai==l&&m.nhom==k});return m.length?'<h2>'+t+'</h2><div class="mau-nhom" style="margin-top:8px">'+m.map(function(m){return theMau(m,m.id==id)}).join("")+'</div>':''}
  app.innerHTML=trang("mau",'<div class="nd kho"><h1>Mẫu để dán vào Agent</h1><p class="dan">'+esc(T.ghiChuMau)+' Chỗ tô vàng là chỗ bắt buộc phải điền.</p><div class="tab"><a href="#/mau/cau-lenh"'+(k=="cau-lenh"?' aria-current="page"':'')+'>Câu lệnh mẫu</a><a href="#/mau/tri-thuc"'+(k=="tri-thuc"?' aria-current="page"':'')+'>Tri thức mẫu</a></div>'+nhomMau("ngoai","Agent bên ngoài")+nhomMau("noi","Agent nội bộ")+nhomMau("chung","Dùng chung")+'</div>');
  if(id){var e=document.getElementById("mau-"+id);if(e)e.scrollIntoView({block:"start"})}}
-function veDauTrang(){var x=soXong(),c=luu.cuoi&&theoId[luu.cuoi.bai]?luu.cuoi:null,n=document.getElementById("nut-hoc");document.getElementById("tien").innerHTML=ic("tich")+"Đã học "+x+"/"+B.length;n.textContent=c?"Học tiếp":"Bắt đầu học";n.href=c?url(c.phan,c.bai,c.buoc):url("toan-bo",B[0].id,1);n.style.display=nay.b||nay.p===""?"none":"";document.body.classList.toggle("o-nha",nay.p==="")}
+function veDauTrang(){var x=soXong(),c=luu.cuoi&&theoId[luu.cuoi.bai]?luu.cuoi:null,n=document.getElementById("nut-hoc");document.getElementById("tien").innerHTML=ic("tich")+"Đã học "+x+"/"+B.length;n.textContent=c?"Học tiếp":"Bắt đầu học";n.href=c?url(c.phan,c.bai,c.buoc):url("toan-bo",B[0].id,1);n.style.display=nay.b||nay.p===""?"none":"";document.body.classList.toggle("o-nha",nay.p==="");canTim()}
 
 /* ===== dieu huong ===== */
 var nay={};
@@ -3180,17 +3189,26 @@ function tim(h){
  var k=timRa(h.o.value);
  h.kq.innerHTML=(k.bai.length||k.mau.length)?(k.gan?'<p>Không có việc nào khớp hết. Gần nhất là:</p>':'')+k.bai.map(function(x){return '<a href="'+url("tuy-chon",x.b.id,x.x?x.x.che:1)+'">'+esc(x.b.ten)+'<small>'+(x.x?'<b>'+esc(x.x.nhan)+'</b>':esc(nh[x.b.nhom].ten+", "+gd[x.b.giaiDoan].ten))+'</small></a>'}).join("")+k.mau.map(function(x){return '<a href="#/mau/'+x.m.id+'">'+esc(x.m.ten)+'<small>'+(x.m.nhom=="cau-lenh"?"Câu lệnh mẫu":"Tri thức mẫu")+'</small></a>'}).join(""):'<p>Chưa có việc này trong tài liệu. Thử từ ngắn hơn, hoặc chọn một ví dụ.</p>'+goiY("Ví dụ:");
  h.kq.scrollTop=0;h.kq.hidden=false}
-["input","focusin"].forEach(function(n){document.addEventListener(n,function(e){if(e.target.matches&&e.target.matches(".tim input"))tim(hopTim(e.target))})});
+/* o tim nhay len dau trang khi keo qua o tim lon, mang theo chu dang go */
+var imTim=false,mTim=window.IntersectionObserver?new IntersectionObserver(function(es){var e=es[es.length-1];if(e.target.isConnected)lenDau(!e.isIntersecting&&e.boundingClientRect.top<60)},{rootMargin:"-56px 0px 0px 0px"}):null;
+function lenDau(len){
+ var b=document.body,lon=document.getElementById("tim2"),nho=document.getElementById("tim");if(!lon||b.classList.contains("tim-len")==len)return;
+ var tu=hopTim(len?lon:nho),den=hopTim(len?nho:lon),dang=document.activeElement==tu.o,mo=!tu.kq.hidden&&!!tu.o.value;
+ b.classList.toggle("tim-len",len);den.o.value=tu.o.value;tu.o.value="";tu.kq.hidden=true;
+ if(dang){imTim=true;den.o.focus({preventScroll:true});imTim=false}
+ if(mo)tim(den)}
+function canTim(){if(mTim)mTim.disconnect();document.body.classList.remove("tim-len");var o=app.querySelector(".tim-lon .tim");if(o&&mTim)mTim.observe(o)}
+["input","focusin"].forEach(function(n){document.addEventListener(n,function(e){if(e.target.matches&&e.target.matches(".tim input"))if(!imTim)tim(hopTim(e.target))})});
 document.addEventListener("keydown",function(e){
  var t=e.target,h=t.closest&&hopTim(t);
- if(e.key=="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(t.tagName)){var v=[].filter.call(document.querySelectorAll(".tim input"),function(x){return x.offsetParent})[0];if(v){e.preventDefault();v.focus();v.select()}return}
+ if(e.key=="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(t.tagName)){var v=[].filter.call(document.querySelectorAll(".tim input"),function(x){return x.getClientRects().length})[0];if(v){e.preventDefault();v.focus();v.select()}return}
  if(!h||h.kq.hidden)return;var l=[].slice.call(h.kq.querySelectorAll("a")),i=l.indexOf(document.activeElement);
  if(e.key=="Enter"&&t==h.o&&l[0]&&!e.isComposing){e.preventDefault();l[0].click()}
  if(e.key=="ArrowDown"&&l[i+1]){e.preventDefault();l[i+1].focus()}
  if(e.key=="ArrowUp"&&i>=0){e.preventDefault();(l[i-1]||h.o).focus()}});
 document.addEventListener("click",function(e){
  var g=e.target.closest("[data-goi]"),a=e.target.closest(".kq a");
- if(g){var v=(hopTim(g)||{}).o||document.getElementById("tim2");v.value=g.dataset.goi;v.focus();tim(hopTim(v));return}
+ if(g){var v=(hopTim(g)||{}).o||document.getElementById(document.body.classList.contains("tim-len")?"tim":"tim2");v.value=g.dataset.goi;v.focus();tim(hopTim(v));return}
  if(a){tuTim=a.hash!=location.hash;document.querySelectorAll(".tim input").forEach(function(x){x.value=""});dongTim();return}
  if(!e.target.closest(".tim"))dongTim()});
 chay();
