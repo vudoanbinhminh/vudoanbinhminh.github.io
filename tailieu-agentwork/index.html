@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234155f5'/%3E%3Cpath d='M9 8h9a5 5 0 0 1 5 5v11H13a4 4 0 0 1-4-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='%233B1FF2'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint0_radial_48022_4085)' fill-opacity='0.8'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint1_radial_48022_4085)'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint2_radial_48022_4085)'/%3E%3Cpath d='M15.9365 18.7227C15.9475 18.648 16.0512 18.648 16.0635 18.7227C16.4225 21.0629 18.2715 22.9128 20.6104 23.2706C20.6852 23.2814 20.6852 23.3847 20.6104 23.3956C18.2716 23.7547 16.4225 25.6042 16.0635 27.9444C16.0524 28.0187 15.949 28.0187 15.9365 27.9444C15.5776 25.6041 13.7285 23.7542 11.3897 23.3965C11.3149 23.3857 11.3149 23.2828 11.3897 23.2706C13.7299 22.9115 15.5789 21.0616 15.9365 18.7227ZM14.5323 6.19146C15.176 5.04717 16.8241 5.04719 17.4678 6.19146L25.8848 21.1553C26.2176 21.7469 25.7901 22.4784 25.1114 22.4786C20.0795 22.4785 16.0001 18.3991 16 13.3672C15.9999 18.3991 11.9206 22.4785 6.8887 22.4786C6.21002 22.4784 5.7825 21.7469 6.11526 21.1553L14.5323 6.19146Z' fill='white'/%3E%3Cdefs%3E%3CradialGradient id='paint0_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(30 1.95702e-06) rotate(132.274) scale(19.8214)'%3E%3Cstop stop-color='%23FF36DA'/%3E%3Cstop offset='1' stop-color='%23FF36DA' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint1_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(3 29) rotate(-64.5024) scale(24.0046)'%3E%3Cstop stop-color='%2325AAFF'/%3E%3Cstop offset='1' stop-color='%232DADFE' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint2_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(4.33333 1.66666) rotate(70.1278) scale(29.4184)'%3E%3Cstop stop-color='%23FF625E'/%3E%3Cstop offset='1' stop-color='%23FF615D' stop-opacity='0.12'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E">
 <title>Hướng dẫn tạo Agent trên MISA Agentwork</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Hướng dẫn từng bước tạo Agent bên ngoài và Agent nội bộ trên MISA Agentwork, kèm câu lệnh mẫu và tri thức mẫu.">
@@ -24,7 +24,7 @@ h1:focus,main:focus{outline:none}
 /* thanh tren */
 .dau{position:sticky;top:0;z-index:30;height:var(--dau);background:var(--the);border-bottom:1px solid var(--vien);display:flex;align-items:center;gap:12px;padding:0 16px}
 .hieu{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.hieu i{width:32px;height:32px;border-radius:9px;background:var(--xanh);display:grid;place-items:center;color:#fff}
+.hieu img{display:block;flex:none}
 .hieu b{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .tac-gia{border-left:1px solid var(--vien2);padding-left:12px;font-size:14px;line-height:1.3;color:var(--mo);white-space:nowrap}
 .tac-gia b{display:block;color:var(--chu);font-weight:550}
@@ -473,7 +473,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 </head>
 <body>
 <header class="dau">
- <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn có thể tương tác</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T16:56:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 16:56</time></span></p>
+ <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><img src="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='%233B1FF2'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint0_radial_48022_4085)' fill-opacity='0.8'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint1_radial_48022_4085)'/%3E%3Cpath d='M0 16C0 3.2 3.2 0 16 0C28.8 0 32 3.2 32 16C32 28.8 28.8 32 16 32C3.2 32 0 28.8 0 16Z' fill='url(%23paint2_radial_48022_4085)'/%3E%3Cpath d='M15.9365 18.7227C15.9475 18.648 16.0512 18.648 16.0635 18.7227C16.4225 21.0629 18.2715 22.9128 20.6104 23.2706C20.6852 23.2814 20.6852 23.3847 20.6104 23.3956C18.2716 23.7547 16.4225 25.6042 16.0635 27.9444C16.0524 28.0187 15.949 28.0187 15.9365 27.9444C15.5776 25.6041 13.7285 23.7542 11.3897 23.3965C11.3149 23.3857 11.3149 23.2828 11.3897 23.2706C13.7299 22.9115 15.5789 21.0616 15.9365 18.7227ZM14.5323 6.19146C15.176 5.04717 16.8241 5.04719 17.4678 6.19146L25.8848 21.1553C26.2176 21.7469 25.7901 22.4784 25.1114 22.4786C20.0795 22.4785 16.0001 18.3991 16 13.3672C15.9999 18.3991 11.9206 22.4785 6.8887 22.4786C6.21002 22.4784 5.7825 21.7469 6.11526 21.1553L14.5323 6.19146Z' fill='white'/%3E%3Cdefs%3E%3CradialGradient id='paint0_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(30 1.95702e-06) rotate(132.274) scale(19.8214)'%3E%3Cstop stop-color='%23FF36DA'/%3E%3Cstop offset='1' stop-color='%23FF36DA' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint1_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(3 29) rotate(-64.5024) scale(24.0046)'%3E%3Cstop stop-color='%2325AAFF'/%3E%3Cstop offset='1' stop-color='%232DADFE' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='paint2_radial_48022_4085' cx='0' cy='0' r='1' gradientUnits='userSpaceOnUse' gradientTransform='translate(4.33333 1.66666) rotate(70.1278) scale(29.4184)'%3E%3Cstop stop-color='%23FF625E'/%3E%3Cstop offset='1' stop-color='%23FF615D' stop-opacity='0.12'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/svg%3E" width="34" height="34" alt=""><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn có thể tương tác</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T17:10:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 17:10</time></span></p>
  <div class="tim" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="tim" type="search" placeholder="Tìm việc: zalo, excel, đổi tên" aria-label="Tìm nhanh việc cần làm, gõ không dấu cũng được" autocomplete="off"><div class="kq" id="kq" hidden></div></div>
  <div class="vien" id="tien"></div><a class="nut chinh" id="nut-hoc" href="#/toan-bo">Bắt đầu học</a>
 </header>
@@ -605,7 +605,7 @@ const TAI_LIEU = {
     "tu-dien/6": "nhập khẩu từ điển",
     "sua-agent": "chỉnh sửa cập nhật thay đổi",
     "sua-agent/3": "đổi tên agent",
-    "sua-agent/5": "xóa agent gỡ bỏ"
+    "sua-agent/5": "xóa agent gỡ bỏ tắt ngừng hoạt động"
   },
   nhom: [
     { id: "chung", ten: "Dùng chung", ai: "", vai: "", hinh: "" },
@@ -2622,7 +2622,7 @@ const TAI_LIEU = {
           ngan: "Mở menu ba chấm",
           lam: "nhan",
           viec: "Vào **Danh sách Agent**, nhấn dấu ba chấm ở ô của Agent cần sửa.",
-          thay: "Menu có ba mục: **Xem chi tiết**, **Chỉnh sửa**, **Xóa**.",
+          thay: "Menu có **Xem chi tiết**, **Chỉnh sửa**. Bản nháp có thêm **Xóa**, Agent đã phát hành có thêm **Ngừng hoạt động**.",
           anh: "img/ds-ngoai-menu.webp",
           moTaAnh: "Dấu ba chấm ở góc phải ô Agent Phương Linh",
           vung: { x: 54.7, y: 26.06, w: 2.87, h: 4.69 },
@@ -2658,14 +2658,14 @@ const TAI_LIEU = {
           luuY: "Chưa muốn áp dụng ngay thì nhấn **Lưu nháp**. Agent đang chạy vẫn dùng bản cũ đến khi bạn phát hành lại."
         },
         {
-          ngan: "Xóa khi không dùng",
+          ngan: "Xóa hoặc ngừng dùng",
           lam: "xem",
-          viec: "Muốn bỏ hẳn Agent, mở lại menu ba chấm và nhấn **Xóa**.",
-          thay: "Agent biến mất khỏi danh sách.",
+          viec: "Mở lại menu ba chấm. Bản nháp thì nhấn **Xóa**, Agent đã phát hành thì nhấn **Ngừng hoạt động**.",
+          thay: "Ngừng hoạt động rồi thì không ai hỏi được nữa, nhưng Agent vẫn nằm trong danh sách. Cần dùng lại thì nhấn **Kích hoạt lại**.",
           anh: "img/ds-ngoai-menu.webp",
           moTaAnh: "Mục Xóa ở cuối menu ba chấm",
           vung: { x: 43.74, y: 41.87, w: 13.65, h: 4.69 },
-          luuY: "Chỉ xóa Agent do bạn tạo. Agent đang phục vụ người dùng thì hỏi người phụ trách trước."
+          luuY: "Đã phát hành một lần thì menu không còn nút **Xóa** nữa. Chỉ ngừng hoặc xóa Agent do bạn tạo, Agent đang phục vụ người dùng thì hỏi người phụ trách trước."
         }
       ],
       ketQua: "Hỏi lại câu liên quan đến phần vừa sửa, Agent trả lời theo nội dung mới.",
