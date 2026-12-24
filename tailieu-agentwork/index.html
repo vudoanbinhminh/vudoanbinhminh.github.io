@@ -193,6 +193,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 .luu{background:#fffaf0;border-color:#f3dfb8}
 /* bieu tuong lay tu phan mem */
 .bt{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.32em;background-image:var(--bt);background-size:800% 400%;background-repeat:no-repeat;flex:none}
+.bt.av-linh{background:var(--linh) center/cover}.bt.av-an{background:var(--anh-an) center/cover}
 .bt.to{width:34px;height:34px;vertical-align:middle}
 .bt.lon{width:56px;height:56px}
 .o-bt{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--the);border:1px solid var(--vien);flex:none}
@@ -457,7 +458,7 @@ a.ten-nhom:hover{background:var(--dem2);color:#fff}
 </head>
 <body>
 <header class="dau">
- <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T14:31:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 14:31</time></span></p>
+ <a class="hieu" href="#/" aria-label="Agentwork, tài liệu hướng dẫn, về trang Tổng quan"><i><svg class="i" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM9 9h5M9 13h5"/></svg></i><b>Agentwork</b></a><p class="tac-gia"><b>Tài liệu hướng dẫn</b><span>Viết bởi Vũ Đoàn Bình Minh - <time datetime="2026-12-24T14:51:00+07:00" title="Lần cuối tài liệu được sửa">24/12/2026 14:51</time></span></p>
  <div class="tim" role="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input id="tim" type="search" placeholder="Tìm việc: zalo, excel, đổi tên" aria-label="Tìm nhanh việc cần làm, gõ không dấu cũng được" autocomplete="off"><div class="kq" id="kq" hidden></div></div>
  <div class="vien" id="tien"></div><a class="nut chinh" id="nut-hoc" href="#/toan-bo">Bắt đầu học</a>
 </header>
@@ -564,6 +565,14 @@ const TAI_LIEU = {
     "noi-lien-ket": "liên kết nhiều agent",
     "noi-phat-hanh/2": "phân quyền ai được dùng cho phép đồng nghiệp chia sẻ",
     "noi-phat-hanh/1": "phân quyền",
+    "bao-cao": "thống kê số liệu hiệu quả dashboard",
+    "bao-cao/2": "chi phí tổng lượt sử dụng",
+    "bao-cao/5": "chi phí credit tiền số người hỏi hội thoại",
+    "bao-cao/6": "kênh nào nhiều nhất",
+    "bao-cao/7": "biểu đồ tăng giảm",
+    "bao-cao/8": "chất lượng đánh giá đúng sai",
+    "bao-cao/9": "vi phạm an toàn",
+    "bao-cao/10": "xem lại lịch sử chat tin nhắn khách hỏi gì",
     "sua-agent": "chỉnh sửa cập nhật thay đổi",
     "sua-agent/3": "đổi tên agent",
     "sua-agent/5": "xóa agent gỡ bỏ"
@@ -1370,7 +1379,7 @@ const TAI_LIEU = {
       boiCanh: "Bệnh viện mở kênh này trước vì không cần tài khoản Facebook hay Zalo. Chạy ổn rồi mới mở thêm kênh khác.",
       canTruoc: ["ngoai-kiem-tra"],
       tiepTheo: [
-        { den: "sua-agent", kieu: "nhanh" }
+        { den: "bao-cao", kieu: "nhanh" }
       ],
       buoc: [
         {
@@ -1439,7 +1448,7 @@ const TAI_LIEU = {
       boiCanh: "Bạn cần một tài khoản Facebook có quyền quản trị (admin) Fanpage của bệnh viện. Đăng nhập Facebook trên trình duyệt trước cho nhanh.",
       canTruoc: ["ngoai-kiem-tra"],
       tiepTheo: [
-        { den: "sua-agent", kieu: "nhanh" }
+        { den: "bao-cao", kieu: "nhanh" }
       ],
       buoc: [
         {
@@ -1530,7 +1539,7 @@ const TAI_LIEU = {
       boiCanh: "Zalo OA là tài khoản Zalo chính thức của tổ chức. Bạn cần tài khoản Zalo có quyền quản trị (admin) OA đó, và OA không thuộc danh mục Tiện Ích Công.",
       canTruoc: ["ngoai-kiem-tra"],
       tiepTheo: [
-        { den: "sua-agent", kieu: "nhanh" }
+        { den: "bao-cao", kieu: "nhanh" }
       ],
       buoc: [
         {
@@ -1618,7 +1627,7 @@ const TAI_LIEU = {
       boiCanh: "Cách này khác với trang web riêng ở bài trước: Agent nằm ngay trong trang web mà người bệnh vẫn quen dùng.",
       canTruoc: ["ngoai-kiem-tra"],
       tiepTheo: [
-        { den: "sua-agent", kieu: "nhanh" }
+        { den: "bao-cao", kieu: "nhanh" }
       ],
       buoc: [
         {
@@ -1681,7 +1690,7 @@ const TAI_LIEU = {
       boiCanh: "Bệnh viện đặt một robot lễ tân ở sảnh để đón người bệnh. Đơn vị cần có robot trước khi làm bài này.",
       canTruoc: ["ngoai-kiem-tra"],
       tiepTheo: [
-        { den: "sua-agent", kieu: "nhanh" }
+        { den: "bao-cao", kieu: "nhanh" }
       ],
       buoc: [
         {
@@ -2144,7 +2153,7 @@ const TAI_LIEU = {
       boiCanh: "Mặc định chỉ người tạo Agent dùng được. Muốn đồng nghiệp dùng, bạn phải chọn phòng ban hoặc từng người.",
       canTruoc: ["noi-kiem-tra"],
       tiepTheo: [
-        { den: "sua-agent", kieu: "nhanh" }
+        { den: "bao-cao", kieu: "nhanh" }
       ],
       buoc: [
         {
@@ -2200,6 +2209,143 @@ const TAI_LIEU = {
         {
           trieuChung: "Đồng nghiệp không thấy Agent",
           cachXuLy: "Mở lại **Quyền truy cập**, bật và chọn đúng phòng ban hoặc thành viên, rồi phát hành lại."
+        }
+      ]
+    },
+    {
+      id: "bao-cao",
+      bt: "home",
+      ten: "Xem báo cáo hoạt động của Agent",
+      tenNgan: "Xem báo cáo",
+      tomTat: "Biết Agent được dùng nhiều hay ít, tốn bao nhiêu và trả lời có đúng không.",
+      nhom: "chung",
+      giaiDoan: "phat-hanh",
+      phut: 5,
+      boTro: true,
+      boiCanh: "Agent Phương Linh đã chạy được hai tuần. Lãnh đạo hỏi: có bao nhiêu người dùng, hết bao nhiêu tiền, trả lời có tốt không.",
+      canTruoc: ["chon-loai"],
+      tiepTheo: [
+        { den: "sua-agent", kieu: "nhanh" }
+      ],
+      buoc: [
+        {
+          ngan: "Mở Tổng quan",
+          lam: "nhan",
+          viec: "Ở menu bên trái, nhấn {home} **Tổng quan**.",
+          thay: "Số liệu chung của tất cả Agent trong đơn vị.",
+          anh: "img/bao-cao-tong-quan.webp",
+          moTaAnh: "Mục Tổng quan nằm đầu menu bên trái",
+          vung: { x: 1.39, y: 9.52, w: 16.26, h: 5.27 },
+          meo: "Chọn một ngày cố định trong tuần để xem báo cáo, ví dụ sáng thứ Hai. Nhìn đều mới thấy được thay đổi."
+        },
+        {
+          ngan: "Đọc ba con số chung",
+          lam: "xem",
+          viec: "Xem ba ô: số Agent đang hoạt động, số lượt sử dụng, chi phí vận hành.",
+          thay: "Trong ảnh: 4 Agent, 91 lượt sử dụng, hết 46.200đ.",
+          anh: "img/bao-cao-tong-quan.webp",
+          moTaAnh: "Ba ô số liệu ở đầu trang Tổng quan",
+          vung: { x: 20.52, y: 14.2, w: 77.22, h: 19.03 },
+          luuY: "Dòng **So với kỳ trước** so với khoảng thời gian liền trước. Agent mới chạy thì chưa có gì để so, đừng vội mừng khi thấy 100%."
+        },
+        {
+          ngan: "Mở báo cáo của một Agent",
+          lam: "nhan",
+          viec: "Ở khung **Danh sách Agent** cuối trang, nhấn **Xem chi tiết** tại dòng của Agent cần xem.",
+          thay: "Màn hình của Agent mở ra ở thẻ **Báo cáo hoạt động**.",
+          anh: "img/bao-cao-tong-quan.webp",
+          moTaAnh: "Chữ Xem chi tiết ở cuối dòng Agent Phương Linh",
+          vung: { x: 88.52, y: 91.51, w: 7.83, h: 4.39 },
+          luuY: "Agent nội bộ nằm ở thẻ **Nội bộ**, ngay cạnh chữ Danh sách Agent."
+        },
+        {
+          ngan: "Chọn khoảng thời gian",
+          lam: "chon",
+          viec: "Nhấn ô **Thời gian** ở góc trên bên phải, chọn tuần hoặc tháng cần xem.",
+          thay: "Danh sách có hôm nay, hôm qua, tuần này, tuần trước, tháng này, tháng trước và cuộn xuống còn nữa.",
+          anh: "img/bao-cao-thoi-gian.webp",
+          moTaAnh: "Ô Thời gian đang mở danh sách lựa chọn",
+          vung: { x: 79.13, y: 9.37, w: 16, h: 34.55 },
+          meo: "Muốn so hai kỳ, hãy xem tuần trước rồi mới xem tuần này. Tuần này chưa hết nên số thường thấp hơn."
+        },
+        {
+          ngan: "Đọc bốn chỉ số của Agent",
+          lam: "xem",
+          viec: "Ở thẻ **Tổng quan**, xem bốn ô: hội thoại, khách hàng, lượt sử dụng, chi phí.",
+          thay: "Trong ảnh: 23 cuộc trò chuyện của 23 người, 77 lượt sử dụng, hết 46,2 Credit.",
+          anh: "img/bao-cao-agent.webp",
+          moTaAnh: "Bốn ô chỉ số của Agent Phương Linh",
+          vung: { x: 1.39, y: 16.4, w: 96.35, h: 38.65 },
+          luuY: "Một cuộc trò chuyện có thể gồm nhiều lượt sử dụng. 46,2 Credit ở đây chính là 46.200đ ở trang Tổng quan.",
+          meo: "Chia chi phí cho số hội thoại: 46,2 chia 23, mỗi cuộc khoảng 2 Credit."
+        },
+        {
+          ngan: "So sánh các kênh",
+          lam: "xem",
+          viec: "Kéo xuống bảng **So sánh kênh phát hành** để biết người dùng hỏi qua kênh nào nhiều nhất.",
+          thay: "Trong ảnh: {robot} Robot lễ tân có 22 hội thoại, {chatbot} Website riêng chỉ có 1.",
+          anh: "img/bao-cao-agent.webp",
+          moTaAnh: "Bảng So sánh kênh phát hành có hai kênh",
+          vung: { x: 2.78, y: 65.59, w: 93.57, h: 17.28 },
+          luuY: "Ô **Kiểu xem** đổi được từ số sang **Phần trăm**.",
+          meo: "Kênh ít người dùng có khi chỉ vì chưa ai biết. Thử giới thiệu kênh đó ở quầy, trên trang web trước khi bỏ."
+        },
+        {
+          ngan: "Xem xu hướng",
+          lam: "xem",
+          viec: "Kéo xuống biểu đồ **Xu hướng theo thời gian**. Mỗi đường là một kênh.",
+          thay: "Đường đi lên là số người hỏi đang tăng. Rê chuột vào một điểm để xem con số.",
+          anh: "img/bao-cao-xu-huong.webp",
+          moTaAnh: "Biểu đồ Xu hướng theo thời gian với hai đường, mỗi đường một kênh",
+          vung: { x: 1.39, y: 40.85, w: 96.35, h: 54.47 },
+          luuY: "Trong ảnh, đường rơi về 0 ở tuần 28/12 vì tuần đó chưa tới, không phải Agent bị lỗi."
+        },
+        {
+          ngan: "Xem chất lượng trả lời",
+          lam: "nhan",
+          viec: "Nhấn thẻ **Chất lượng agent**.",
+          thay: "Bảng **Kết quả đánh giá** theo từng tuần: cần đánh giá, đánh giá đúng, đánh giá sai.",
+          anh: "img/bao-cao-chat-luong.webp",
+          moTaAnh: "Thẻ Chất lượng agent, cạnh thẻ Tổng quan",
+          vung: { x: 9.39, y: 9.66, w: 11.3, h: 4.25 },
+          luuY: "Trong ảnh, cả 23 hội thoại còn nằm ở cột **Cần đánh giá**. Nghĩa là chưa ai xem lại, chưa thể nói Agent trả lời tốt hay kém.",
+          meo: "Cột **Đánh giá Sai** bằng 0 chưa chắc là tốt. Hãy nhìn cột Cần đánh giá trước."
+        },
+        {
+          ngan: "Kiểm tra quy tắc an toàn",
+          lam: "xem",
+          viec: "Kéo xuống phần **Tuân thủ quy tắc an toàn Agent**.",
+          thay: "Số tin nhắn vi phạm và tỷ lệ vi phạm. Trong ảnh đều bằng 0.",
+          anh: "img/bao-cao-an-toan.webp",
+          moTaAnh: "Hai ô Tin nhắn vi phạm quy tắc và Tỷ lệ vi phạm",
+          vung: { x: 2.78, y: 34.99, w: 93.57, h: 14.35 },
+          luuY: "Khác 0 thì xem ngay bảng **Chi tiết quy tắc vi phạm** ở bên dưới."
+        },
+        {
+          ngan: "Đọc lại hội thoại",
+          lam: "nhan",
+          viec: "Nhấn thẻ **Hội thoại** ở đầu màn hình, rồi nhấn nút lọc cạnh ô tìm kiếm.",
+          thay: "Lọc được theo thời gian, kênh phát hành, trạng thái đánh giá và nguyên nhân.",
+          anh: "img/hoi-thoai-loc.webp",
+          moTaAnh: "Nút lọc hình phễu cạnh ô tìm kiếm, bảng lọc đang mở",
+          vung: { x: 29.39, y: 18.16, w: 2.78, h: 4.69 },
+          luuY: "Hội thoại có thể chứa thông tin riêng của người hỏi. Không chụp gửi ra ngoài.",
+          meo: "Mỗi tuần đọc lại 10 hội thoại. Câu nào Agent trả lời chưa đúng, ghi lại để bổ sung tài liệu ở bài sau."
+        }
+      ],
+      ketQua: "Bạn trả lời được ba câu: bao nhiêu người dùng, hết bao nhiêu tiền, có chỗ nào cần sửa.",
+      loiHayGap: [
+        {
+          trieuChung: "Báo cáo toàn số 0",
+          cachXuLy: "Kiểm tra ô **Thời gian** và xem Agent đã phát hành chưa. Hỏi trong khung **Xem trước và kiểm tra** thì không thấy hội thoại nào trong báo cáo."
+        },
+        {
+          trieuChung: "Số liệu chưa cập nhật",
+          cachXuLy: "Xem dòng **Cập nhật lần cuối**, rồi nhấn nút mũi tên xoay tròn bên cạnh để tải lại."
+        },
+        {
+          trieuChung: "Nhiều lượt dùng, ít người hỏi",
+          cachXuLy: "Có thể người dùng phải hỏi đi hỏi lại. Mở thẻ **Hội thoại**, đọc lại vài cuộc rồi bổ sung tài liệu còn thiếu."
         }
       ]
     },
@@ -2736,7 +2882,7 @@ var HINH={tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.500h.1M11 
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+HINH[n]+'"/></svg>'}
 /* bieu tuong cua phan mem, 8 cot x 4 hang trong img/bieu-tuong-1.webp. Trong noi dung viet {tep} la hien bieu tuong Tep */
 var BT="thuvien thumuc tep lienket noidung faq youtube drive ghichep thumuctim gui linh thongtin benhvien kynang quytac daotao phathanh sua ds mau ketnoi facebook zalo web chatbot zalocn robot an gau bacham home".split(" ");
-function bt(n,c){var i=BT.indexOf(n);return i<0?"":'<i class="bt'+(c?" "+c:"")+'" style="background-position:'+(i%8/7*100).toFixed(2)+'% '+((i>>3)/3*100).toFixed(2)+'%" aria-hidden="true"></i>'}
+function bt(n,c){var i=BT.indexOf(n);if(n=="linh"||n=="an")return '<i class="bt av-'+n+(c?" "+c:"")+'" aria-hidden="true"></i>';return i<0?"":'<i class="bt'+(c?" "+c:"")+'" style="background-position:'+(i%8/7*100).toFixed(2)+'% '+((i>>3)/3*100).toFixed(2)+'%" aria-hidden="true"></i>'}
 /* luu tien do */
 var KHOA="agentwork-huong-dan-v2",luu={xong:{},cuoi:null,loc:"",gon:false};
 try{var s0=JSON.parse(localStorage.getItem(KHOA)||"null");if(s0&&s0.xong)luu=s0}catch(e){}
@@ -2748,6 +2894,7 @@ function bo(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u
 function anh(p){return (window.ANH&&window.ANH[p])||p}
 function soXong(){return B.filter(function(b){return luu.xong[b.id]}).length}
 function url(p,id,b){return "#/"+p+(id?"/"+id+(b?"/"+b:""):"")}
+[["--linh","img/avatar-linh-1.webp"],["--anh-an","img/avatar-an-1.webp"]].forEach(function(a){document.documentElement.style.setProperty(a[0],'url("'+new URL(anh(a[1]),location.href).href+'")')});
 document.documentElement.style.setProperty("--bt",'url("'+new URL(anh("img/bieu-tuong-1.webp"),location.href).href+'")');
 var thongBao="",hen;
 function bao(t){var c=document.querySelector(".thong");if(c)c.remove();var d=document.createElement("div");d.className="thong";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);clearTimeout(hen);hen=setTimeout(function(){d.remove()},2400)}
