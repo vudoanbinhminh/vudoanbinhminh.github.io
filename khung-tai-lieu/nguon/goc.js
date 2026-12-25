@@ -1,13 +1,13 @@
 (function(){
 "use strict";
-var CSS="@@CSS@@",PB="1.0.0";
+var CSS="@@CSS@@",PB="1.0.2";
 var MA=document.currentScript,NGUON=MA&&MA.src||"",doc=document,LS=null;try{LS=window.localStorage}catch(e){}
 var IT=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 var HINH={home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",loa:"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11",tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.5h.1M11 10.5h.1M15 10.5h.1M8 14h8",chon:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 12l2.5 2.5 4.5-4.5",bat:"M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",but:"M5 19l1-4L16 5l3 3L9 18zM14 7l3 3",nguoi:"M12 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M5 20c.5-4 3.500-5.500 7-5.500s6.500 1.500 7 5.500",giay:"M7 3h7l4 4v14H7zM10 11h5M10 15h5",gui:"M4 12l16-8-6 16-3-6.500z",bang:"M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14",anh:"M4 5h16v14H4zM8.500 9h.1M5 17l5-5 4 4 2.500-2.500L20 17",hoi:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",khoa:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z",lich:"M4 6h16v14H4zM4 10h16M8 4v4M16 4v4",rang:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100",bong:"M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0l-.5 1.500h-7z"};
 var LAM={nhan:["Nhấn vào đây","tay","Nhấn chuột"],"nhan-dup":["Nhấn đúp vào đây","tay","Nhấn đúp"],nhap:["Nhập ở đây","phim","Gõ chữ"],chon:["Chọn ở đây","chon","Chọn"],bat:["Bật ở đây","bat","Bật, tắt"],xem:["Xem chỗ này","mat","Đọc và xem"]};
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(HINH[n]||HINH.giay)+'"/></svg>'}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\[cần bổ sung[^\]]*\]/g,'<span class="cho">$&</span>')}
 function tron(s){return String(s||"").replace(/\*\*/g,"")}
 function bo(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
 function mang(x){return Array.isArray(x)?x:x==null||x===""?[]:[x]}
@@ -19,14 +19,18 @@ function docJson(t){
  var thu=[function(s){return s},function(s){return s.replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#39;/g,"'").replace(/&amp;/g,"&")},vaJson],loi;
  for(var i=0;i<thu.length;i++)try{return JSON.parse(t=thu[i](t))}catch(e){loi=e}
  throw loi}
-function vaJson(t){ /* xuong dong tho trong chuoi, dau phay thua, ngoac kep chua thoat */
- var o="",trong=false,i,c,n;
+function vaJson(t){ /* xuong dong tho trong chuoi, dau phay thua, ngoac kep chua thoat, thieu hoac thua ngoac dong */
+ var o="",trong=false,i,c,n,ng=[],DONG={"{":"}","[":"]"};
  for(i=0;i<t.length;i++){c=t[i];
-  if(!trong){if(c=='"')trong=true;if(c==","){n=t.slice(i+1).match(/^\s*(.)/);if(!n||n[1]=="}"||n[1]=="]")continue}o+=c;continue}
+  if(!trong){if(c=='"')trong=true;if(c==","){n=t.slice(i+1).match(/^\s*(.)/);if(!n||n[1]=="}"||n[1]=="]")continue}
+   if(DONG[c])ng.push(DONG[c]);
+   else if(c=="}"||c=="]"){if(ng.indexOf(c)<0)continue;while(ng[ng.length-1]!=c)o+=ng.pop();ng.pop();o+=c;if(!ng.length)return o;continue}
+   o+=c;continue}
   if(c=="\\"){o+=c+(t[++i]||"");continue}
   if(c=="\n"){o+="\\n";continue}if(c=="\r")continue;if(c=="\t"){o+=" ";continue}
   if(c=='"'){n=t.slice(i+1).match(/^\s*(.)/);if(!n||",:]}".indexOf(n[1])>=0){trong=false;o+=c}else o+="”";continue}
   o+=c}
+ if(!trong&&ng.length&&/[}\]]\s*$/.test(o))while(ng.length)o+=ng.pop();
  return o}
 function layTrongVanBan(t){ /* nhan ca file .html lan khoi JSON */
  var m=t.match(/<script[^>]*(?:id=["']du-lieu["']|type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/i);if(m)return docJson(m[1]);
@@ -82,6 +86,7 @@ function veMh(b,s){
   if(y[0]=="#")h+="<h3"+dich(sao)+">"+esc(y.replace(/^#+\s*/,""))+"</h3>";
   else if(q=/^\{(.+?)(?::\s*(.*))?\}$/.exec(y))h+='<label class="may-o"'+dich(sao)+"><small>"+esc(q[1])+'</small><input value="'+esc(q[2]||"")+'"'+(sao?"":" readonly tabindex=-1")+"></label>";
   else if(q=/^\(( |x|X|)\)\s*(.+)$/.exec(y))h+='<span class="may-bat'+(q[1].trim()?" bat":"")+'"'+dich(sao)+"><i></i>"+esc(q[2])+"</span>";
+  else if(/^\[cần bổ sung/.test(y))h+="<p>"+md(y)+"</p>";
   else if(/\[.+?\]/.test(x)){var r=/(\*?)\[(.+?)\]/g,z,g="";while(z=r.exec(x)){var dd=dich(!!z[1]);g+='<span class="may-nut'+(dd?" dich":"")+'"'+dd+">"+esc(z[2])+"</span>"}h+='<div class="may-hang">'+g+"</div>"}
   else h+="<p"+dich(sao)+">"+md(y)+"</p>"});
  xaBang();
@@ -159,7 +164,7 @@ function veNha(){
  return khungTrang("<h1>"+esc(D.ten)+'</h1><p class="dan">'+md(D.moTa)+"</p>"+
  (c?'<div class="o-the tiep-hoc"><p><strong>Học tiếp bài '+c.so+"?</strong> "+esc(c.ten)+'</p><button class="phu" data-f="lam-lai">Học lại từ đầu</button><button class="nut chinh" data-f="hoc-tiep">Học tiếp</button></div>':"")+
  '<section class="o-the khoi tim-lon"><label for="tim2">Bạn đang cần làm việc gì?</label><div class="tim">'+ic("kinh")+'<input id="tim2" type="search" placeholder="Gõ việc cần làm, không dấu cũng được" autocomplete="off"><div class="kq" hidden></div></div></section>'+
- '<section class="o-the khoi"><h2>'+(v?"Nên học trước, dành cho "+esc(v.toLowerCase()):"Các việc hay làm")+'</h2><div class="luoi3">'+x.filter(function(b){return !b.phu}).slice(0,6).map(theBai).join("")+"</div></section>"+
+ '<section class="o-the khoi"><h2>'+(v?"Nên học trước, dành cho "+esc(/^.[A-ZĐ]/.test(v)?v:v[0].toLowerCase()+v.slice(1)):"Các việc hay làm")+'</h2><div class="luoi3">'+x.filter(function(b){return !b.phu}).slice(0,6).map(theBai).join("")+"</div></section>"+
  '<div class="hai"><div class="o-the"><b>Tôi mới dùng lần đầu</b><p>Làm theo từng bước. Bấm “Tự chạy” để vừa xem vừa nghe đọc như video.</p><button class="nut chinh" data-f="hoc">Bắt đầu học</button></div><div class="o-the"><b>Tôi muốn xem cả quy trình</b><p>Các việc xếp theo thứ tự trước sau, nhấn vào ô nào là mở hướng dẫn ô đó.</p><button class="nut vienx" data-f="ban">Xem quy trình</button></div></div>'+
  (D.tuDien.length?'<section class="o-the khoi tu"><h2>Từ hay gặp</h2><dl>'+D.tuDien.map(function(t){return "<div><dt>"+esc(t[0])+"</dt><dd>"+md(t[1])+"</dd></div>"}).join("")+"</dl></section>":"")+(D.ghiChu?'<p class="chan">'+md(D.ghiChu)+"</p>":""))}
 function veVai(){return '<main class="chon-vai"><h1>Xin chào, anh chị đang làm công việc gì ạ?</h1><p class="dan">Tài liệu chỉ hiện các bài đúng với công việc của anh chị. Chọn nhầm thì đổi lại được.</p><div class="luoi3">'+D.vai.map(function(v){return '<button class="the" data-f="vai" data-v="'+esc(v.id)+'"><span class="o-bt">'+ic("nguoi")+"</span><span><b>"+esc(v.ten)+"</b><span>"+esc(v.moTa||B.filter(function(b){return !b.vai.length||b.vai.indexOf(v.id)>=0}).length+" bài")+"</span></span></button>"}).join("")+'</div><button class="nut" data-f="vai" data-v="">Xem tất cả</button></main>'}
