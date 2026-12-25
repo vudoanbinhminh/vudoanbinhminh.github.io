@@ -6,3 +6,9 @@
 - Mọi tài liệu đang gọi `1.js` sẽ đổi theo (Cloudflare lưu tạm tối đa 4 giờ). Không đổi tên khóa dữ liệu cũ. Thay đổi lớn, không tương thích thì tạo `2.js`.
 - `index.html`: trang mở file hoặc dán mã khi trợ lý không tạo được file.
 - `nguon/mau.json`: dữ liệu mẫu để thử.
+
+## Trang chia sẻ tailieu.vudoanbinhminh.id.vn
+
+- `trang.js`: giao diện đăng nhập, danh sách, sửa và chia sẻ. Nguồn ở `nguon/trang-chia-se/trang.src.js`, đóng gói bằng `npx esbuild trang.src.js --bundle --minify --charset=utf8 --target=es2020 --outfile=trang.js` (cần gói `qrcode-generator`, giấy phép MIT).
+- `nguon/trang-chia-se/worker.js`, `bang.sql`: máy chủ Cloudflare Worker và bảng D1. Mã bí mật nằm ở Cloudflare, không có trong kho này.
+- Sửa `1.js` hoặc `trang.js` xong thì đổi `cau_hinh.giao_dien` trong D1 để trang chia sẻ nhận bản mới ngay.

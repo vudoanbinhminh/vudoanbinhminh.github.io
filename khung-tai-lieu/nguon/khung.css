@@ -185,6 +185,8 @@ button.ten-nhom:hover{background:rgba(255,255,255,.55)}
 .may table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
 .may td,.may th{border:1px solid var(--vien);padding:6px 10px;text-align:left}.may th{background:#f7f8fa;font-weight:600}
 .gm.xem .vung{display:none}
+.vien.chia{background:var(--c);border-color:var(--c);color:#fff}.vien.chia .i{color:#fff}.vien.chia:hover{background:var(--c2)}
+.lop textarea,.lop input:not([type=checkbox]){border:1px solid #8c93a3;border-radius:8px;padding:8px 11px;font-size:16px}.lop summary{cursor:pointer;color:var(--c2);font-size:15px}
 /* sua */
 .sua{position:sticky;top:var(--dau);z-index:25;background:#1f2430;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;font-size:15px}
 .sua .nut{min-height:36px;padding:0 12px}.sua b{margin-right:4px}
@@ -201,6 +203,7 @@ button.ten-nhom:hover{background:rgba(255,255,255,.55)}
 .mo-dl{max-width:760px;margin:0 auto;padding:48px 20px;display:grid;gap:14px}
 .mo-dl textarea{width:100%;min-height:200px;border:1px solid #8c93a3;border-radius:10px;padding:12px;font-size:15px}
 @media(max-width:1100px){.san{display:flex;flex-direction:column;align-items:stretch;gap:9px}.c-chu{order:1}.c-anh{order:2}.c-duoi{order:3}.hop{margin-top:0}.c-duoi{display:grid;gap:10px}.tac-gia{display:none}}
+@media(max-width:480px){.vien.chia{font-size:0;gap:0;padding:0 11px}}
 @media(max-width:860px){
  .dau{flex-wrap:wrap;gap:6px 10px;padding:6px 14px;position:static}.hieu{flex:1}.dau .tim{order:9;flex:1 0 100%;width:auto;margin:0}.dau .tim input{height:44px;font-size:16px}.dau .tim .i{top:13px}.vien{min-height:40px}.o-nha .dau .tim,.dau .td0{display:none}
  .trang,.hoc{display:flex;flex-direction:column}.phai{flex:1}
