@@ -4,7 +4,7 @@
 
 - Sửa giao diện: sửa `nguon/goc.js`, `nguon/khung.css`, vào thư mục `nguon` chạy `python3 rap.py`.
 - Mọi tài liệu đang gọi `1.js` sẽ đổi theo (Cloudflare lưu tạm tối đa 4 giờ). Không đổi tên khóa dữ liệu cũ. Thay đổi lớn, không tương thích thì tạo `2.js`.
-- `index.html`: trang mở file hoặc dán mã khi trợ lý không tạo được file.
+- `index.html`: chỉ chuyển hướng sang trang chính. Tạo và đăng tài liệu bắt buộc đăng nhập, không còn trang dán mã công khai.
 - `nguon/mau.json`: dữ liệu mẫu để thử.
 
 ## Trang chia sẻ tailieu.vudoanbinhminh.id.vn

@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var CSS="@@CSS@@",PB="1.3.0",TRANG="https://tailieu.vudoanbinhminh.id.vn",TRO_LY="https://iofficeapp.misa.vn/oneai/chatbot/ae8c2ac8-613d-4579-ac72-8cd6d6da387b",KG="https://vudoanbinhminh.id.vn/khung-tai-lieu/",CH={};
+var CSS="@@CSS@@",PB="1.3.1",TRANG="https://tailieu.vudoanbinhminh.id.vn",TRO_LY="https://iofficeapp.misa.vn/oneai/chatbot/ae8c2ac8-613d-4579-ac72-8cd6d6da387b",KG="https://vudoanbinhminh.id.vn/khung-tai-lieu/",CH={};
 var MA=document.currentScript,NGUON=MA&&MA.src||"",doc=document,LS=null;try{LS=window.localStorage}catch(e){}
 var IT=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 var HINH={home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",loa:"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11",tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.5h.1M11 10.5h.1M15 10.5h.1M8 14h8",chon:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 12l2.5 2.5 4.5-4.5",bat:"M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",but:"M5 19l1-4L16 5l3 3L9 18zM14 7l3 3",nguoi:"M12 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M5 20c.5-4 3.500-5.500 7-5.500s6.500 1.500 7 5.500",giay:"M7 3h7l4 4v14H7zM10 11h5M10 15h5",gui:"M4 12l16-8-6 16-3-6.500z",bang:"M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14",anh:"M4 5h16v14H4zM8.500 9h.1M5 17l5-5 4 4 2.500-2.500L20 17",hoi:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",chia:"M12 15V4M8 8l4-4 4 4M5 12v8h14v-8",co:"M6 21V4h11l-2 4 2 4H6",khoa:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z",lich:"M4 6h16v14H4zM4 10h16M8 4v4M16 4v4",rang:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100",bong:"M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0l-.5 1.500h-7z"};
@@ -329,9 +329,7 @@ function ganSuKien(){
  window.addEventListener("beforeunload",function(e){if(ban&&window==top&&!CH.khongHash){e.preventDefault();e.returnValue=""}})}
 
 /* ===== mo dau ===== */
-function moMan(loi){app.innerHTML='<main class="mo-dl"><h1>Mở tài liệu tương tác</h1><p class="dan">Chọn file .html trợ lý đã tạo, hoặc sao chép cả khối mã trong câu trả lời rồi dán vào đây.</p>'+(loi?'<p class="hop luu">'+esc(loi)+"</p>":"")+'<textarea aria-label="Dán mã trợ lý đưa" placeholder="Dán mã vào đây"></textarea><div class="may-hang"><button class="nut chinh" data-m="dan">Mở tài liệu</button><button class="nut" data-m="file">Chọn file</button></div><p class="dan">Tài liệu gốc là Word, Excel, PDF, PowerPoint có ảnh? Mở xong nhấn <strong>Sửa</strong>, <strong>Lấy ảnh từ tài liệu gốc</strong>, ảnh tự vào đúng bước.</p></main>';
- function nhan(t){try{nhanDl(layTrongVanBan(t));batDau()}catch(e){moMan("Chưa đọc được: "+e.message+". Nhờ trợ lý “in lại dữ liệu cho đúng JSON”.");app.querySelector("textarea").value=t}}
- app.querySelector('[data-m="dan"]').onclick=function(){nhan(app.querySelector("textarea").value)};app.querySelector('[data-m="file"]').onclick=function(){chonFile(".html,.htm,.json,.txt",false,function(f){if(f[0])docFile(f[0],"readAsText").then(nhan)})}}
+function moMan(loi){app.innerHTML='<main class="mo-dl"><h1>'+(loi?"Tài liệu chưa mở được":"Tạo tài liệu tương tác")+"</h1>"+(loi?'<p class="hop luu">'+esc(loi)+"</p>":"")+'<p class="dan">Tạo, sửa và chia sẻ tài liệu ở trang chính, đăng nhập bằng Gmail đã được thêm vào danh sách.</p><div class="may-hang"><a class="nut chinh" href="'+TRANG+'/#tao">Mở trang tạo tài liệu</a></div></main>'}
 var daGan=false;
 function batDau(){if(!daGan){ganSuKien();daGan=true}
  var h=!CH.khongHash&&window==top&&/^#(\d+\.\d+)(?:\/(\d+))?/.exec(location.hash||""),b=h&&B.filter(function(x){return x.so==h[1]})[0];
@@ -346,7 +344,7 @@ function chay(){
  [].slice.call(doc.body.children).forEach(function(e){if(e.tagName!="SCRIPT")e.remove()});
  app=doc.createElement("div");app.id="khung";doc.body.insertBefore(app,doc.body.firstChild);
  if(!t||!t.trim())return moMan();
- try{nhanDl(docJson(t))}catch(e){return moMan("Dữ liệu trong file bị lỗi: "+e.message+". Nhờ trợ lý “in lại dữ liệu cho đúng JSON” rồi dán vào đây.")}
+ try{nhanDl(docJson(t))}catch(e){return moMan("Dữ liệu trong file bị lỗi: "+e.message+". Nhờ trợ lý “in lại dữ liệu cho đúng JSON”, rồi dán mã mới vào trang tạo tài liệu.")}
  if(xem){CH.xem=xem;D.khoa=1;demXem(xem)}
  batDau()}
 /* trang tailieu.vudoanbinhminh.id.vn dung chung khung qua doi tuong nay */
