@@ -202,6 +202,7 @@ button.ten-nhom:hover{background:rgba(255,255,255,.55)}
 .lop h2{font-size:20px;font-weight:680}.lop .hang{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 .mo-dl{max-width:760px;margin:0 auto;padding:48px 20px;display:grid;gap:14px}
 .mo-dl textarea{width:100%;min-height:200px;border:1px solid #8c93a3;border-radius:10px;padding:12px;font-size:15px}
+.bia{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:16px}
 @media(max-width:1100px){.san{display:flex;flex-direction:column;align-items:stretch;gap:9px}.c-chu{order:1}.c-anh{order:2}.c-duoi{order:3}.hop{margin-top:0}.c-duoi{display:grid;gap:10px}.tac-gia{display:none}}
 @media(max-width:480px){.vien.chia{font-size:0;gap:0;padding:0 11px}}
 @media(max-width:860px){
