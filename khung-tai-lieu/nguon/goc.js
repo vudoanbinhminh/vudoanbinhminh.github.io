@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var CSS="@@CSS@@",PB="1.2.0",TRANG="https://tailieu.vudoanbinhminh.id.vn",TRO_LY="https://iofficeapp.misa.vn/oneai/chatbot/ae8c2ac8-613d-4579-ac72-8cd6d6da387b",KG="https://vudoanbinhminh.id.vn/khung-tai-lieu/",CH={};
+var CSS="@@CSS@@",PB="1.3.0",TRANG="https://tailieu.vudoanbinhminh.id.vn",TRO_LY="https://iofficeapp.misa.vn/oneai/chatbot/ae8c2ac8-613d-4579-ac72-8cd6d6da387b",KG="https://vudoanbinhminh.id.vn/khung-tai-lieu/",CH={};
 var MA=document.currentScript,NGUON=MA&&MA.src||"",doc=document,LS=null;try{LS=window.localStorage}catch(e){}
 var IT=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 var HINH={home:"M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM9 15h6",ds:"M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11",ban:"M4 5h6v5H4zM14 14h6v5h-6zM7 10v4a3 3 0 0 0 3 3h4",mau:"M9 4h10v12H9zM5 8v12h10",tich:"M5 12.5l4.5 4.5L19 7.5",mat:"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",den:"M12 4l9 16H3zM12 10v4M12 17v.1",phat:"M8 5l11 7-11 7z",dung:"M8 5v14M16 5v14",lai:"M5 12a7 7 0 1 0 2-5L5 9M5 4v5h5",kinh:"M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM15.5 15.5L20 20",trai:"M14 6l-6 6 6 6",phai:"M10 6l6 6-6 6",chep:"M9 9h10v11H9zM5 15V4h10",tai:"M12 4v11M7 11l5 5 5-5M5 20h14",loa:"M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11",tay:"M6 4l12 8.5-5.2 1.2L10.5 19z",phim:"M3 7h18v10H3zM7 10.5h.1M11 10.5h.1M15 10.5h.1M8 14h8",chon:"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 12l2.5 2.5 4.5-4.5",bat:"M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5",but:"M5 19l1-4L16 5l3 3L9 18zM14 7l3 3",nguoi:"M12 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M5 20c.5-4 3.500-5.500 7-5.500s6.500 1.500 7 5.500",giay:"M7 3h7l4 4v14H7zM10 11h5M10 15h5",gui:"M4 12l16-8-6 16-3-6.500z",bang:"M4 5h16v14H4zM4 10h16M4 14.500h16M10 5v14",anh:"M4 5h16v14H4zM8.500 9h.1M5 17l5-5 4 4 2.500-2.500L20 17",hoi:"M5 5h14v11H11l-4 4v-4H5zM9 9h6M9 12h4",chia:"M12 15V4M8 8l4-4 4 4M5 12v8h14v-8",co:"M6 21V4h11l-2 4 2 4H6",khoa:"M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z",lich:"M4 6h16v14H4zM4 10h16M8 4v4M16 4v4",rang:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100",bong:"M9 18h6M10 21h4M8 15a6 6 0 1 1 8 0l-.5 1.500h-7z"};
@@ -75,22 +75,27 @@ function mhCua(b,s){if(s.mh&&(mang(s.mh.nd).length||mang(s.mh.menu).length))retu
  if(!m.length)return {ten:b.ngan,nd:["# "+s.ngan,tron(s.thay||"")]};
  return {ten:b.ngan,nd:m.map(function(t,i){return (i==m.length-1?"*":"")+(s.lam=="nhap"?"{"+t+"}":s.lam=="bat"?"( ) "+t:"["+t+"]")})}}
 function veMh(b,s){
- var m=mhCua(b,s),coDich=false,bang=[],h="";
+ var m=mhCua(b,s),coDich=false,xl=mang(m.menu).some(function(x){return /^[*>]?\s*(Trang đầu|Home|Chèn|Insert)\s*$/i.test(x)}),bang=[],h="";
  function dich(co){if(co&&!coDich){coDich=true;return ' data-dich="1"'}return ""}
- function xaBang(){if(!bang.length)return;h+="<table>"+bang.map(function(r,i){var t=r.replace(/^\*\s*/,"").replace(/^\||\|$/g,"").split("|");return "<tr"+dich(r[0]=="*")+">"+t.map(function(c){return (i||bang.length<2?"<td>":"<th>")+esc(c.trim())+(i||bang.length<2?"</td>":"</th>")}).join("")+"</tr>"}).join("")+"</table>";bang=[]}
+ function xaBang(){if(!bang.length)return;
+  var tach=function(r){return r.replace(/^\||\|$/g,"").split("|").map(function(c){return c.trim()})},d0=tach(bang[0]),so=/^#?$/.test(d0[0]),cot=so?d0.slice(1):d0,o=cot.length>1&&cot.every(function(c){return /^[A-Z]{1,2}$/.test(c)});
+  if(o)xl=true;
+  h+='<div class="may-bang"><table'+(o?' class="o"':"")+">"+bang.map(function(r,i){var ca=r[0]=="*"&&(!o||so),t=tach(ca?r.slice(1).trim():r),dau=!i&&bang.length>1;
+   if(o&&!so)t.unshift(i?String(i):"");if(o&&!i)t[0]="";if(o)while(t.length<cot.length+1)t.push("");
+   return "<tr"+dich(ca)+">"+t.map(function(c,n){var th=dau||o&&!n,s1=/^\*(?!\*)/.test(c);if(s1)c=c.slice(1).trim();return (th?"<th":"<td"+(o&&/^-?[\d.,]+%?$/.test(c)?' class="phai-o"':""))+dich(s1)+">"+esc(c)+(th?"</th>":"</td>")}).join("")+"</tr>"}).join("")+"</table></div>";bang=[]}
  var menu=mang(m.menu).map(function(x){x=String(x);var sao=/^\*|\*$/.test(x),dang=/^>/.test(x);return "<span"+(sao||dang?' class="dang"':"")+dich(sao)+">"+esc(x.replace(/^[*>]\s*|\*$/g,""))+"</span>"}).join("");
  mang(m.nd).forEach(function(x){
   x=String(x).trim();if(!x)return;
-  if(x.indexOf("|")>0&&!/^\*?[\[{]/.test(x)){bang.push(x);return}xaBang();
+  if((x.indexOf("|")>0||/^\|.+\|/.test(x))&&!/^\*?[\[{]/.test(x)){if(!/^[|\s:-]+$/.test(x))bang.push(x);return}xaBang();
   var sao=x[0]=="*"&&x[1]!="*",y=sao?x.slice(1).trim():x,q;
   if(y[0]=="#")h+="<h3"+dich(sao)+">"+esc(y.replace(/^#+\s*/,""))+"</h3>";
-  else if(q=/^\{(.+?)(?::\s*(.*))?\}$/.exec(y))h+='<label class="may-o"'+dich(sao)+"><small>"+esc(q[1])+'</small><input value="'+esc(q[2]||"")+'"'+(sao?"":" readonly tabindex=-1")+"></label>";
+  else if(q=/^\{(.+?)(?::\s*(.*))?\}$/.exec(y))h+='<label class="may-o'+(/^(fx|[A-Z]{1,2}\d{1,5})$/.test(q[1])?" fx":"")+'"'+dich(sao)+"><small>"+esc(q[1])+'</small><input value="'+esc(q[2]||"")+'"'+(sao?"":" readonly tabindex=-1")+"></label>";
   else if(q=/^\(( |x|X|)\)\s*(.+)$/.exec(y))h+='<span class="may-bat'+(q[1].trim()?" bat":"")+'"'+dich(sao)+"><i></i>"+esc(q[2])+"</span>";
   else if(/^\[cần bổ sung/.test(y))h+="<p"+dich(sao)+">"+md(y)+"</p>";
   else if(/\[.+?\]/.test(x)){var r=/(\*?)\[(.+?)\]/g,z,g="";while(z=r.exec(x)){var dd=dich(!!z[1]);g+='<span class="may-nut'+(dd?" dich":"")+'"'+dd+">"+esc(z[2])+"</span>"}h+='<div class="may-hang">'+g+"</div>"}
   else h+="<p"+dich(sao)+">"+md(y)+"</p>"});
  xaBang();
- return '<div class="may'+(menu?" co-menu":"")+'"><div class="may-dau"><i></i>'+esc(m.ten||D.phanMem||b.ngan)+"<small>Hình mô phỏng</small></div>"+(menu?'<div class="may-menu">'+menu+"</div>":"")+'<div class="may-nd">'+h+"</div></div>"}
+ return '<div class="may'+(menu?" co-menu":"")+(xl?" xl":"")+'"><div class="may-dau"><i></i>'+esc(m.ten||D.phanMem||b.ngan)+"<small>Hình mô phỏng</small></div>"+(menu?'<div class="may-menu">'+menu+"</div>":"")+'<div class="may-nd">'+h+"</div></div>"}
 
 /* ===== san khau ===== */
 function khungAnh(b,s,i,tinh){
@@ -120,7 +125,7 @@ function mui(k,s,r){
  var W=r.W,H=r.H,nho=W<440,co=nho?15:16;doCo.font="650 "+co+"px Inter,system-ui,Segoe UI,Roboto,sans-serif";
  var chu=LAM[s.lam][0],pw=doCo.measureText(chu).width+(nho?20:26),ph=nho?30:34,L=kep(58,W*.12,96),d=L*.72,g=9,ng=Math.min(r.w*.28,60);
  var uv=[[r.x+ng,r.y+r.h+g,-d,d],[r.x+r.w-ng,r.y+r.h+g,d,d],[r.x+ng,r.y-g,-d,-d],[r.x+r.w-ng,r.y-g,d,-d],[r.x+r.w/2,r.y+r.h+g,.1,L],[r.x+r.w/2,r.y-g,.1,-L],[r.x-g,r.y+r.h/2,-(L+pw/2),0],[r.x+r.w+g,r.y+r.h/2,L+pw/2,0]];
- var chon=null,best=1e9,o={x:r.x-6,y:r.y-6,X:r.x+r.w+6,Y:r.y+r.h+6},che=k.classList.contains("gm")?[].map.call(k.querySelectorAll(".may-nut,.may-o,.may-bat,.may-nd h3,.may-nd p,.may-menu span,tr"),function(e){var a=e.getBoundingClientRect(),c=k.getBoundingClientRect();return [a.left-c.left,a.top-c.top,a.right-c.left,a.bottom-c.top]}):[];
+ var chon=null,best=1e9,o={x:r.x-6,y:r.y-6,X:r.x+r.w+6,Y:r.y+r.h+6},che=k.classList.contains("gm")?[].map.call(k.querySelectorAll(".may-nut,.may-o,.may-bat,.may-nd h3,.may-nd p,.may-menu span,tr,.may .o td"),function(e){var a=e.getBoundingClientRect(),c=k.getBoundingClientRect();return [a.left-c.left,a.top-c.top,a.right-c.left,a.bottom-c.top]}):[];
  uv.forEach(function(u){var cx=kep(pw/2+5,u[0]+u[2],W-pw/2-5),cy=u[1]+u[3];if(cy<ph/2+5||cy>H-ph/2-5)return;
   if(cx+pw/2>o.x&&cx-pw/2<o.X&&cy+ph/2>o.y&&cy-ph/2<o.Y)return;if(Math.hypot(cx-u[0],cy-u[1])<34)return;
   var q=Math.pow(cx-W/2,2)+Math.pow(cy-H/2,2)*1.6;che.forEach(function(c){if(cx+pw/2>c[0]&&cx-pw/2<c[2]&&cy+ph/2>c[1]&&cy-ph/2<c[3])q+=2e5});if(q<best){best=q;chon=[u[0],u[1],cx,cy]}});

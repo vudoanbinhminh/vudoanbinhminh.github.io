@@ -184,6 +184,11 @@ button.ten-nhom:hover{background:rgba(255,255,255,.55)}
 .may-bat.bat i{background:var(--luc)}.may-bat.bat i::after{left:19px}
 .may table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
 .may td,.may th{border:1px solid var(--vien);padding:6px 10px;text-align:left}.may th{background:#f7f8fa;font-weight:600}
+.may-bang{overflow-x:auto}
+.may.xl.co-menu{grid-template-columns:minmax(0,1fr);grid-template-rows:42px auto 1fr}
+.xl .may-menu{display:flex;gap:2px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--vien);padding:4px 8px}.xl .may-menu span{white-space:nowrap}
+.may .o{width:auto;min-width:100%}.may .o td{min-width:84px;height:33px;white-space:nowrap}.may .o th{text-align:center;color:var(--chu);font-weight:500;min-width:36px}.phai-o{text-align:right!important}
+.may-o.fx{grid-template-columns:54px minmax(0,1fr);align-items:center;max-width:none}.may-o.fx small{text-align:center;font-weight:600}
 .gm.xem .vung{display:none}
 .vien.chia{background:var(--c);border-color:var(--c);color:#fff}.vien.chia .i{color:#fff}.vien.chia:hover{background:var(--c2)}
 .lop textarea,.lop input:not([type=checkbox]){border:1px solid #8c93a3;border-radius:8px;padding:8px 11px;font-size:16px}.lop summary{cursor:pointer;color:var(--c2);font-size:15px}
